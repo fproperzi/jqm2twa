@@ -1,0 +1,978 @@
+# Dizionario di index.en.html (php tools/en.php). "< italiano" poi "> inglese".
+# Il testo italiano deve essere identico a un pezzo di una riga di index.html.
+
+# --- comuni a più pagine
+< <html lang="it">
+> <html lang="en">
+< 'it-IT'
+> 'en-GB'
+< >Chiudi</a>
+> >Close</a>
+< ui-btn-left">Indietro</a>
+> ui-btn-left">Back</a>
+< ui-btn-right">Inizio</a>
+> ui-btn-right">Home</a>
+< >Inizio</a>
+> >Home</a>
+< aria-label="Cancella"
+> aria-label="Clear"
+< >Annulla</button>
+> >Cancel</button>
+< >Applica</button>
+> >Apply</button>
+
+# --- menu e cambio lingua
+< aria-label="Sezioni della demo"
+> aria-label="Demo sections"
+< >Bottoni e griglie</a>
+> >Buttons and grids</a>
+< >Liste</a>
+> >Lists</a>
+< >Form</a>
+> >Forms</a>
+< >Navbar e tab</a>
+> >Navbar and tabs</a>
+< >Popup, dialog, toast</a>
+> >Popups, dialogs, toasts</a>
+< >Tabella</a>
+> >Table</a>
+< >Autocomplete e filtri</a>
+> >Autocomplete and filters</a>
+< >Pannelli e action sheet</a>
+> >Panels and action sheets</a>
+< ">Dati</li>
+> ">Data</li>
+< >Ajax senza alert()</a>
+> >Ajax without alert()</a>
+< >Tabella paginata</a>
+> >Paged table</a>
+< >Template: JSON e HTML</a>
+> >Templates: JSON and HTML</a>
+< Tema scuro (b)
+> Dark theme (b)
+< <a href="index.en.html" hreflang="en"
+> <a href="index.html" hreflang="it"
+< location.hash">English</a>
+> location.hash">Italiano</a>
+
+# --- pannelli di esempio
+< aria-label="Pannello overlay"
+> aria-label="Overlay panel"
+< Scorre <strong>sopra</strong> la pagina, che resta ferma. È il modo predefinito.
+> Slides <strong>over</strong> the page, which stays put. This is the default.
+< Si chiude toccando fuori, con Esc, col bottone, o trascinandolo a sinistra col dito.
+> Close it by tapping outside, with Esc, with the button, or by swiping it left.
+< aria-label="Pannello push"
+> aria-label="Push panel"
+< Pannello e pagina scorrono <strong>insieme</strong>: la pagina viene spinta a destra.
+> Panel and page slide <strong>together</strong>: the page is pushed to the right.
+< aria-label="Pannello reveal"
+> aria-label="Reveal panel"
+< La pagina scorre via e <strong>scopre</strong> il pannello che stava sotto.
+> The page slides away and <strong>uncovers</strong> the panel underneath.
+< Sul desktop, col menu fisso a sinistra, sale sopra il menu (se no starebbe sotto e non si vedrebbe).
+> On desktop, with the menu docked on the left, it rises above the menu (otherwise it would stay hidden).
+< aria-label="Filtri"
+> aria-label="Filters"
+< soloDisponibili: true, categoria: 'tutte'
+> soloDisponibili: true, categoria: 'all'
+< >Filtri</h3>
+> >Filters</h3>
+< </span> Solo disponibili
+> </span> In stock only
+< >Categoria</span>
+> >Category</span>
+< value="tutte" x-model="categoria"> Tutte</label>
+> value="all" x-model="categoria"> All</label>
+< value="maglieria" x-model="categoria"> Maglieria</label>
+> value="knitwear" x-model="categoria"> Knitwear</label>
+< value="capispalla" x-model="categoria"> Capispalla</label>
+> value="outerwear" x-model="categoria"> Outerwear</label>
+< jqm.toast.success('Filtri: ' + categoria + (soloDisponibili ? ', solo disponibili' : ''))
+> jqm.toast.success('Filters: ' + categoria + (soloDisponibili ? ', in stock only' : ''))
+< aria-label="Pannello non chiudibile toccando fuori"
+> aria-label="Panel that does not close on outside tap"
+< >Resta aperto</h3>
+> >Stays open</h3>
+< toccare fuori non lo chiude e la pagina sotto resta <strong>usabile</strong> (prova a scorrerla o a premere i bottoni).
+> tapping outside does not close it and the page below stays <strong>usable</strong> (try scrolling it or pressing its buttons).
+< Tema b con <code>
+> Theme b with <code>
+
+# --- action sheet "Stampa"
+< aria-label="Stampa">
+> aria-label="Print">
+< ui-sheet-title">Stampa</h1>
+> ui-sheet-title">Print</h1>
+< ui-sheet-msg">Ordine 9012
+> ui-sheet-msg">Order 9012
+< data-value="etichette">Etichette collo</button>
+> data-value="labels">Parcel labels</button>
+< data-value="ddt">DDT in PDF</button>
+> data-value="delivery-note">Delivery note (PDF)</button>
+
+# --- home
+< Il layout di <strong>jQuery Mobile 1.4.5</strong> rifatto in <strong>Tailwind CSS v4</strong> con
+> The <strong>jQuery Mobile 1.4.5</strong> layout rebuilt with <strong>Tailwind CSS v4</strong> and
+< <strong>Alpine.js</strong>: stessi colori, stesse barre, stesse liste, ma senza jQuery e senza la
+> <strong>Alpine.js</strong>: same colours, same bars, same lists, but no jQuery and no
+< trasformazione dei <code>data-*</code>. Si scrive direttamente l'HTML finale, con i nomi delle classi
+> <code>data-*</code> enhancement. You write the final HTML directly, with the class names
+< che si leggevano nell'ispettore (<code>ui-btn</code>, <code>ui-listview</code>…).
+> you used to see in the inspector (<code>ui-btn</code>, <code>ui-listview</code>…).
+< Le pagine sono tutte in questo file, come il multipagina di jQM: si cambia pagina con
+> All pages live in this one file, like jQM multi-page documents: you change page with
+< <code>&lt;a href="#p-form"&gt;</code> e il tasto indietro del browser funziona.
+> <code>&lt;a href="#p-form"&gt;</code> and the browser back button works.
+< >Widget delle demo jQM</li>
+> >Widgets from the jQM demos</li>
+< <h2>Bottoni e griglie</h2><p>ui-btn, icone, controlgroup, ui-grid-a…d</p>
+> <h2>Buttons and grids</h2><p>ui-btn, icons, controlgroup, ui-grid-a…d</p>
+< <h2>Liste</h2><p>Divisori, contatori, miniature, split button, filtro</p>
+> <h2>Lists</h2><p>Dividers, count bubbles, thumbnails, split button, filter</p>
+< <h2>Form</h2><p>Gruppi, etichette flottanti, select con ricerca, errori dal server</p><span class="ui-li-count">nuovo</span>
+> <h2>Forms</h2><p>Input groups, floating labels, searchable select, server errors</p><span class="ui-li-count">new</span>
+< <h2>Collapsible e accordion</h2><p>&lt;details&gt; nativi con il look di jQM</p>
+> <h2>Collapsibles and accordions</h2><p>Native &lt;details&gt; with the jQM look</p>
+< <h2>Navbar e tab</h2><p>Barre di bottoni in header e footer</p>
+> <h2>Navbar and tabs</h2><p>Button bars in header and footer</p>
+< <h2>Popup, dialog e toast</h2><p>alert/confirm/prompt che si aspettano con await</p>
+> <h2>Popups, dialogs and toasts</h2><p>alert/confirm/prompt you can await</p>
+< <h2>Tabella</h2><p>Reflow sul telefono, colonne a scelta sul desktop</p>
+> <h2>Table</h2><p>Reflow on phones, column chooser on desktop</p>
+< <h2>Autocomplete e filtri</h2><p>Dal server, data-filter-reveal, data-filtertext</p>
+> <h2>Autocomplete and filters</h2><p>From the server, data-filter-reveal, data-filtertext</p>
+< <h2>Pannelli e action sheet</h2><p>Overlay, push, reveal; fogli dall'alto e dal basso</p>
+> <h2>Panels and action sheets</h2><p>Overlay, push, reveal; sheets from top and bottom</p>
+< <h2>FAB</h2><p>Pulsante flottante e ventaglio, senza tocchi sbagliati</p>
+> <h2>FAB</h2><p>Floating action button and speed dial, without accidental taps</p>
+< <h2>Slider</h2><p>Singoli, doppi, doppi con lettere</p>
+> <h2>Sliders</h2><p>Single, range, range with letters</p>
+< <h2>Ajax senza alert()</h2><p>Errori del server, loader, richieste annullate</p><span class="ui-li-count">nuovo</span>
+> <h2>Ajax without alert()</h2><p>Server errors, loader, cancelled requests</p><span class="ui-li-count">new</span>
+< <h2>Tabella paginata dal server</h2><p>Pagine, ordinamento e ricerca fatti in PHP</p>
+> <h2>Server-paged table</h2><p>Paging, sorting and search done by the server</p>
+< <h2>Template: JSON e HTML</h2><p>x-for, &lt;template&gt; con {{campo}}, frammenti dal server</p>
+> <h2>Templates: JSON and HTML</h2><p>x-for, &lt;template&gt; with {{field}}, server fragments</p>
+< >Da jQM a qui: cosa cambia nel markup</summary>
+> >From jQM to here: what changes in the markup</summary>
+< <th>Qui</th>
+> <th>Here</th>
+< </code> + id; eventi <code>
+> </code> + id; events <code>
+< <code>&lt;input data-filter="#lista"&gt;</code>
+> <code>&lt;input data-filter="#list"&gt;</code>
+< ; accordion con <code>name="…"</code>
+> ; accordion with <code>name="…"</code>
+< </code> sul desktop)
+> </code> on desktop)
+< </code>: etichetta sopra sul telefono, a lato sul desktop
+> </code>: label above on phones, beside on desktop
+< </code>: elenco con ricerca
+> </code>: searchable list
+< </code> (automatico nelle chiamate)
+> </code> (automatic during requests)
+< </code>, o <code>theme-b</code> su &lt;html&gt;
+> </code>, or <code>theme-b</code> on &lt;html&gt;
+< Alpine.js 3 · nessun jQuery
+> Alpine.js 3 · no jQuery
+
+# --- bottoni
+< data-title="Bottoni — jqm2twa"
+> data-title="Buttons — jqm2twa"
+< ui-title">Bottoni</h1>
+> ui-title">Buttons</h1>
+< <h3>Base</h3>
+> <h3>Basics</h3>
+< >Link senza angoli né ombra</a>
+> >Link without corners or shadow</a>
+< >Con ui-corner-all ui-shadow</a>
+> >With ui-corner-all ui-shadow</a>
+< <h3>In linea, mini, stato</h3>
+> <h3>Inline, mini, state</h3>
+< ui-btn-active">Attivo</a>
+> ui-btn-active">Active</a>
+< disabled>Disabilitato</button>
+> disabled>Disabled</button>
+< <h3>Novità: principale e pericoloso</h3>
+> <h3>New: primary and danger</h3>
+< jQM aveva solo i temi; un'azione principale e una distruttiva vanno riconosciute al volo.
+> jQM only had themes; a primary and a destructive action must be recognised at a glance.
+< ui-btn-primary">Salva</button>
+> ui-btn-primary">Save</button>
+< ui-icon-delete">Elimina</button>
+> ui-icon-delete">Delete</button>
+< <h3>Icone</h3>
+> <h3>Icons</h3>
+< Di base senza disco e del colore del testo (come se ci fossero sempre <code>ui-nodisc-icon ui-alt-icon</code>). Il look jQM classico si chiede con <code>ui-disc-icon</code>, sul bottone o su un contenitore.
+> By default there is no disc and the icon takes the text colour (as if <code>ui-nodisc-icon ui-alt-icon</code> were always on). For the classic jQM look add <code>ui-disc-icon</code> to the button or a container.
+< ui-icon-gear">Sinistra</a>
+> ui-icon-gear">Left</a>
+< ui-icon-arrow-r">Destra</a>
+> ui-icon-arrow-r">Right</a>
+< ui-icon-search">Sopra</a>
+> ui-icon-search">Top</a>
+< ui-icon-star">Sotto</a>
+> ui-icon-star">Bottom</a>
+< >Aggiungi</a>
+> >Add</a>
+< >Modifica</a>
+> >Edit</a>
+< ui-icon-delete">Elimina</a>
+> ui-icon-delete">Delete</a>
+< >Preferito</a>
+> >Favourite</a>
+< ui-disc-icon (jQM classico)
+> ui-disc-icon (classic jQM)
+< ui-icon-check">Attivo</a>
+> ui-icon-check">Active</a>
+< >Tutte le 50 icone di jQM</summary>
+> >All 50 jQM icons</summary>
+< <h3>Tema b dentro una pagina a</h3>
+> <h3>Theme b inside an a page</h3>
+< Un riquadro <code>ui-body-b</code>: i bottoni dentro prendono il tema b da soli.
+> A <code>ui-body-b</code> box: buttons inside pick up theme b by themselves.
+< >Bottone nel riquadro b</a>
+> >Button in the b box</a>
+< ui-icon-arrow-u">Sopra</a>
+> ui-icon-arrow-u">Up</a>
+< ui-icon-arrow-d">Sotto</a>
+> ui-icon-arrow-d">Down</a>
+< ui-icon-delete">Togli</a>
+> ui-icon-delete">Remove</a>
+< ui-btn">Sì</button>
+> ui-btn">Yes</button>
+< ui-btn">Forse</button>
+> ui-btn">Maybe</button>
+< ui-icon-carat-l">Indietro</button>
+> ui-icon-carat-l">Back</button>
+< ui-icon-grid">Griglia</button>
+> ui-icon-grid">Grid</button>
+< ui-icon-carat-r">Avanti</button>
+> ui-icon-carat-r">Next</button>
+< <h3>Griglie</h3>
+> <h3>Grids</h3>
+< </code> ora sono CSS grid; con <code>ui-responsive</code> si impilano sotto i 768 px.
+> </code> are now CSS grid; with <code>ui-responsive</code> they stack below 768 px.
+< >Blocco A</div>
+> >Block A</div>
+< >Blocco B</div>
+> >Block B</div>
+< >Blocco C</div>
+> >Block C</div>
+
+# --- liste
+< data-title="Liste — jqm2twa"
+> data-title="Lists — jqm2twa"
+< ui-title">Liste</h1>
+> ui-title">Lists</h1>
+< ruolo: 'Responsabile magazzino'
+> ruolo: 'Warehouse manager'
+< ruolo: 'Carrellista turno A'
+> ruolo: 'Forklift driver, shift A'
+< ruolo: 'Ufficio spedizioni'
+> ruolo: 'Shipping office'
+< ruolo: 'Controllo qualità'
+> ruolo: 'Quality control'
+< >Divisori e contatori</h3>
+> >Dividers and count bubbles</h3>
+< >In arrivo <span
+> >Incoming <span
+< DDT 4471 — Tessiture Riunite
+> DN 4471 — Tessiture Riunite
+< DDT 4480 — Filati del Nord
+> DN 4480 — Filati del Nord
+< >Da spedire <span
+> >To ship <span
+< Ordine 9012 — Boutique Aurora
+> Order 9012 — Boutique Aurora
+< >Foto utente: nome, sottotitolo, nota a lato, contatore, split</h3>
+> >User photo: name, subtitle, aside note, count bubble, split</h3>
+< Il markup è quello finale di jQM (
+> This is the final jQM markup (
+< </code>). Nomi inventati, facce generate da <code>
+> </code>). Made-up names, faces generated by <code>
+< >Turno A <span
+> >Shift A <span
+< <p><strong>Responsabile magazzino</strong></p>
+> <p><strong>Warehouse manager</strong></p>
+< Ha chiuso l'inventario della corsia B
+> Closed the stocktake of aisle B
+< title="Chiama">Chiama</a>
+> title="Call">Call</a>
+< <p><strong>Carrellista</strong></p>
+> <p><strong>Forklift driver</strong></p>
+< <p>Bancale 18 spostato in A-03-1</p>
+> <p>Pallet 18 moved to A-03-1</p>
+< <p><strong>Ufficio spedizioni</strong></p>
+> <p><strong>Shipping office</strong></p>
+< <p>Ordine 9012 pronto per il ritiro del corriere</p>
+> <p>Order 9012 ready for courier pickup</p>
+< >Turno B <span
+> >Shift B <span
+< <p><strong>Controllo qualità</strong></p>
+> <p><strong>Quality control</strong></p>
+< <p>2 colli del DDT 4471 da ricontrollare</p>
+> <p>2 parcels of DN 4471 to re-check</p>
+< <p><strong>Inventario</strong></p>
+> <p><strong>Stocktaking</strong></p>
+< <p>In pausa</p>
+> <p>On a break</p>
+< ui-li-aside">ieri</p>
+> ui-li-aside">yesterday</p>
+< >Miniature 16 px (ui-li-has-icon)</h3>
+> >16 px icons (ui-li-has-icon)</h3>
+< </span>Posta in arrivo <span
+> </span>Inbox <span
+< </span>Giacenze sotto scorta <span
+> </span>Low stock <span
+< </span>Ritiri di oggi</a>
+> </span>Today's pickups</a>
+< </span>Sincronizzazione</a>
+> </span>Sync</a>
+< >Iniziali generate al volo (str2svg)</h3>
+> >Initials generated on the fly (str2svg)</h3>
+< jqm.toast.info('Apro ' + p.nome)
+> jqm.toast.info('Opening ' + p.nome)
+< title="Azioni">Azioni</a>
+> title="Actions">Actions</a>
+< ">Azioni</li>
+> ">Actions</li>
+< data-rel="close">Chiama</a>
+> data-rel="close">Call</a>
+< data-rel="close">Scrivi</a>
+> data-rel="close">Write</a>
+< data-rel="close">Togli dalla lista</a>
+> data-rel="close">Remove from list</a>
+< >Lista filtrabile</h3>
+> >Filterable list</h3>
+< data-filter="#lista-colori" placeholder="Filtra colori (prova: verde, blu)…" aria-label="Filtra colori"
+> data-filter="#lista-colori" placeholder="Filter colours (try: green, blue)…" aria-label="Filter colours"
+< ">Freddi</li>
+> ">Cool</li>
+< >Blu notte</a>
+> >Midnight blue</a>
+< >Blu cobalto</a>
+> >Cobalt blue</a>
+< >Verde salvia</a>
+> >Sage green</a>
+< >Verde bottiglia</a>
+> >Bottle green</a>
+< ">Caldi</li>
+> ">Warm</li>
+< ui-btn">Bordeaux</a>
+> ui-btn">Burgundy</a>
+< >Cammello</a>
+> >Camel</a>
+< >Écru</a>
+> >Ecru</a>
+< >Rosso pomodoro</a>
+> >Tomato red</a>
+< Ricerca su testo nascosto (<code>data-filtertext</code>), liste che compaiono scrivendo e autocomplete dal server: pagina <a href="#p-autocomplete">Autocomplete e filtri</a>.
+> Hidden-text search (<code>data-filtertext</code>), lists revealed while typing and server autocomplete: see <a href="#p-autocomplete">Autocomplete and filters</a>.
+< >Righe fisse con nota a lato</h3>
+> >Static rows with aside note</h3>
+< <h2>Inventario corsia B</h2><p>Conteggio completato, nessuna differenza</p>
+> <h2>Aisle B stocktake</h2><p>Count done, no differences</p>
+< <h2>Ricevimento DDT 4471</h2><p>48 colli, 2 da controllare</p>
+> <h2>Receiving DN 4471</h2><p>48 parcels, 2 to check</p>
+
+# --- form
+< 'Confermi il movimento di ' + this.f.qta + ' pezzi?'
+> 'Confirm the movement of ' + this.f.qta + ' pieces?'
+< >Movimento di magazzino</h1>
+> >Stock movement</h1>
+< Prova a salvare vuoto (controlli del browser), poi con riferimento <strong>DDT-100</strong>
+> Try saving it empty (browser validation), then with reference <strong>DDT-100</strong>
+< (controllo che sa fare solo il server): gli errori finiscono sotto il campo giusto.
+> (a check only the server can do): errors show up under the right field.
+< ui-field-required">Riferimento</label>
+> ui-field-required">Reference</label>
+< data-error="Scrivi il riferimento del documento (almeno 3 caratteri)"
+> data-error="Type the document reference (at least 3 characters)"
+< Numero del DDT o dell'ordine (la X lo cancella: il data-clear-btn di jQM)
+> Delivery note or order number (the X clears it: jQM's data-clear-btn)
+< id="lbl-causale">Causale</span>
+> id="lbl-causale">Reason</span>
+< x-model="f.causale"> Scarico</label>
+> x-model="f.causale"> Issue</label>
+< x-model="f.causale"> Reso</label>
+> x-model="f.causale"> Return</label>
+< x-model="f.causale"> Rettifica</label>
+> x-model="f.causale"> Adjustment</label>
+< ui-field-required">Locazione</label>
+> ui-field-required">Location</label>
+< data-error="Scegli la locazione"
+> data-error="Pick the location"
+< loc.loading ? 'Carico le locazioni…' : 'Scegli una locazione…'
+> loc.loading ? 'Loading locations…' : 'Pick a location…'
+< ' locazioni: scrivi per cercare (prova: b 02 primo)'
+> ' locations: type to search (try: b 02 first)'
+< ui-field-required">Quantità</label>
+> ui-field-required">Quantity</label>
+< aria-label="Meno uno"
+> aria-label="One less"
+< aria-label="Più uno"
+> aria-label="One more"
+< >Prezzo unitario</label>
+> >Unit price</label>
+< placeholder="0,00"
+> placeholder="0.00"
+< >Consegna</label>
+> >Delivery</label>
+< >Avvisa via email</label>
+> >Notify by email</label>
+< placeholder="nome@esempio.it"
+> placeholder="name@example.com"
+< >Note</label>
+> >Notes</label>
+< placeholder="Si allunga da sola mentre scrivi"
+> placeholder="Grows as you type"
+< ">Priorità</span>
+> ">Priority</span>
+< f.urgente ? 'Urgente' : 'Normale'
+> f.urgente ? 'Urgent' : 'Normal'
+< @click="reset()">Svuota</button>
+> @click="reset()">Reset</button>
+< busy ? 'Salvo…' : 'Salva movimento'
+> busy ? 'Saving…' : 'Save movement'
+< busy ? 'Salvo…' : 'Salva'
+> busy ? 'Saving…' : 'Save'
+< >Altri campi moderni</h2>
+> >More modern fields</h2>
+< Non partecipano al salvataggio: sono qui per vederli.
+> They are not submitted: they are here to be seen.
+< >Nome (etichetta flottante)</label>
+> >First name (floating label)</label>
+< >Cognome</label>
+> >Last name</label>
+< value="segreto-di-prova"
+> value="test-secret"
+< aria-label="Mostra password"
+> aria-label="Show password"
+< class="block mt-3">Sconto: <strong
+> class="block mt-3">Discount: <strong
+< >Unità (select corta: resta nativa)</label>
+> >Unit (short select: stays native)</label>
+< <option>Pezzi</option><option>Colli</option><option>Bancali</option>
+> <option>Pieces</option><option>Parcels</option><option>Pallets</option>
+< >Controlli a fine turno (checkbox alla jQM: righe grandi da toccare)</span>
+> >End-of-shift checks (jQM-style checkboxes: big rows to tap)</span>
+< checked> Etichette stampate</label>
+> checked> Labels printed</label>
+< > Colli pesati</label>
+> > Parcels weighed</label>
+< > Bolla firmata</label>
+> > Delivery note signed</label>
+< ">Turno</span>
+> ">Shift</span>
+< checked> Mattina</label>
+> checked> Morning</label>
+< > Pomeriggio</label>
+> > Afternoon</label>
+< > Notte</label>
+> > Night</label>
+
+# --- collapsible
+< Sono <code>&lt;details&gt;</code> nativi: si aprono anche senza JavaScript, con la tastiera e la ricerca del browser (Ctrl+F) che apre quello giusto.
+> These are native <code>&lt;details&gt;</code>: they open without JavaScript, from the keyboard, and browser search (Ctrl+F) opens the right one.
+< >A tutta larghezza</h3>
+> >Full width</h3>
+< >Come in jQM, a filo dei bordi</summary>
+> >As in jQM, flush with the edges</summary>
+< Contenuto del collapsible. Il titolo è un <code>ui-btn</code>, l'icona passa da più a meno da sola.
+> Collapsible content. The heading is a <code>ui-btn</code>, the icon switches from plus to minus by itself.
+< >Aperto all'inizio</summary>
+> >Open at start</summary>
+< Con l'attributo <code>open</code>.
+> With the <code>open</code> attribute.
+< >Con il tema b</summary>
+> >With theme b</summary>
+< Basta <code>ui-group-theme-b</code> sul &lt;details&gt;.
+> Just add <code>ui-group-theme-b</code> to the &lt;details&gt;.
+< >Accordion (uno aperto per volta)</h3>
+> >Accordion (one open at a time)</h3>
+< ui-btn">Ricevimento</summary>
+> ui-btn">Receiving</summary>
+< >Controllo DDT</a>
+> >Delivery note check</a>
+< >Etichettatura</a>
+> >Labelling</a>
+< >Stoccaggio</summary>
+> >Storage</summary>
+< <code>name="acc-reparti"</code> uguale su tutti: il browser chiude gli altri da sé, niente JavaScript.
+> Same <code>name="acc-reparti"</code> on all of them: the browser closes the others itself, no JavaScript.
+< ui-btn">Spedizioni</summary>
+> ui-btn">Shipping</summary>
+< >Terzo pannello.</p></div>
+> >Third panel.</p></div>
+
+# --- navbar
+< ui-title">Navbar e tab</h1>
+> ui-title">Navbar and tabs</h1>
+< >Oggi</button>
+> >Today</button>
+< >Settimana</button>
+> >Week</button>
+< >Mese</button>
+> >Month</button>
+< >Oggi</h2>
+> >Today</h2>
+< Le tab di jQM erano una navbar più dei pannelli: qui uguale, con Alpine che decide quale si vede.
+> jQM tabs were a navbar plus some panels: same here, with Alpine choosing which one shows.
+< >Settimana</h2>
+> >Week</h2>
+< <p>Secondo pannello.</p>
+> <p>Second panel.</p>
+< >Mese</h2>
+> >Month</h2>
+< <p>Terzo pannello.</p>
+> <p>Third panel.</p>
+< >Navbar nel contenuto, con icone</h3>
+> >Navbar in the content, with icons</h3>
+< La voce della pagina in cui sei si accende da sola (il router mette <code>aria-current</code>).
+> The entry of the current page lights up by itself (the router sets <code>aria-current</code>).
+< >Barra con bottoni (toolbar)</h3>
+> >Bar with buttons (toolbar)</h3>
+< >3 righe selezionate</span>
+> >3 rows selected</span>
+< style="margin:0">Etichette</button>
+> style="margin:0">Labels</button>
+< style="margin:0">Togli</button>
+> style="margin:0">Remove</button>
+
+# --- popup, dialog, toast
+< data-title="Popup e dialog — jqm2twa"
+> data-title="Popups and dialogs — jqm2twa"
+< >Popup e toast</h1>
+> >Popups and toasts</h1>
+< >Dialog che si aspettano (al posto di alert/confirm/prompt)</h3>
+> >Dialogs you can await (instead of alert/confirm/prompt)</h3>
+< I bottoni restano inerti per un attimo dopo l'apertura: un doppio tocco o l'Invio di uno scanner non confermano per sbaglio.
+> Buttons stay inert for a moment after opening: a double tap or a scanner's Enter cannot confirm by mistake.
+< jqm.alert('Il collo 4471/12 è stato pesato: 12,4 kg.', { title: 'Pesata' }); esito = 'alert chiuso'
+> jqm.alert('Parcel 4471/12 has been weighed: 12.4 kg.', { title: 'Weighing' }); esito = 'alert closed'
+< jqm.confirm('Chiudo il bancale e stampo l\'etichetta?')) ? 'confermato' : 'annullato'
+> jqm.confirm('Close the pallet and print its label?')) ? 'confirmed' : 'cancelled'
+< jqm.confirm('Elimino il movimento 4968? Non si torna indietro.', { title: 'Elimina', ok: 'Elimina', danger: true })) ? 'eliminato' : 'tenuto'
+> jqm.confirm('Delete movement 4968? This cannot be undone.', { title: 'Delete', ok: 'Delete', danger: true })) ? 'deleted' : 'kept'
+< >confirm pericoloso</button>
+> >dangerous confirm</button>
+< jqm.prompt('Quanti colli?', { title: 'Colli', type: 'number', inputmode: 'numeric', value: 1 }); esito = n === null ? 'annullato' : 'colli: ' + n
+> jqm.prompt('How many parcels?', { title: 'Parcels', type: 'number', inputmode: 'numeric', value: 1 }); esito = n === null ? 'cancelled' : 'parcels: ' + n
+< jqm.alert('Codice articolo non trovato in anagrafica.', { type: 'error' }); esito = 'errore letto'
+> jqm.alert('Item code not found.', { type: 'error' }); esito = 'error acknowledged'
+< >alert di errore</button>
+> >error alert</button>
+< aria-live="polite">Esito: <strong
+> aria-live="polite">Result: <strong
+< jqm.toast.success('Movimento salvato')
+> jqm.toast.success('Movement saved')
+< jqm.toast.info('Sincronizzazione in corso')
+> jqm.toast.info('Syncing')
+< jqm.toast.warning('Giacenza sotto la scorta minima')
+> jqm.toast.warning('Stock below minimum')
+< jqm.toast.error('Barcode non riconosciuto')
+> jqm.toast.error('Barcode not recognised')
+< jqm.toast('In basso a destra, 6 secondi', { position: 'bottom-right', duration: 6000 })">in basso a destra</button>
+> jqm.toast('Bottom right, 6 seconds', { position: 'bottom-right', duration: 6000 })">bottom right</button>
+< vfToast('vfToast() di prima: stesso colore, al centro')">vfToast (vecchio)</button>
+> vfToast('The old vfToast(): same colour, centred')">vfToast (legacy)</button>
+< Col mouse sopra il toast si ferma; la X lo chiude. <code>await jqm.toast(…)</code> aspetta che sparisca.
+> Hovering pauses the toast; the X closes it. <code>await jqm.toast(…)</code> waits until it is gone.
+< data-popup="menu-stampa">Menu di stampa</button>
+> data-popup="menu-stampa">Print menu</button>
+< >Popup al centro</button>
+> >Centred popup</button>
+< jqm.tooltip($el, 'Il tooltip (vfTooltip) si chiude da solo dopo 3,5 secondi o al primo tocco.')
+> jqm.tooltip($el, 'The tooltip (vfTooltip) closes itself after 3.5 seconds or on the first tap.')
+< data-rel="close">Etichette collo</a>
+> data-rel="close">Parcel labels</a>
+< data-rel="close">DDT in PDF</a>
+> data-rel="close">Delivery note (PDF)</a>
+< >Bancale 18</h1>
+> >Pallet 18</h1>
+< Un popup "modale" al centro, con il velo dietro. Si chiude con la X, con Esc o toccando fuori.
+> A centred "modal" popup with a backdrop. Close it with the X, Esc or by tapping outside.
+< >Vai alla tabella</a>
+> >Go to the table</a>
+
+# --- tabella
+< colonne: [ [3, 'Colore'], [4, 'Taglia'], [6, 'Prezzo'] ]
+> colonne: [ [3, 'Colour'], [4, 'Size'], [6, 'Price'] ]
+< data-title="Tabella — jqm2twa"
+> data-title="Table — jqm2twa"
+< ui-title">Articoli</h1>
+> ui-title">Items</h1>
+< art.load({ q })">Ricarica</button>
+> art.load({ q })">Reload</button>
+< placeholder="Cerca codice, descrizione, colore…" aria-label="Cerca articoli"
+> placeholder="Search code, description, colour…" aria-label="Search items"
+< data-popup="pop-colonne">Colonne</button>
+> data-popup="pop-colonne">Columns</button>
+< x-cloak>Carico…</span>
+> x-cloak>Loading…</span>
+< righe().length + ' articoli · aggiornato alle ' + art.data?.ora
+> righe().length + ' items · updated at ' + art.data?.ora
+< @click="ordina('codice')">Codice</th>
+> @click="ordina('codice')">Code</th>
+< @click="ordina('descrizione')">Descrizione</th>
+> @click="ordina('descrizione')">Description</th>
+< @click="ordina('colore')">Colore</th>
+> @click="ordina('colore')">Colour</th>
+< <th>Taglia</th>
+> <th>Size</th>
+< @click="ordina('qta')">Giacenza</th>
+> @click="ordina('qta')">Stock</th>
+< @click="ordina('prezzo')">Prezzo</th>
+> @click="ordina('prezzo')">Price</th>
+< ui-badge-error">esaurito</span>
+> ui-badge-error">out of stock</span>
+< x-cloak>Nessun articolo per "<span
+> x-cloak>No items for "<span
+
+# --- ajax
+< ui-title">Ajax senza alert()</h1>
+> ui-title">Ajax without alert()</h1>
+< (e.handled ? ' (già mostrato)' : '')
+> (e.handled ? ' (already shown)' : '')
+< Tre livelli, dal più dichiarativo al più manuale. Nelle pagine di tutti i giorni bastano i primi due: <strong>niente promise, niente try/catch</strong>.
+> Three levels, from the most declarative to the most manual. Everyday pages need only the first two: <strong>no promises, no try/catch</strong>.
+< >1. Un modulo: jqmForm</summary>
+> >1. A form: jqmForm</summary>
+< Controlli del browser → conferma → POST → toast → svuota, con gli errori 422 del server sotto i campi. Esempio vero nella pagina <a href="#p-form">Form</a>.
+> Browser validation → confirm → POST → toast → reset, with the server's 422 errors under the fields. Live example on the <a href="#p-form">Forms</a> page.
+< confirm: 'Confermi il salvataggio?',
+> confirm: 'Save these changes?',
+< &lt;button type="submit" :disabled="busy"&gt;Salva&lt;/button&gt;
+> &lt;button type="submit" :disabled="busy"&gt;Save&lt;/button&gt;
+< >2. Dei dati da mostrare: jqm.resource</summary>
+> >2. Data to display: jqm.resource</summary>
+< <code>loading</code>, <code>error</code> e <code>data</code> già reattivi. Una richiesta nuova <strong>annulla</strong> quella in corso: qui sotto le ricerche corte sono apposta più lente (1,2 s meno 0,3 s a lettera), eppure vince sempre l'ultima digitata.
+> <code>loading</code>, <code>error</code> and <code>data</code> are already reactive. A new request <strong>cancels</strong> the one in flight: below, short searches are deliberately slower (1.2 s minus 0.3 s per letter), yet the last one typed always wins.
+< placeholder="Scrivi veloce: c, ca, cam, cami…" aria-label="Ricerca con annullamento"
+> placeholder="Type fast: s, sh, shi, shir…" aria-label="Search with cancellation"
+< x-cloak>cerco "<span
+> x-cloak>searching "<span
+< >Risultati per "<strong x-text="cerca.data?.q"></strong>": <strong x-text="cerca.data?.articoli.length"></strong> articoli</span>
+> >Results for "<strong x-text="cerca.data?.q"></strong>": <strong x-text="cerca.data?.articoli.length"></strong> items</span>
+< >3. A mano: await jqm.get / jqm.post</summary>
+> >3. By hand: await jqm.get / jqm.post</summary>
+< Per i casi fuori dagli schemi. Un errore si mostra da solo e interrompe la funzione, come il vecchio <code>.fail(vfFail)</code> saltava il success.
+> For unusual cases. An error shows itself and stops the function, just as the old <code>.fail(vfFail)</code> skipped success.
+< .articoli.length + ' articoli')">GET ok</button>
+> .articoli.length + ' items')">GET ok</button>
+< >Lenta (loader)</button>
+> >Slow (loader)</button>
+< return 'questa riga non gira' })">Errore 500</button>
+> return 'this line never runs' })">Error 500</button>
+< return 'mai' })">Fatal PHP (HTML)</button>
+> return 'never' })">PHP fatal (HTML)</button>
+< return 'mai' })">Timeout 1 s</button>
+> return 'never' })">Timeout 1 s</button>
+< jqm.toast.warning('Gestito da me: ' + e.status); return 'gestito nel catch' } })">Errore gestito da me</button>
+> jqm.toast.warning('Handled by me: ' + e.status); return 'handled in catch' } })">Error handled by me</button>
+< return r.length + ' risposte in ' + Math.round(performance.now() - t) + ' ms (una alla volta: oltre 2400)' })">3 in parallelo</button>
+> return r.length + ' answers in ' + Math.round(performance.now() - t) + ' ms (one at a time: over 2400)' })">3 in parallel</button>
+< error: 'Messaggio di una pagina vecchia' } }, 'error', 'Errore'); return 'vfFail() ora apre il dialog' })">vfFail (vecchio)</button>
+> error: 'Message from a legacy page' } }, 'error', 'Error'); return 'vfFail() now opens the dialog' })">vfFail (legacy)</button>
+< log.join('\n') || 'Il registro delle prove appare qui.'
+> log.join('\n') || 'The test log appears here.'
+< <h4>Prima</h4>
+> <h4>Before</h4>
+< if (confirm("Confermi il salvataggio?")) {
+> if (confirm("Save these changes?")) {
+< <h4>Adesso</h4>
+> <h4>Now</h4>
+< if (await jqm.confirm('Confermi il salvataggio?')) {
+> if (await jqm.confirm('Save these changes?')) {
+
+# --- autocomplete e filtri
+< >1. Dal server: jqmAutocomplete</h3>
+> >1. From the server: jqmAutocomplete</h3>
+< Dalla seconda lettera chiede al server (<code>api.php?action=comuni</code>) i capoluoghi che iniziano o contengono quello che scrivi. Frecce, Invio, Esc. Una richiesta nuova annulla la precedente.
+> From the second letter it asks the server (<code>api.php?action=comuni</code>) for Italian provincial capitals starting with or containing what you type. Arrows, Enter, Esc. A new request cancels the previous one.
+< jqm.toast.success('Scelto: ' + $event.detail.nome)
+> jqm.toast.success('Chosen: ' + $event.detail.nome)
+< >Capoluogo di provincia</label>
+> >Italian provincial capital</label>
+< x-show="r.loading && !items.length">Cerco…</li>
+> x-show="r.loading && !items.length">Searching…</li>
+< >Nessun capoluogo per "<span
+> >No capital for "<span
+< 'Altri ' + ((r.data?.totale ?? 0) - items.length) + ': scrivi qualche lettera in più'
+> ((r.data?.totale ?? 0) - items.length) + ' more: type a few more letters'
+< aria-live="polite">Scelto: <strong
+> aria-live="polite">Chosen: <strong
+< >2. Locale: la lista compare scrivendo (data-filter-reveal)</h3>
+> >2. Local: the list appears as you type (data-filter-reveal)</h3>
+< Come l'autocomplete "locale" delle demo jQM: le righe ci sono già nella pagina e restano nascoste finché non scrivi.
+> Like the "local" autocomplete of the jQM demos: the rows are already in the page and stay hidden until you type.
+< placeholder="Regione (prova: ve, lo, sic)…" aria-label="Cerca una regione"
+> placeholder="Italian region (try: ve, lo, sic)…" aria-label="Search a region"
+< data-filter-empty="Nessuna regione"
+> data-filter-empty="No region"
+< >3. Ricerca su testo nascosto: data-filtertext</h3>
+> >3. Hidden-text search: data-filtertext</h3>
+< Ogni riga si cerca su quello che c'è in <code>data-filtertext</code>, non su quello che si vede: codici a barre,
+> Each row is matched on its <code>data-filtertext</code>, not on what you see: barcodes,
+< sigle, sinonimi. Con un lettore di codici a barre basta "sparare" il codice nel campo.
+> short codes, synonyms. With a barcode reader you just scan into the field.
+< data-filter-empty="Nessun articolo con quel codice o nome"
+> data-filter-empty="No item with that code or name"
+< placeholder="Nome, sigla o EAN…" aria-label="Cerca per nome, sigla o codice a barre"
+> placeholder="Name, short code or EAN…" aria-label="Search by name, short code or barcode"
+< Prova:
+> Try:
+< 'navy', 'cammello', 'lana'
+> 'navy', 'camel', 'wool'
+< data-filtertext="Felpa girocollo blu notte navy marine BLN 8001234500018"><a href="#" class="ui-btn"><h2>Felpa girocollo</h2><p>Blu notte</p>
+> data-filtertext="Crew-neck sweatshirt midnight blue navy marine BLN 8001234500018"><a href="#" class="ui-btn"><h2>Crew-neck sweatshirt</h2><p>Midnight blue</p>
+< data-filtertext="Cardigan lana cammello beige CAM 8001234500025"><a href="#" class="ui-btn"><h2>Cardigan</h2><p>Cammello</p>
+> data-filtertext="Wool cardigan camel beige CAM 8001234500025"><a href="#" class="ui-btn"><h2>Cardigan</h2><p>Camel</p>
+< data-filtertext="Pantalone cargo verde salvia sage SAL 8001234500032"><a href="#" class="ui-btn"><h2>Pantalone cargo</h2><p>Verde salvia</p>
+> data-filtertext="Cargo trousers sage green SAL 8001234500032"><a href="#" class="ui-btn"><h2>Cargo trousers</h2><p>Sage green</p>
+< data-filtertext="Dolcevita lana nero black NER 8001234500049"><a href="#" class="ui-btn"><h2>Dolcevita</h2><p>Nero</p>
+> data-filtertext="Wool turtleneck black NER 8001234500049"><a href="#" class="ui-btn"><h2>Turtleneck</h2><p>Black</p>
+< data-filtertext="Giacca imbottita bordeaux wine BOR 8001234500056"><a href="#" class="ui-btn"><h2>Giacca imbottita</h2><p>Bordeaux</p>
+> data-filtertext="Padded jacket burgundy wine BOR 8001234500056"><a href="#" class="ui-btn"><h2>Padded jacket</h2><p>Burgundy</p>
+
+# --- tabella paginata
+< data-title="Tabella paginata — jqm2twa"
+> data-title="Paged table — jqm2twa"
+< ui-title">Catalogo</h1>
+> ui-title">Catalogue</h1>
+< Pagine, ordinamento e ricerca li fa il server (<code>api.php?action=articoli_pagina</code>): al browser arrivano solo le righe
+> Paging, sorting and search are done by the server (<code>api.php?action=articoli_pagina</code>): the browser only receives the rows
+< della pagina. Le richieste superate (clic veloci sulle pagine, ricerca mentre scrivi) vengono annullate.
+> of the current page. Outdated requests (fast page clicks, search as you type) are cancelled.
+< placeholder="Cerca codice, descrizione, categoria…" aria-label="Cerca nel catalogo"
+> placeholder="Search code, description, category…" aria-label="Search the catalogue"
+< style="margin:0">Righe
+> style="margin:0">Rows
+< style="margin:0">Ordina
+> style="margin:0">Sort
+< value="codice:asc">Codice</option>
+> value="codice:asc">Code</option>
+< >Descrizione A–Z</option>
+> >Description A–Z</option>
+< >Giacenza, prima le basse</option>
+> >Stock, lowest first</option>
+< >Prezzo, prima i più alti</option>
+> >Price, highest first</option>
+< >Prezzo, prima i più bassi</option>
+> >Price, lowest first</option>
+< >Aggiornati di recente</option>
+> >Recently updated</option>
+< @click="sortBy('codice')">Codice</th>
+> @click="sortBy('codice')">Code</th>
+< @click="sortBy('descrizione')">Descrizione</th>
+> @click="sortBy('descrizione')">Description</th>
+< @click="sortBy('categoria')">Categoria</th>
+> @click="sortBy('categoria')">Category</th>
+< @click="sortBy('qta')">Giacenza</th>
+> @click="sortBy('qta')">Stock</th>
+< @click="sortBy('prezzo')">Prezzo</th>
+> @click="sortBy('prezzo')">Price</th>
+< @click="sortBy('aggiornato')">Aggiornato</th>
+> @click="sortBy('aggiornato')">Updated</th>
+< aria-label="Pagine del catalogo"
+> aria-label="Catalogue pages"
+< from + '–' + to + ' di ' + total
+> from + '–' + to + ' of ' + total
+< >Precedente</button>
+> >Previous</button>
+< >Successiva</button>
+> >Next</button>
+
+# --- template
+< [{ nome: '<b>Nome con HTML</b> & &quot;virgolette&quot;', ruolo: '<script> resta testo', ultimo: 'ora'
+> [{ nome: '<b>Name with HTML</b> & &quot;quotes&quot;', ruolo: '<script> stays text', ultimo: 'now'
+< Tre modi di costruire una listview dai dati. Il primo è quello da usare nelle pagine nuove; gli altri due servono per le pagine vecchie e per l'HTML che il server sa già fare.
+> Three ways to build a listview from data. Use the first for new pages; the other two are for legacy pages and for HTML the server already produces.
+< x-show="u.loading">Carico…</li>
+> x-show="u.loading">Loading…</li>
+< <p>{{ruolo}} · ultimo accesso {{ultimo}}</p>
+> <p>{{ruolo}} · last seen {{ultimo}}</p>
+< @click="disegna()">Disegna</button>
+> @click="disegna()">Render</button>
+< >Dato con HTML</button>
+> >Data with HTML</button>
+< >Premi "Disegna"</li>
+> >Press "Render"</li>
+< // {{nome}} passa da hesc(): "&lt;b&gt;" resta testo</code></pre>
+> // {{nome}} goes through hesc(): "&lt;b&gt;" stays text</code></pre>
+< >3. HTML dal server (jqm.load)</h3>
+> >3. HTML from the server (jqm.load)</h3>
+< fine ? 'Tutti caricati' : 'Carica altri 4'
+> fine ? 'All loaded' : 'Load 4 more'
+< // i @click nel frammento funzionano:
+> // @click inside the fragment works:
+< // Alpine accende da sé l'HTML aggiunto</code></pre>
+> // Alpine initialises added HTML by itself</code></pre>
+
+# --- pannelli e action sheet
+< data-title="Pannelli e action sheet — jqm2twa"
+> data-title="Panels and action sheets — jqm2twa"
+< ui-title">Pannelli</h1>
+> ui-title">Panels</h1>
+< ui-btn-right">Filtri</a>
+> ui-btn-right">Filters</a>
+< >Pannelli laterali (come in jQM)</h3>
+> >Side panels (as in jQM)</h3>
+< Si aprono con un normale <code>&lt;a href="#id-pannello"&gt;</code>. Le classi sono quelle finali di jQM: <code>
+> Open them with a plain <code>&lt;a href="#panel-id"&gt;</code>. The classes are jQM's final ones: <code>
+< ui-icon-gear">A destra, con un form</a>
+> ui-icon-gear">On the right, with a form</a>
+< ui-icon-lock">Non si chiude toccando fuori</a>
+> ui-icon-lock">Stays open on outside tap</a>
+< >Action sheet (in jQM non c'erano)</h3>
+> >Action sheets (not in jQM)</h3>
+< Un pannello che <strong>sale dal basso</strong> o <strong>scende dall'alto</strong>. Si aspetta con
+> A panel that <strong>rises from the bottom</strong> or <strong>drops from the top</strong>. You
+< <code>await</code>: restituisce il valore del bottone toccato, o <code>null</code> se si chiude
+> <code>await</code> it: it returns the value of the tapped button, or <code>null</code> if dismissed
+< (velo, Esc, Annulla, o trascinando la maniglia verso il bordo). Sul telefono è a tutta larghezza, sul desktop un riquadro centrato.
+> (backdrop, Esc, Cancel, or dragging the handle to the edge). Full width on phones, a centred box on desktop.
+< esito = v ? 'stampa: ' + v : 'chiuso senza scegliere'">Dal basso: stampa</button>
+> esito = v ? 'print: ' + v : 'closed without choosing'">From the bottom: print</button>
+< esito = v === 'applica' ? 'filtri applicati' : 'filtri lasciati com\'erano'">Dall'alto: filtri</button>
+> esito = v === 'apply' ? 'filters applied' : 'filters left unchanged'">From the top: filters</button>
+< title: 'Collo 4471/12', message: 'Bancale 18 · 12,4 kg'
+> title: 'Parcel 4471/12', message: 'Pallet 18 · 12.4 kg'
+< { label: 'Ristampa etichetta', value: 'stampa', icon: 'tag' },
+> { label: 'Reprint label', value: 'reprint', icon: 'tag' },
+< { label: 'Sposta in un altro bancale', value: 'sposta', icon: 'forward' },
+> { label: 'Move to another pallet', value: 'move', icon: 'forward' },
+< { label: 'Segna come danneggiato', value: 'danno', icon: 'alert' },
+> { label: 'Mark as damaged', value: 'damaged', icon: 'alert' },
+< { label: 'Elimina il collo', value: 'elimina', icon: 'delete', danger: true } ] });
+> { label: 'Delete parcel', value: 'delete', icon: 'delete', danger: true } ] });
+< if (v === 'elimina' && !(await jqm.confirm('Elimino il collo 4471/12?', { danger: true, ok: 'Elimina' }))) { esito = 'eliminazione annullata'; return; }
+> if (v === 'delete' && !(await jqm.confirm('Delete parcel 4471/12?', { danger: true, ok: 'Delete' }))) { esito = 'deletion cancelled'; return; }
+< esito = v ? 'azione: ' + v : 'annullato'">jqm.actions(): menu di azioni</button>
+> esito = v ? 'action: ' + v : 'cancelled'">jqm.actions(): action menu</button>
+< title: 'Vai a', items: [ { label: 'Ricevimento', value: 'ricevimento', icon: 'arrow-d' }, { label: 'Spedizioni', value: 'spedizioni', icon: 'arrow-u' } ] }); esito = v ? 'vai a: ' + v : 'annullato'">jqm.actions() dall'alto</button>
+> title: 'Go to', items: [ { label: 'Receiving', value: 'receiving', icon: 'arrow-d' }, { label: 'Shipping', value: 'shipping', icon: 'arrow-u' } ] }); esito = v ? 'go to: ' + v : 'cancelled'">jqm.actions() from the top</button>
+< ui-body ui-corner-all" aria-live="polite">Esito:
+> ui-body ui-corner-all" aria-live="polite">Result:
+< aria-label="Filtri rapidi"
+> aria-label="Quick filters"
+< >Filtri rapidi</h1>
+> >Quick filters</h1>
+< aria-label="Periodo"
+> aria-label="Period"
+< x-model="periodo"> Oggi</label>
+> x-model="periodo"> Today</label>
+< x-model="periodo"> Settimana</label>
+> x-model="periodo"> Week</label>
+< x-model="periodo"> Mese</label>
+> x-model="periodo"> Month</label>
+< </span> Solo urgenti</label>
+> </span> Urgent only</label>
+< data-value="applica">Applica
+> data-value="apply">Apply
+
+# --- FAB
+< cliente: 'Nuovo cliente'
+> cliente: 'New customer'
+< jqm.toast.success('DDT ' + id + ' creato')
+> jqm.toast.success('DN ' + id + ' created')
+< Il pulsante tondo in basso a destra apre un <strong>ventaglio</strong> di azioni. Da usare per <strong>una</strong>
+> The round button at the bottom right opens a <strong>speed dial</strong> of actions. Use it for <strong>one</strong>
+< azione principale ovvia (o poche, con una che domina); per un menu di tante azioni meglio un action sheet.
+> obvious main action (or a few, with one dominating); for a long menu an action sheet is better.
+< >I tocchi sbagliati che evita</summary>
+> >The mis-taps it prevents</summary>
+< <strong>Si apre e si richiude subito</strong>: il "click fuori" sta sul contenitore, non sul ventaglio, altrimenti il tocco che apre viene riletto come "fuori".
+> <strong>Opens and closes at once</strong>: "click outside" is on the container, not on the dial, otherwise the opening tap counts as "outside".
+< <strong>Il tocco passa sotto</strong>: il velo chiude al <em>click</em>, non al primo contatto, e il click se lo tiene lui; la riga dietro non si apre.
+> <strong>Tap falls through</strong>: the backdrop closes on <em>click</em>, not on first contact, and keeps the click; the row behind does not open.
+< <strong>Doppio tocco = azione scelta per sbaglio</strong>: le azioni restano inerti 350 ms dopo l'apertura.
+> <strong>Double tap picks an action by mistake</strong>: actions stay inert for 350 ms after opening.
+< <strong>Doppio salvataggio</strong>: mentre l'azione è in corso un altro tocco viene ignorato (il contatore sotto conta le esecuzioni vere).
+> <strong>Double save</strong>: while an action is running further taps are ignored (the counter below counts real runs).
+< <strong>Copre l'ultima riga</strong>: la pagina con un FAB lascia spazio in fondo; con un footer fisso il FAB sale da solo sopra.
+> <strong>Covers the last row</strong>: a page with a FAB leaves room at the bottom; with a fixed footer the FAB moves above it.
+< <strong>Salta durante le transizioni</strong>: un <code>fixed</code> dentro una pagina che si muove (transizione, pannello push/reveal) seguirebbe la pagina; in quei momenti è nascosto.
+> <strong>Jumps during transitions</strong>: a <code>fixed</code> element inside a moving page (transition, push/reveal panel) would follow the page; it is hidden meanwhile.
+< >Varianti (qui ferme, per vederle)</h3>
+> >Variants (static here, just to show them)</h3>
+< aria-label="Aggiungi"
+> aria-label="Add"
+< aria-label="Cerca">
+> aria-label="Search">
+< </span> Scansiona</button>
+> </span> Scan</button>
+< <h3>DDT di oggi <span class="ui-badge" x-text="'azioni eseguite: ' + eseguite">
+> <h3>Today's delivery notes <span class="ui-badge" x-text="'actions run: ' + eseguite">
+< jqm.toast.info('Aperto DDT ' + r.id)"><span x-text="'DDT ' + r.id
+> jqm.toast.info('Opened DN ' + r.id)"><span x-text="'DN ' + r.id
+< ui-icon-bars">Pannelli</a>
+> ui-icon-bars">Panels</a>
+< run(() => nuovo())">Nuovo DDT <span
+> run(() => nuovo())">New delivery note <span
+< jqm.toast.info('Fotocamera aperta (finta)') })">Scansiona <span
+> jqm.toast.info('Camera opened (fake)') })">Scan <span
+< jqm.toast.success('Stampa: ' + v) } })">Stampa… <span
+> jqm.toast.success('Print: ' + v) } })">Print… <span
+< aria-label="Azioni">
+> aria-label="Actions">
+
+# --- slider
+< >Singolo, con la casella del numero (come jQM)</h3>
+> >Single, with number box (as in jQM)</h3>
+< >Quantità da prelevare</label>
+> >Quantity to pick</label>
+< aria-label="Quantità"
+> aria-label="Quantity"
+< >Singolo a scatti, con il valore che segue il cursore</h3>
+> >Single, stepped, value follows the thumb</h3>
+< <label for="sl-sconto">Sconto</label>
+> <label for="sl-sconto">Discount</label>
+< <h3>Disabilitato</h3>
+> <h3>Disabled</h3>
+< aria-label="Esempio disabilitato"
+> aria-label="Disabled example"
+< >Doppio, con i numeri</h3>
+> >Range, with numbers</h3>
+< id="lbl-prezzo">Prezzo</span>
+> id="lbl-prezzo">Price</span>
+<                         da <input
+>                         from <input
+<                         a <input
+>                         to <input
+< aria-label="Prezzo minimo"
+> aria-label="Minimum price"
+< aria-label="Prezzo massimo"
+> aria-label="Maximum price"
+< style="margin:0">Da <strong x-text="text(lo)"></strong> a <strong
+> style="margin:0">From <strong x-text="text(lo)"></strong> to <strong
+< >Doppio, con le lettere: taglie</h3>
+> >Range, with letters: sizes</h3>
+< <span id="lbl-taglie">Taglie</span>
+> <span id="lbl-taglie">Sizes</span>
+< aria-label="Taglia minima"
+> aria-label="Minimum size"
+< aria-label="Taglia massima"
+> aria-label="Maximum size"
+< :aria-label="'Porta a ' + text(i)"
+> :aria-label="'Move to ' + text(i)"
+< >Doppio, con le lettere: iniziale del cognome</h3>
+> >Range, with letters: surname initial</h3>
+< Clienti con cognome da <strong x-text="text(lo)"></strong> a <strong
+> Customers with surname from <strong x-text="text(lo)"></strong> to <strong
+< aria-label="Dalla lettera"
+> aria-label="From letter"
+< aria-label="Alla lettera"
+> aria-label="To letter"
+
+# --- commenti che restano visibili nel sorgente inglese
+< // SINCRONO e prima del CSS: il tema deve esserci al primo disegno, se no
+> // SYNCHRONOUS and before the CSS: the theme must be there on first paint, or
+< // la pagina nasce chiara e poi salta allo scuro. Lo stesso valore lo
+> // the page starts light and then jumps to dark. jqm.theme() keeps the
+< // tiene jqm.theme() in localStorage.
+> // same value in localStorage.
+< // finto salvataggio
+> // fake save

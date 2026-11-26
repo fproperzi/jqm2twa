@@ -1,0 +1,1572 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>jqm2twa</title>
+<script>
+    // SINCRONO e prima del CSS: il tema deve esserci al primo disegno, se no
+    // la pagina nasce chiara e poi salta allo scuro. Lo stesso valore lo
+    // tiene jqm.theme() in localStorage.
+    (function () {
+        var t = localStorage.getItem('jqm-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'b' : 'a';
+        if (t === 'b') document.documentElement.classList.add('theme-b');
+    })();
+</script>
+<link rel="stylesheet" href="css/app.css?v=11">
+<!-- Solo per la demo senza PHP (GitHub Pages): altrove non fa niente. -->
+<script defer src="js/demo-api.js?v=1"></script>
+<script defer src="js/jqm.js?v=8"></script>
+<script defer src="js/alpine.min.js?v=3"></script>
+</head>
+<body>
+
+<!-- =====================================================================
+     PANNELLO DI NAVIGAZIONE (esterno alle pagine, come i pannelli "external"
+     di jQM 1.4). Telefono: si apre col bottone ☰. Desktop: sempre aperto.
+     ===================================================================== -->
+<nav id="nav" class="ui-panel ui-panel-docked" aria-label="Sezioni della demo">
+    <div class="ui-panel-inner">
+        <div class="mb-4 flex items-center justify-between">
+            <div>
+                <div class="text-lg font-bold">jqm2twa</div>
+                <div class="text-sm text-ui-muted">jQuery Mobile → Tailwind + Alpine</div>
+            </div>
+            <a href="#" data-rel="close" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-delete ui-mini md:hidden">Chiudi</a>
+        </div>
+        <!-- Senza ui-listview-inset = data-inset="false" di jQM: a tutta larghezza. -->
+        <ul class="ui-listview">
+            <li><a href="#home" class="ui-btn ui-btn-icon-left ui-icon-home">Inizio</a></li>
+            <li class="ui-li-divider">Widget</li>
+            <li><a href="#p-buttons" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Bottoni e griglie</a></li>
+            <li><a href="#p-list" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Liste</a></li>
+            <li><a href="#p-form" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Form</a></li>
+            <li><a href="#p-collapsible" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Collapsible</a></li>
+            <li><a href="#p-navbar" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Navbar e tab</a></li>
+            <li><a href="#p-popup" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Popup, dialog, toast</a></li>
+            <li><a href="#p-table" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Tabella</a></li>
+            <li><a href="#p-autocomplete" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Autocomplete e filtri</a></li>
+            <li><a href="#p-panels" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Pannelli e action sheet</a></li>
+            <li><a href="#p-fab" class="ui-btn ui-btn-icon-right ui-icon-carat-r">FAB</a></li>
+            <li><a href="#p-slider" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Slider</a></li>
+            <li class="ui-li-divider">Dati</li>
+            <li><a href="#p-ajax" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Ajax senza alert()</a></li>
+            <li><a href="#p-pager" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Tabella paginata</a></li>
+            <li><a href="#p-template" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Template: JSON e HTML</a></li>
+        </ul>
+        <div class="mt-6" x-data>
+            <label class="ui-switch">
+                <input type="checkbox" role="switch" :checked="$store.jqm.theme === 'b'" @change="jqm.theme($event.target.checked ? 'b' : 'a')">
+                <span class="ui-switch-track"></span>
+                Tema scuro (b)
+            </label>
+            <!-- Cambia lingua restando sulla stessa pagina (l'hash). index.en.html
+                 è generata da tools/en.php. -->
+            <a href="index.en.html" hreflang="en" class="ui-btn ui-corner-all ui-mini ui-btn-icon-left ui-icon-navigation"
+               onclick="this.href = this.getAttribute('href').split('#')[0] + location.hash">English</a>
+        </div>
+    </div>
+</nav>
+
+<!-- =====================================================================
+     PANNELLI DI ESEMPIO (pagina "Pannelli e action sheet"). Stanno FUORI
+     dalle pagine come i pannelli "external" di jQM 1.4: con push e reveal la
+     pagina si sposta con un transform, e un pannello dentro si sposterebbe
+     con lei.
+     ===================================================================== -->
+<div id="pn-overlay" class="ui-panel ui-panel-position-left ui-panel-display-overlay" aria-label="Pannello overlay">
+    <div class="ui-panel-inner">
+        <h3 class="text-lg font-bold">Overlay</h3>
+        <p class="my-3">Scorre <strong>sopra</strong> la pagina, che resta ferma. È il modo predefinito.</p>
+        <p class="my-3 text-sm text-ui-muted">Si chiude toccando fuori, con Esc, col bottone, o trascinandolo a sinistra col dito.</p>
+        <a href="#" data-rel="close" class="ui-btn ui-corner-all ui-shadow ui-btn-icon-left ui-icon-delete">Chiudi</a>
+    </div>
+</div>
+<div id="pn-push" class="ui-panel ui-panel-position-left ui-panel-display-push" aria-label="Pannello push">
+    <div class="ui-panel-inner">
+        <h3 class="text-lg font-bold">Push</h3>
+        <p class="my-3">Pannello e pagina scorrono <strong>insieme</strong>: la pagina viene spinta a destra.</p>
+        <a href="#" data-rel="close" class="ui-btn ui-corner-all ui-shadow ui-btn-icon-left ui-icon-delete">Chiudi</a>
+    </div>
+</div>
+<div id="pn-reveal" class="ui-panel ui-panel-position-left ui-panel-display-reveal" aria-label="Pannello reveal">
+    <div class="ui-panel-inner">
+        <h3 class="text-lg font-bold">Reveal</h3>
+        <p class="my-3">La pagina scorre via e <strong>scopre</strong> il pannello che stava sotto.</p>
+        <p class="my-3 text-sm text-ui-muted">Sul desktop, col menu fisso a sinistra, sale sopra il menu (se no starebbe sotto e non si vedrebbe).</p>
+        <a href="#" data-rel="close" class="ui-btn ui-corner-all ui-shadow ui-btn-icon-left ui-icon-delete">Chiudi</a>
+    </div>
+</div>
+<div id="pn-filtri" class="ui-panel ui-panel-position-right" aria-label="Filtri"
+     x-data="{ soloDisponibili: true, categoria: 'tutte' }">
+    <div class="ui-panel-inner">
+        <div class="mb-3 flex items-center justify-between">
+            <h3 class="text-lg font-bold">Filtri</h3>
+            <a href="#" data-rel="close" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-delete" style="margin:0">Chiudi</a>
+        </div>
+        <label class="ui-switch">
+            <input type="checkbox" role="switch" x-model="soloDisponibili">
+            <span class="ui-switch-track"></span> Solo disponibili
+        </label>
+        <span class="mt-3 block">Categoria</span>
+        <div class="ui-controlgroup ui-corner-all">
+            <label class="ui-radio"><input type="radio" name="pn-cat" value="tutte" x-model="categoria"> Tutte</label>
+            <label class="ui-radio"><input type="radio" name="pn-cat" value="maglieria" x-model="categoria"> Maglieria</label>
+            <label class="ui-radio"><input type="radio" name="pn-cat" value="capispalla" x-model="categoria"> Capispalla</label>
+        </div>
+        <button type="button" class="ui-btn ui-corner-all ui-shadow ui-btn-primary mt-4"
+                @click="jqm.panel('pn-filtri', false); jqm.toast.success('Filtri: ' + categoria + (soloDisponibili ? ', solo disponibili' : ''))">Applica</button>
+    </div>
+</div>
+<div id="pn-fisso" class="ui-panel ui-panel-position-right ui-swatch-b" data-dismissible="false" aria-label="Pannello non chiudibile toccando fuori">
+    <div class="ui-panel-inner">
+        <h3 class="text-lg font-bold">Resta aperto</h3>
+        <p class="my-3"><code>data-dismissible="false"</code>: toccare fuori non lo chiude e la pagina sotto resta <strong>usabile</strong> (prova a scorrerla o a premere i bottoni).</p>
+        <p class="my-3 text-sm text-ui-muted">Tema b con <code>ui-swatch-b</code>.</p>
+        <a href="#" data-rel="close" class="ui-btn ui-corner-all ui-shadow ui-btn-icon-left ui-icon-delete">Chiudi</a>
+    </div>
+</div>
+
+
+<!-- Usato da Pannelli e da FAB, quindi FUORI dalle pagine: dentro una pagina
+     nascosta il dialog si aprirebbe invisibile (jqm.sheet lo rifiuta). -->
+<dialog id="sh-stampa" class="ui-sheet ui-sheet-bottom" aria-label="Stampa">
+    <div class="ui-sheet-handle" aria-hidden="true"></div>
+    <div class="ui-sheet-head">
+        <h1 class="ui-sheet-title">Stampa</h1>
+        <p class="ui-sheet-msg">Ordine 9012 · Boutique Aurora</p>
+    </div>
+    <div class="ui-sheet-body">
+        <ul class="ui-listview ui-listview-inset ui-corner-all">
+            <li><button type="button" class="ui-btn ui-btn-icon-left ui-icon-tag" data-value="etichette">Etichette collo</button></li>
+            <li><button type="button" class="ui-btn ui-btn-icon-left ui-icon-bullets" data-value="packing">Packing list</button></li>
+            <li><button type="button" class="ui-btn ui-btn-icon-left ui-icon-action" data-value="ddt">DDT in PDF</button></li>
+        </ul>
+        <button type="button" class="ui-btn ui-corner-all ui-sheet-cancel" data-rel="close">Annulla</button>
+    </div>
+</dialog>
+
+<!-- =====================================================================
+     HOME
+     ===================================================================== -->
+<div class="ui-page" id="home" data-default data-title="jqm2twa — jQuery Mobile in Tailwind">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">jqm2twa</h1>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-3xl">
+            <p>
+                Il layout di <strong>jQuery Mobile 1.4.5</strong> rifatto in <strong>Tailwind CSS v4</strong> con
+                <strong>Alpine.js</strong>: stessi colori, stesse barre, stesse liste, ma senza jQuery e senza la
+                trasformazione dei <code>data-*</code>. Si scrive direttamente l'HTML finale, con i nomi delle classi
+                che si leggevano nell'ispettore (<code>ui-btn</code>, <code>ui-listview</code>…).
+            </p>
+            <p class="text-ui-muted text-sm">
+                Le pagine sono tutte in questo file, come il multipagina di jQM: si cambia pagina con
+                <code>&lt;a href="#p-form"&gt;</code> e il tasto indietro del browser funziona.
+            </p>
+
+            <ul class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                <li class="ui-li-divider">Widget delle demo jQM</li>
+                <li><a href="#p-buttons" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Bottoni e griglie</h2><p>ui-btn, icone, controlgroup, ui-grid-a…d</p></a></li>
+                <li><a href="#p-list" class="ui-btn ui-btn-icon-right ui-icon-carat-r" data-transition="slide"><h2>Liste</h2><p>Divisori, contatori, miniature, split button, filtro</p></a></li>
+                <li class="ui-li-has-count"><a href="#p-form" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Form</h2><p>Gruppi, etichette flottanti, select con ricerca, errori dal server</p><span class="ui-li-count">nuovo</span></a></li>
+                <li><a href="#p-collapsible" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Collapsible e accordion</h2><p>&lt;details&gt; nativi con il look di jQM</p></a></li>
+                <li><a href="#p-navbar" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Navbar e tab</h2><p>Barre di bottoni in header e footer</p></a></li>
+                <li><a href="#p-popup" class="ui-btn ui-btn-icon-right ui-icon-carat-r" data-transition="pop"><h2>Popup, dialog e toast</h2><p>alert/confirm/prompt che si aspettano con await</p></a></li>
+                <li><a href="#p-table" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Tabella</h2><p>Reflow sul telefono, colonne a scelta sul desktop</p></a></li>
+                <li><a href="#p-autocomplete" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Autocomplete e filtri</h2><p>Dal server, data-filter-reveal, data-filtertext</p></a></li>
+                <li class="ui-li-has-count"><a href="#p-panels" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Pannelli e action sheet</h2><p>Overlay, push, reveal; fogli dall'alto e dal basso</p><span class="ui-li-count">plus</span></a></li>
+                <li class="ui-li-has-count"><a href="#p-fab" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>FAB</h2><p>Pulsante flottante e ventaglio, senza tocchi sbagliati</p><span class="ui-li-count">plus</span></a></li>
+                <li><a href="#p-slider" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Slider</h2><p>Singoli, doppi, doppi con lettere</p></a></li>
+                <li class="ui-li-divider">Dati</li>
+                <li class="ui-li-has-count"><a href="#p-ajax" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Ajax senza alert()</h2><p>Errori del server, loader, richieste annullate</p><span class="ui-li-count">nuovo</span></a></li>
+                <li class="ui-li-has-count"><a href="#p-pager" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Tabella paginata dal server</h2><p>Pagine, ordinamento e ricerca fatti in PHP</p><span class="ui-li-count">plus</span></a></li>
+                <li><a href="#p-template" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Template: JSON e HTML</h2><p>x-for, &lt;template&gt; con {{campo}}, frammenti dal server</p></a></li>
+            </ul>
+
+            <details class="ui-collapsible ui-collapsible-inset ui-corner-all">
+                <summary class="ui-collapsible-heading ui-btn">Da jQM a qui: cosa cambia nel markup</summary>
+                <div class="ui-collapsible-content">
+                    <div class="ui-table-scroll">
+                        <table class="ui-table ui-table-stroke text-sm">
+                            <thead><tr><th>jQuery Mobile</th><th>Qui</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>data-role="page"</code></td><td><code>class="ui-page"</code> + id; eventi <code>page-create</code>, <code>page-show</code>, <code>page-hide</code></td></tr>
+                                <tr><td><code>data-role="header" data-position="fixed"</code></td><td><code>ui-header ui-header-fixed</code> (sticky)</td></tr>
+                                <tr><td><code>data-role="button" data-icon="gear"</code></td><td><code>ui-btn ui-corner-all ui-shadow ui-btn-icon-left ui-icon-gear</code></td></tr>
+                                <tr><td><code>data-role="listview" data-inset="true"</code></td><td><code>ui-listview ui-listview-inset ui-corner-all ui-shadow</code></td></tr>
+                                <tr><td><code>data-filter="true"</code></td><td><code>&lt;input data-filter="#lista"&gt;</code></td></tr>
+                                <tr><td><code>data-role="collapsible"</code></td><td><code>&lt;details class="ui-collapsible"&gt;</code>; accordion con <code>name="…"</code></td></tr>
+                                <tr><td><code>data-role="popup"</code></td><td><code>&lt;div popover class="ui-popup"&gt;</code> + <code>data-popup="id"</code></td></tr>
+                                <tr><td><code>data-role="panel"</code></td><td><code>ui-panel</code> (+ <code>ui-panel-docked</code> sul desktop)</td></tr>
+                                <tr><td><code>data-role="fieldcontain"</code></td><td><code>ui-field</code>: etichetta sopra sul telefono, a lato sul desktop</td></tr>
+                                <tr><td><code>data-native-menu="false"</code></td><td><code>&lt;select data-search&gt;</code>: elenco con ricerca</td></tr>
+                                <tr><td><code>$.mobile.loading('show')</code></td><td><code>jqm.loading(true)</code> (automatico nelle chiamate)</td></tr>
+                                <tr><td><code>$.getJSON(…).fail(vfFail)</code></td><td><code>await jqm.get(…)</code>, <code>jqm.resource(…)</code>, <code>jqmForm</code></td></tr>
+                                <tr><td><code>alert()</code>, <code>confirm()</code></td><td><code>await jqm.alert()</code>, <code>await jqm.confirm()</code></td></tr>
+                                <tr><td><code>data-theme="b"</code></td><td><code>ui-bar-b</code>, <code>ui-body-b</code>, <code>ui-btn-b</code>, o <code>theme-b</code> su &lt;html&gt;</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </main>
+
+    <footer class="ui-footer">
+        <h4 class="ui-title" style="font-weight:400;font-size:.875em">Tailwind CSS v4 · Alpine.js 3 · nessun jQuery</h4>
+    </footer>
+</div>
+
+
+<!-- =====================================================================
+     BOTTONI E GRIGLIE
+     ===================================================================== -->
+<div class="ui-page" id="p-buttons" data-title="Bottoni — jqm2twa">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Bottoni</h1>
+        <a href="#home" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-home ui-btn-right">Inizio</a>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-3xl">
+            <h3>Base</h3>
+            <a href="#" class="ui-btn">Link senza angoli né ombra</a>
+            <a href="#" class="ui-btn ui-corner-all ui-shadow">Con ui-corner-all ui-shadow</a>
+            <button type="button" class="ui-btn ui-corner-all ui-shadow">&lt;button&gt;</button>
+
+            <h3>In linea, mini, stato</h3>
+            <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow">Inline</a>
+            <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-mini">Mini</a>
+            <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-active">Attivo</a>
+            <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow" disabled>Disabilitato</button>
+
+            <h3>Novità: principale e pericoloso</h3>
+            <p class="text-sm text-ui-muted">jQM aveva solo i temi; un'azione principale e una distruttiva vanno riconosciute al volo.</p>
+            <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-primary">Salva</button>
+            <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-danger ui-btn-icon-left ui-icon-delete">Elimina</button>
+
+            <h3>Icone</h3>
+            <p class="text-sm text-ui-muted">Di base senza disco e del colore del testo (come se ci fossero sempre <code>ui-nodisc-icon ui-alt-icon</code>). Il look jQM classico si chiede con <code>ui-disc-icon</code>, sul bottone o su un contenitore.</p>
+            <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-left ui-icon-gear">Sinistra</a>
+            <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-right ui-icon-arrow-r">Destra</a>
+            <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-top ui-icon-search">Sopra</a>
+            <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-bottom ui-icon-star">Sotto</a>
+            <br>
+            <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-notext ui-icon-plus">Aggiungi</a>
+            <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-notext ui-icon-edit">Modifica</a>
+            <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-notext ui-icon-delete">Elimina</a>
+            <span class="ui-disc-icon">
+                <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-notext ui-icon-heart">Preferito</a>
+                <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-left ui-icon-location">ui-disc-icon (jQM classico)</a>
+                <a href="#" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-active ui-btn-icon-left ui-icon-check">Attivo</a>
+            </span>
+
+            <details class="ui-collapsible ui-collapsible-inset ui-corner-all">
+                <summary class="ui-collapsible-heading ui-btn">Tutte le 50 icone di jQM</summary>
+                <div class="ui-collapsible-content">
+                    <div class="grid grid-cols-2 gap-x-2 sm:grid-cols-3 md:grid-cols-4" x-data="{ icone: 'action alert arrow-d-l arrow-d-r arrow-d arrow-l arrow-r arrow-u-l arrow-u-r arrow-u audio back bars bullets calendar camera carat-d carat-l carat-r carat-u check clock cloud comment delete edit eye forbidden forward gear grid heart home info location lock mail minus navigation phone plus power recycle refresh search shop star tag user video'.split(' ') }">
+                        <template x-for="i in icone" :key="i">
+                            <span class="ui-btn ui-corner-all ui-btn-icon-left ui-mini !text-left" :class="'ui-icon-' + i" x-text="i"></span>
+                        </template>
+                    </div>
+                </div>
+            </details>
+
+            <h3>Tema b dentro una pagina a</h3>
+            <a href="#" class="ui-btn ui-btn-b ui-corner-all ui-shadow ui-btn-icon-left ui-icon-power">ui-btn-b</a>
+            <div class="ui-body ui-body-b ui-corner-all mt-2">
+                <p>Un riquadro <code>ui-body-b</code>: i bottoni dentro prendono il tema b da soli.</p>
+                <a href="#" class="ui-btn ui-corner-all ui-shadow">Bottone nel riquadro b</a>
+            </div>
+
+            <h3>Controlgroup</h3>
+            <div class="ui-controlgroup ui-corner-all ui-shadow">
+                <a href="#" class="ui-btn ui-btn-icon-left ui-icon-arrow-u">Sopra</a>
+                <a href="#" class="ui-btn ui-btn-icon-left ui-icon-arrow-d">Sotto</a>
+                <a href="#" class="ui-btn ui-btn-icon-left ui-icon-delete">Togli</a>
+            </div>
+            <div class="ui-controlgroup ui-controlgroup-horizontal ui-corner-all">
+                <button type="button" class="ui-btn">Sì</button>
+                <button type="button" class="ui-btn ui-btn-active">No</button>
+                <button type="button" class="ui-btn">Forse</button>
+            </div>
+            <div class="ui-controlgroup ui-controlgroup-horizontal ui-corner-all ui-mini">
+                <button type="button" class="ui-btn ui-btn-icon-notext ui-icon-carat-l">Indietro</button>
+                <button type="button" class="ui-btn ui-btn-icon-notext ui-icon-grid">Griglia</button>
+                <button type="button" class="ui-btn ui-btn-icon-notext ui-icon-carat-r">Avanti</button>
+            </div>
+
+            <h3>Griglie</h3>
+            <p class="text-sm text-ui-muted"><code>ui-grid-a</code>…<code>ui-grid-d</code> ora sono CSS grid; con <code>ui-responsive</code> si impilano sotto i 768 px.</p>
+            <div class="ui-grid-a">
+                <a href="#" class="ui-btn ui-corner-all ui-shadow">A</a>
+                <a href="#" class="ui-btn ui-corner-all ui-shadow">B</a>
+            </div>
+            <div class="ui-grid-b ui-responsive">
+                <div class="ui-bar ui-bar-a ui-corner-all my-1" style="height:4em">Blocco A</div>
+                <div class="ui-bar ui-bar-a ui-corner-all my-1" style="height:4em">Blocco B</div>
+                <div class="ui-bar ui-bar-a ui-corner-all my-1" style="height:4em">Blocco C</div>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- =====================================================================
+     LISTE
+     ===================================================================== -->
+<div class="ui-page" id="p-list" data-title="Liste — jqm2twa"
+     x-data="{
+        persone: [
+            { nome: 'Giulia Ferravecchi', ruolo: 'Responsabile magazzino', tel: '333 120 4471', nuovo: 3 },
+            { nome: 'Marco Belvedrini', ruolo: 'Carrellista turno A', tel: '347 552 0190', nuovo: 0 },
+            { nome: 'Anna Coltrinelli', ruolo: 'Ufficio spedizioni', tel: '320 884 3012', nuovo: 12 },
+            { nome: 'Luca Desideratti', ruolo: 'Controllo qualità', tel: '339 017 6645', nuovo: 1 },
+        ],
+     }">
+    <header class="ui-header ui-header-fixed">
+        <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-btn-icon-left ui-icon-carat-l ui-btn-left">Indietro</a>
+        <h1 class="ui-title">Liste</h1>
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-right ui-hide-docked">Menu</a>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-3xl">
+            <h3 style="margin-top:0">Divisori e contatori</h3>
+            <ul class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                <li class="ui-li-divider ui-li-has-count">In arrivo <span class="ui-li-count">2</span></li>
+                <li class="ui-li-has-count"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r">DDT 4471 — Tessiture Riunite <span class="ui-li-count">48</span></a></li>
+                <li class="ui-li-has-count"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r">DDT 4480 — Filati del Nord <span class="ui-li-count">7</span></a></li>
+                <li class="ui-li-divider ui-li-has-count">Da spedire <span class="ui-li-count">1</span></li>
+                <li class="ui-li-has-count"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Ordine 9012 — Boutique Aurora <span class="ui-li-count">120</span></a></li>
+            </ul>
+
+            <h3>Foto utente: nome, sottotitolo, nota a lato, contatore, split</h3>
+            <p class="text-sm text-ui-muted" style="margin-top:0">Il markup è quello finale di jQM (<code>ui-li-has-thumb ui-li-has-alt ui-li-has-count</code>). Nomi inventati, facce generate da <code>tools/facce.php</code>.</p>
+            <ul class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                <li class="ui-li-divider ui-li-has-count">Turno A <span class="ui-li-count">3</span></li>
+                <li class="ui-li-has-thumb ui-li-has-alt ui-li-has-count">
+                    <a href="#" class="ui-btn">
+                        <img class="ui-li-thumb" src="img/utenti/u01.svg" alt="">
+                        <h2>Giulia Ferravecchi</h2>
+                        <p><strong>Responsabile magazzino</strong></p>
+                        <p>Ha chiuso l'inventario della corsia B</p>
+                        <p class="ui-li-aside"><strong>09:40</strong></p>
+                        <span class="ui-li-count">3</span>
+                    </a>
+                    <a href="#" class="ui-btn ui-btn-icon-notext ui-icon-phone" title="Chiama">Chiama</a>
+                </li>
+                <li class="ui-li-has-thumb ui-li-has-alt">
+                    <a href="#" class="ui-btn">
+                        <img class="ui-li-thumb" src="img/utenti/u02.svg" alt="">
+                        <h2>Marco Belvedrini</h2>
+                        <p><strong>Carrellista</strong></p>
+                        <p>Bancale 18 spostato in A-03-1</p>
+                        <p class="ui-li-aside"><strong>09:12</strong></p>
+                    </a>
+                    <a href="#" class="ui-btn ui-btn-icon-notext ui-icon-phone" title="Chiama">Chiama</a>
+                </li>
+                <li class="ui-li-has-thumb ui-li-has-alt ui-li-has-count">
+                    <a href="#" class="ui-btn">
+                        <img class="ui-li-thumb" src="img/utenti/u03.svg" alt="">
+                        <h2>Anna Coltrinelli</h2>
+                        <p><strong>Ufficio spedizioni</strong></p>
+                        <p>Ordine 9012 pronto per il ritiro del corriere</p>
+                        <p class="ui-li-aside"><strong>08:55</strong></p>
+                        <span class="ui-li-count">12</span>
+                    </a>
+                    <a href="#" class="ui-btn ui-btn-icon-notext ui-icon-phone" title="Chiama">Chiama</a>
+                </li>
+                <li class="ui-li-divider ui-li-has-count">Turno B <span class="ui-li-count">2</span></li>
+                <li class="ui-li-has-thumb ui-li-has-alt ui-li-has-count">
+                    <a href="#" class="ui-btn">
+                        <img class="ui-li-thumb" src="img/utenti/u04.svg" alt="">
+                        <h2>Luca Desideratti</h2>
+                        <p><strong>Controllo qualità</strong></p>
+                        <p>2 colli del DDT 4471 da ricontrollare</p>
+                        <p class="ui-li-aside"><strong>08:31</strong></p>
+                        <span class="ui-li-count">1</span>
+                    </a>
+                    <a href="#" class="ui-btn ui-btn-icon-notext ui-icon-phone" title="Chiama">Chiama</a>
+                </li>
+                <li class="ui-li-has-thumb ui-li-has-alt">
+                    <a href="#" class="ui-btn">
+                        <img class="ui-li-thumb" src="img/utenti/u06.svg" alt="">
+                        <h2>Paolo Strambelli</h2>
+                        <p><strong>Inventario</strong></p>
+                        <p>In pausa</p>
+                        <p class="ui-li-aside">ieri</p>
+                    </a>
+                    <a href="#" class="ui-btn ui-btn-icon-notext ui-icon-phone" title="Chiama">Chiama</a>
+                </li>
+            </ul>
+
+            <h3>Miniature 16 px (ui-li-has-icon)</h3>
+            <ul class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                <li class="ui-li-has-icon ui-li-has-count"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><span class="ui-icon ui-icon-mail ui-li-icon text-ui-link"></span>Posta in arrivo <span class="ui-li-count">12</span></a></li>
+                <li class="ui-li-has-icon ui-li-has-count"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><span class="ui-icon ui-icon-alert ui-li-icon text-ui-warning"></span>Giacenze sotto scorta <span class="ui-li-count">4</span></a></li>
+                <li class="ui-li-has-icon"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><span class="ui-icon ui-icon-calendar ui-li-icon text-ui-success"></span>Ritiri di oggi</a></li>
+                <li class="ui-li-has-icon"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><span class="ui-icon ui-icon-cloud ui-li-icon text-ui-muted"></span>Sincronizzazione</a></li>
+            </ul>
+
+            <h3>Iniziali generate al volo (str2svg)</h3>
+            <ul class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                <template x-for="p in persone" :key="p.nome">
+                    <li class="ui-li-has-thumb" :class="p.nuovo && 'ui-li-has-count'">
+                        <a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r" @click.prevent="jqm.toast.info('Apro ' + p.nome)">
+                            <img class="ui-li-thumb" :src="str2svg(p.nome)" alt="">
+                            <h2 x-text="p.nome"></h2>
+                            <p x-text="p.ruolo"></p>
+                            <span class="ui-li-count" x-show="p.nuovo" x-text="p.nuovo"></span>
+                        </a>
+                    </li>
+                </template>
+            </ul>
+
+            <h3>Split button</h3>
+            <ul class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                <template x-for="p in persone.slice(0, 3)" :key="p.nome">
+                    <li class="ui-li-has-alt">
+                        <a href="#" class="ui-btn" @click.prevent><h2 x-text="p.nome"></h2><p x-text="p.tel"></p></a>
+                        <a href="#" class="ui-btn ui-btn-icon-notext ui-icon-gear" data-popup="menu-persona" title="Azioni">Azioni</a>
+                    </li>
+                </template>
+            </ul>
+            <div id="menu-persona" popover class="ui-popup" style="min-width:12em">
+                <ul class="ui-listview">
+                    <li class="ui-li-divider">Azioni</li>
+                    <li><a href="#" class="ui-btn ui-btn-icon-left ui-icon-phone" data-rel="close">Chiama</a></li>
+                    <li><a href="#" class="ui-btn ui-btn-icon-left ui-icon-mail" data-rel="close">Scrivi</a></li>
+                    <li><a href="#" class="ui-btn ui-btn-icon-left ui-icon-delete" data-rel="close">Togli dalla lista</a></li>
+                </ul>
+            </div>
+
+            <h3>Lista filtrabile</h3>
+            <div class="ui-input-group">
+                <span class="ui-input-addon ui-input-addon-plain"><span class="ui-icon ui-icon-search"></span></span>
+                <input type="search" data-filter="#lista-colori" placeholder="Filtra colori (prova: verde, blu)…" aria-label="Filtra colori">
+                <button type="button" class="ui-input-btn" data-clear aria-label="Cancella"><span class="ui-icon ui-icon-delete"></span></button>
+            </div>
+            <ul id="lista-colori" class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                <li class="ui-li-divider">Freddi</li>
+                <li><a href="#" class="ui-btn">Blu notte</a></li>
+                <li><a href="#" class="ui-btn">Blu cobalto</a></li>
+                <li><a href="#" class="ui-btn">Verde salvia</a></li>
+                <li><a href="#" class="ui-btn">Verde bottiglia</a></li>
+                <li class="ui-li-divider">Caldi</li>
+                <li><a href="#" class="ui-btn">Bordeaux</a></li>
+                <li><a href="#" class="ui-btn">Cammello</a></li>
+                <li><a href="#" class="ui-btn">Écru</a></li>
+                <li><a href="#" class="ui-btn">Rosso pomodoro</a></li>
+            </ul>
+            <p class="text-sm text-ui-muted">Ricerca su testo nascosto (<code>data-filtertext</code>), liste che compaiono scrivendo e autocomplete dal server: pagina <a href="#p-autocomplete">Autocomplete e filtri</a>.</p>
+
+            <h3>Righe fisse con nota a lato</h3>
+            <ul class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                <li class="ui-li-static"><h2>Inventario corsia B</h2><p>Conteggio completato, nessuna differenza</p><p class="ui-li-aside"><strong>09:40</strong></p></li>
+                <li class="ui-li-static"><h2>Ricevimento DDT 4471</h2><p>48 colli, 2 da controllare</p><p class="ui-li-aside"><strong>08:15</strong></p></li>
+            </ul>
+        </div>
+    </main>
+</div>
+
+
+<!-- =====================================================================
+     FORM — jqmForm: controlli, conferma, POST, errori del server sotto i campi
+     ===================================================================== -->
+<div class="ui-page" id="p-form" data-title="Form — jqm2twa"
+     x-data="{ loc: jqm.resource('api.php', { action: 'locazioni' }), mostraPwd: false, sconto: 10 }"
+     @page-create="loc.load()">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Movimento di magazzino</h1>
+    </header>
+
+    <main class="ui-content">
+        <form id="f-movimento" class="mx-auto max-w-3xl" novalidate
+              x-data="jqmForm({
+                  url: 'api.php?action=salva',
+                  confirm() { return 'Confermi il movimento di ' + this.f.qta + ' pezzi?' },
+                  fields: { riferimento: '', causale: 'scarico', locazione: '', qta: 1, prezzo: '', data: '', email: '', note: '', urgente: false },
+              })"
+              @submit.prevent="send()">
+
+            <p class="text-sm text-ui-muted" style="margin-top:0">
+                Prova a salvare vuoto (controlli del browser), poi con riferimento <strong>DDT-100</strong>
+                (controllo che sa fare solo il server): gli errori finiscono sotto il campo giusto.
+            </p>
+
+            <div class="ui-field">
+                <label for="riferimento" class="ui-field-required">Riferimento</label>
+                <div>
+                    <div class="ui-input-group">
+                        <input id="riferimento" name="riferimento" x-model="f.riferimento" required minlength="3"
+                               placeholder=" " autocomplete="off" data-error="Scrivi il riferimento del documento (almeno 3 caratteri)">
+                        <button type="button" class="ui-input-btn" data-clear aria-label="Cancella"><span class="ui-icon ui-icon-delete"></span></button>
+                    </div>
+                    <p class="ui-field-error" x-show="errors.riferimento" x-text="errors.riferimento" x-cloak></p>
+                    <p class="ui-field-help">Numero del DDT o dell'ordine (la X lo cancella: il data-clear-btn di jQM)</p>
+                </div>
+            </div>
+
+            <div class="ui-field">
+                <span class="ui-field-label" id="lbl-causale">Causale</span>
+                <div>
+                    <div class="ui-controlgroup ui-controlgroup-horizontal ui-corner-all ui-fill" role="radiogroup" aria-labelledby="lbl-causale">
+                        <label class="ui-radio"><input type="radio" name="causale" value="scarico" x-model="f.causale"> Scarico</label>
+                        <label class="ui-radio"><input type="radio" name="causale" value="reso" x-model="f.causale"> Reso</label>
+                        <label class="ui-radio"><input type="radio" name="causale" value="rettifica" x-model="f.causale"> Rettifica</label>
+                    </div>
+                    <p class="ui-field-error" x-show="errors.causale" x-text="errors.causale" x-cloak></p>
+                </div>
+            </div>
+
+            <div class="ui-field">
+                <label for="locazione" class="ui-field-required">Locazione</label>
+                <div>
+                    <!-- x-effect: quando le opzioni arrivano (o si ricaricano) DOPO
+                         il legame di x-model, il valore scelto non resterebbe
+                         selezionato; lo riapplichiamo dopo il ridisegno. -->
+                    <select id="locazione" name="locazione" class="ui-input" x-model="f.locazione" required data-search
+                            x-effect="loc.data; $nextTick(() => { $el.value = f.locazione })"
+                            data-error="Scegli la locazione">
+                        <option value="" x-text="loc.loading ? 'Carico le locazioni…' : 'Scegli una locazione…'"></option>
+                        <template x-for="l in loc.data?.locazioni ?? []" :key="l.id">
+                            <option :value="l.id" x-text="l.id + ' — ' + l.nome"></option>
+                        </template>
+                    </select>
+                    <p class="ui-field-error" x-show="errors.locazione" x-text="errors.locazione" x-cloak></p>
+                    <p class="ui-field-help" x-text="(loc.data?.locazioni?.length ?? 0) + ' locazioni: scrivi per cercare (prova: b 02 primo)'"></p>
+                </div>
+            </div>
+
+            <div class="ui-field">
+                <label for="qta" class="ui-field-required">Quantità</label>
+                <div>
+                    <div class="ui-input-group ui-stepper">
+                        <button type="button" data-step="-1" aria-label="Meno uno" :disabled="f.qta <= 1">−</button>
+                        <input id="qta" name="qta" type="number" inputmode="numeric" min="1" max="999" required x-model.number="f.qta">
+                        <button type="button" data-step="1" aria-label="Più uno" :disabled="f.qta >= 999">+</button>
+                    </div>
+                    <p class="ui-field-error" x-show="errors.qta" x-text="errors.qta" x-cloak></p>
+                </div>
+            </div>
+
+            <div class="ui-field">
+                <label for="prezzo">Prezzo unitario</label>
+                <div>
+                    <div class="ui-input-group md:max-w-[14em]">
+                        <span class="ui-input-addon">€</span>
+                        <input id="prezzo" name="prezzo" inputmode="decimal" placeholder="0,00" x-model="f.prezzo" autocomplete="off">
+                    </div>
+                    <p class="ui-field-error" x-show="errors.prezzo" x-text="errors.prezzo" x-cloak></p>
+                </div>
+            </div>
+
+            <div class="ui-field">
+                <label for="data">Consegna</label>
+                <div>
+                    <input id="data" name="data" type="date" class="ui-input md:max-w-[14em]" x-model="f.data">
+                </div>
+            </div>
+
+            <div class="ui-field">
+                <label for="email">Avvisa via email</label>
+                <div>
+                    <div class="ui-input-group">
+                        <span class="ui-input-addon"><span class="ui-icon ui-icon-mail"></span></span>
+                        <input id="email" name="email" type="email" placeholder="nome@esempio.it" x-model="f.email" autocomplete="off">
+                    </div>
+                    <p class="ui-field-error" x-show="errors.email" x-text="errors.email" x-cloak></p>
+                </div>
+            </div>
+
+            <div class="ui-field">
+                <label for="note">Note</label>
+                <div>
+                    <textarea id="note" name="note" class="ui-input" rows="2" x-model="f.note" placeholder="Si allunga da sola mentre scrivi"></textarea>
+                </div>
+            </div>
+
+            <div class="ui-field">
+                <span class="ui-field-label">Priorità</span>
+                <div>
+                    <label class="ui-switch">
+                        <input type="checkbox" role="switch" name="urgente" x-model="f.urgente">
+                        <span class="ui-switch-track"></span>
+                        <span x-text="f.urgente ? 'Urgente' : 'Normale'"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Desktop: azioni in fondo al modulo. Sul telefono stanno nel footer
+                 fisso, sotto il pollice. -->
+            <div class="hidden md:grid md:grid-cols-[20%_1fr] md:gap-x-[2%] pt-4">
+                <span></span>
+                <div class="flex gap-2">
+                    <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow" @click="reset()">Svuota</button>
+                    <button type="submit" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-primary ui-btn-icon-left ui-icon-check" :disabled="busy">
+                        <span x-text="busy ? 'Salvo…' : 'Salva movimento'"></span>
+                    </button>
+                </div>
+            </div>
+            <footer class="ui-footer ui-footer-fixed md:hidden" style="margin:1em -1em -1em">
+                <div class="ui-toolbar-actions">
+                    <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="reset()">Svuota</button>
+                    <button type="submit" class="ui-btn ui-corner-all ui-shadow ui-btn-primary" :disabled="busy" x-text="busy ? 'Salvo…' : 'Salva'"></button>
+                </div>
+            </footer>
+        </form>
+
+        <div class="mx-auto max-w-3xl mt-10">
+            <h2>Altri campi moderni</h2>
+            <p class="text-sm text-ui-muted">Non partecipano al salvataggio: sono qui per vederli.</p>
+
+            <div class="grid gap-x-4 md:grid-cols-2">
+                <div class="ui-float">
+                    <input id="fl-nome" class="ui-input" placeholder=" " autocomplete="off">
+                    <label for="fl-nome">Nome (etichetta flottante)</label>
+                </div>
+                <div class="ui-float">
+                    <input id="fl-cognome" class="ui-input" placeholder=" " autocomplete="off">
+                    <label for="fl-cognome">Cognome</label>
+                </div>
+            </div>
+
+            <label for="pwd" class="block mt-3">Password</label>
+            <div class="ui-input-group">
+                <span class="ui-input-addon"><span class="ui-icon ui-icon-lock"></span></span>
+                <input id="pwd" type="password" value="segreto-di-prova" autocomplete="off">
+                <button type="button" class="ui-input-btn" data-reveal aria-pressed="false" aria-label="Mostra password"><span class="ui-icon ui-icon-eye"></span></button>
+            </div>
+
+            <label for="sconto" class="block mt-3">Sconto: <strong x-text="sconto + '%'"></strong></label>
+            <input id="sconto" type="range" class="ui-slider" min="0" max="50" step="5" x-model.number="sconto">
+
+            <label for="unita" class="block mt-3">Unità (select corta: resta nativa)</label>
+            <select id="unita" class="ui-input md:max-w-[14em]">
+                <option>Pezzi</option><option>Colli</option><option>Bancali</option>
+            </select>
+
+            <span class="block mt-3">Controlli a fine turno (checkbox alla jQM: righe grandi da toccare)</span>
+            <div class="ui-controlgroup ui-corner-all">
+                <label class="ui-checkbox"><input type="checkbox" checked> Etichette stampate</label>
+                <label class="ui-checkbox"><input type="checkbox"> Colli pesati</label>
+                <label class="ui-checkbox"><input type="checkbox"> Bolla firmata</label>
+            </div>
+            <span class="block mt-3">Turno</span>
+            <div class="ui-controlgroup ui-corner-all">
+                <label class="ui-radio"><input type="radio" name="turno" checked> Mattina</label>
+                <label class="ui-radio"><input type="radio" name="turno"> Pomeriggio</label>
+                <label class="ui-radio"><input type="radio" name="turno"> Notte</label>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- =====================================================================
+     COLLAPSIBLE
+     ===================================================================== -->
+<div class="ui-page" id="p-collapsible" data-title="Collapsible — jqm2twa">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Collapsible</h1>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-3xl">
+            <p style="margin-top:0">Sono <code>&lt;details&gt;</code> nativi: si aprono anche senza JavaScript, con la tastiera e la ricerca del browser (Ctrl+F) che apre quello giusto.</p>
+
+            <h3>A tutta larghezza</h3>
+            <details class="ui-collapsible">
+                <summary class="ui-collapsible-heading ui-btn">Come in jQM, a filo dei bordi</summary>
+                <div class="ui-collapsible-content"><p>Contenuto del collapsible. Il titolo è un <code>ui-btn</code>, l'icona passa da più a meno da sola.</p></div>
+            </details>
+
+            <h3>Inset</h3>
+            <details class="ui-collapsible ui-collapsible-inset ui-corner-all" open>
+                <summary class="ui-collapsible-heading ui-btn">Aperto all'inizio</summary>
+                <div class="ui-collapsible-content"><p>Con l'attributo <code>open</code>.</p></div>
+            </details>
+            <details class="ui-collapsible ui-collapsible-inset ui-corner-all ui-group-theme-b">
+                <summary class="ui-collapsible-heading ui-btn">Con il tema b</summary>
+                <div class="ui-collapsible-content"><p>Basta <code>ui-group-theme-b</code> sul &lt;details&gt;.</p></div>
+            </details>
+
+            <h3>Accordion (uno aperto per volta)</h3>
+            <div class="ui-collapsible-set ui-corner-all">
+                <details class="ui-collapsible" name="acc-reparti" open>
+                    <summary class="ui-collapsible-heading ui-btn">Ricevimento</summary>
+                    <div class="ui-collapsible-content">
+                        <ul class="ui-listview">
+                            <li><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Controllo DDT</a></li>
+                            <li><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Etichettatura</a></li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="ui-collapsible" name="acc-reparti">
+                    <summary class="ui-collapsible-heading ui-btn">Stoccaggio</summary>
+                    <div class="ui-collapsible-content"><p><code>name="acc-reparti"</code> uguale su tutti: il browser chiude gli altri da sé, niente JavaScript.</p></div>
+                </details>
+                <details class="ui-collapsible" name="acc-reparti">
+                    <summary class="ui-collapsible-heading ui-btn">Spedizioni</summary>
+                    <div class="ui-collapsible-content"><p>Terzo pannello.</p></div>
+                </details>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- =====================================================================
+     NAVBAR E TAB
+     ===================================================================== -->
+<div class="ui-page" id="p-navbar" data-title="Navbar — jqm2twa" x-data="{ tab: 'oggi' }">
+    <!-- La navbar sta DENTRO l'header: un solo elemento sticky (vedi input.css). -->
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Navbar e tab</h1>
+        <div class="ui-navbar" role="tablist">
+            <button type="button" role="tab" class="ui-btn" :aria-selected="tab === 'oggi'" @click="tab = 'oggi'">Oggi</button>
+            <button type="button" role="tab" class="ui-btn" :aria-selected="tab === 'settimana'" @click="tab = 'settimana'">Settimana</button>
+            <button type="button" role="tab" class="ui-btn" :aria-selected="tab === 'mese'" @click="tab = 'mese'">Mese</button>
+        </div>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-3xl">
+            <section x-show="tab === 'oggi'" role="tabpanel">
+                <h2 style="margin-top:0">Oggi</h2>
+                <p>Le tab di jQM erano una navbar più dei pannelli: qui uguale, con Alpine che decide quale si vede.</p>
+            </section>
+            <section x-show="tab === 'settimana'" x-cloak role="tabpanel">
+                <h2 style="margin-top:0">Settimana</h2>
+                <p>Secondo pannello.</p>
+            </section>
+            <section x-show="tab === 'mese'" x-cloak role="tabpanel">
+                <h2 style="margin-top:0">Mese</h2>
+                <p>Terzo pannello.</p>
+            </section>
+
+            <h3>Navbar nel contenuto, con icone</h3>
+            <div class="ui-navbar ui-corner-all ui-shadow">
+                <a href="#home" class="ui-btn ui-btn-icon-top ui-icon-home">Inizio</a>
+                <a href="#p-list" class="ui-btn ui-btn-icon-top ui-icon-bullets">Liste</a>
+                <a href="#p-form" class="ui-btn ui-btn-icon-top ui-icon-edit">Form</a>
+                <a href="#p-navbar" class="ui-btn ui-btn-icon-top ui-icon-grid">Navbar</a>
+            </div>
+            <p class="text-sm text-ui-muted">La voce della pagina in cui sei si accende da sola (il router mette <code>aria-current</code>).</p>
+
+            <h3>Barra con bottoni (toolbar)</h3>
+            <div class="ui-bar ui-bar-a ui-corner-all flex flex-wrap items-center gap-2" style="padding-block:.5em">
+                <span class="grow basis-full sm:basis-auto">3 righe selezionate</span>
+                <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-mini ui-btn-icon-left ui-icon-tag" style="margin:0">Etichette</button>
+                <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-mini ui-btn-icon-left ui-icon-delete" style="margin:0">Togli</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="ui-footer ui-footer-fixed">
+        <div class="ui-navbar">
+            <a href="#home" class="ui-btn ui-btn-icon-top ui-icon-home">Inizio</a>
+            <a href="#p-table" class="ui-btn ui-btn-icon-top ui-icon-grid">Tabella</a>
+            <a href="#p-ajax" class="ui-btn ui-btn-icon-top ui-icon-cloud">Ajax</a>
+        </div>
+    </footer>
+</div>
+
+
+<!-- =====================================================================
+     POPUP, DIALOG, TOAST
+     ===================================================================== -->
+<div class="ui-page" id="p-popup" data-title="Popup e dialog — jqm2twa" x-data="{ esito: '' }">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Popup e toast</h1>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-3xl">
+            <h3 style="margin-top:0">Dialog che si aspettano (al posto di alert/confirm/prompt)</h3>
+            <p class="text-sm text-ui-muted">I bottoni restano inerti per un attimo dopo l'apertura: un doppio tocco o l'Invio di uno scanner non confermano per sbaglio.</p>
+            <div class="ui-grid-b ui-responsive">
+                <button type="button" class="ui-btn ui-corner-all ui-shadow"
+                        @click="await jqm.alert('Il collo 4471/12 è stato pesato: 12,4 kg.', { title: 'Pesata' }); esito = 'alert chiuso'">alert</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow"
+                        @click="esito = (await jqm.confirm('Chiudo il bancale e stampo l\'etichetta?')) ? 'confermato' : 'annullato'">confirm</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow ui-btn-danger"
+                        @click="esito = (await jqm.confirm('Elimino il movimento 4968? Non si torna indietro.', { title: 'Elimina', ok: 'Elimina', danger: true })) ? 'eliminato' : 'tenuto'">confirm pericoloso</button>
+            </div>
+            <div class="ui-grid-a ui-responsive">
+                <button type="button" class="ui-btn ui-corner-all ui-shadow"
+                        @click="const n = await jqm.prompt('Quanti colli?', { title: 'Colli', type: 'number', inputmode: 'numeric', value: 1 }); esito = n === null ? 'annullato' : 'colli: ' + n">prompt</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow"
+                        @click="await jqm.alert('Codice articolo non trovato in anagrafica.', { type: 'error' }); esito = 'errore letto'">alert di errore</button>
+            </div>
+            <p class="ui-body ui-corner-all" aria-live="polite">Esito: <strong x-text="esito || '—'"></strong></p>
+
+            <h3>Toast</h3>
+            <div class="ui-grid-b ui-responsive">
+                <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast.success('Movimento salvato')">success</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast.info('Sincronizzazione in corso')">info</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast.warning('Giacenza sotto la scorta minima')">warning</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast.error('Barcode non riconosciuto')">error</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast('In basso a destra, 6 secondi', { position: 'bottom-right', duration: 6000 })">in basso a destra</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="vfToast('vfToast() di prima: stesso colore, al centro')">vfToast (vecchio)</button>
+            </div>
+            <p class="text-sm text-ui-muted">Col mouse sopra il toast si ferma; la X lo chiude. <code>await jqm.toast(…)</code> aspetta che sparisca.</p>
+
+            <h3>Popup</h3>
+            <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-right ui-icon-carat-d" data-popup="menu-stampa">Menu di stampa</button>
+            <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow" data-popup="popup-info">Popup al centro</button>
+            <button type="button" id="btn-tip" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-notext ui-icon-info" @click="jqm.tooltip($el, 'Il tooltip (vfTooltip) si chiude da solo dopo 3,5 secondi o al primo tocco.')">Info</button>
+
+            <div id="menu-stampa" popover class="ui-popup" style="min-width:14em">
+                <ul class="ui-listview">
+                    <li><a href="#" class="ui-btn ui-btn-icon-left ui-icon-tag" data-rel="close">Etichette collo</a></li>
+                    <li><a href="#" class="ui-btn ui-btn-icon-left ui-icon-bullets" data-rel="close">Packing list</a></li>
+                    <li><a href="#" class="ui-btn ui-btn-icon-left ui-icon-action" data-rel="close">DDT in PDF</a></li>
+                </ul>
+            </div>
+            <div id="popup-info" popover class="ui-popup ui-popup-center" style="width:min(92vw,22em)">
+                <div class="ui-header"><h1 class="ui-title" style="margin:0 3em">Bancale 18</h1>
+                    <a href="#" data-rel="close" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-delete ui-btn-right">Chiudi</a>
+                </div>
+                <div class="ui-content">
+                    <p style="margin-top:0">Un popup "modale" al centro, con il velo dietro. Si chiude con la X, con Esc o toccando fuori.</p>
+                    <a href="#p-table" class="ui-btn ui-corner-all ui-shadow ui-btn-primary">Vai alla tabella</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- =====================================================================
+     TABELLA — jqm.resource: dati dal server senza promise in pagina
+     ===================================================================== -->
+<div class="ui-page" id="p-table" data-title="Tabella — jqm2twa"
+     x-data="{
+        art: jqm.resource('api.php', { action: 'articoli' }),
+        q: '',
+        sort: 'codice', dir: 1,
+        hide: [],
+        colonne: [ [3, 'Colore'], [4, 'Taglia'], [6, 'Prezzo'] ],
+        righe() {
+            const r = [...(this.art.data?.articoli ?? [])];
+            return r.sort((a, b) => (a[this.sort] > b[this.sort] ? 1 : a[this.sort] < b[this.sort] ? -1 : 0) * this.dir);
+        },
+        ordina(c) { if (this.sort === c) this.dir = -this.dir; else { this.sort = c; this.dir = 1; } },
+        aria(c) { return this.sort === c ? (this.dir > 0 ? 'ascending' : 'descending') : 'none'; },
+        euro(n) { return n.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' }); },
+     }"
+     @page-create="art.load()">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Articoli</h1>
+        <button type="button" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-refresh ui-btn-right" @click="art.load({ q })">Ricarica</button>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-5xl">
+            <div class="flex flex-wrap items-center gap-x-3">
+                <div class="ui-input-group grow">
+                    <span class="ui-input-addon ui-input-addon-plain"><span class="ui-icon ui-icon-search"></span></span>
+                    <input type="search" placeholder="Cerca codice, descrizione, colore…" aria-label="Cerca articoli"
+                           x-model="q" @input.debounce.250ms="art.load({ q })">
+                </div>
+                <!-- Scelta delle colonne: solo desktop, sul telefono la tabella è a schede. -->
+                <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-left ui-icon-grid hidden md:inline-block" style="margin:0" data-popup="pop-colonne">Colonne</button>
+            </div>
+            <div id="pop-colonne" popover class="ui-popup ui-content" style="min-width:13em">
+                <template x-for="[n, nome] in colonne" :key="n">
+                    <label class="ui-checkbox ui-corner-all ui-mini"><input type="checkbox" :checked="!hide.includes(n)" @change="hide = $event.target.checked ? hide.filter(x => x !== n) : [...hide, n]"> <span x-text="nome"></span></label>
+                </template>
+            </div>
+
+            <p class="text-sm text-ui-muted" aria-live="polite">
+                <span x-show="art.loading" x-cloak>Carico…</span>
+                <span x-show="!art.loading && art.loaded" x-text="righe().length + ' articoli · aggiornato alle ' + art.data?.ora"></span>
+                <span x-show="art.error" x-cloak class="text-ui-error" x-text="art.error"></span>
+            </p>
+
+            <table class="ui-table ui-table-reflow ui-table-stroke ui-table-stripe" :data-hide="hide.join(' ')" :class="art.loading && 'opacity-50'">
+                <thead>
+                    <tr>
+                        <th :aria-sort="aria('codice')" @click="ordina('codice')">Codice</th>
+                        <th :aria-sort="aria('descrizione')" @click="ordina('descrizione')">Descrizione</th>
+                        <th :aria-sort="aria('colore')" @click="ordina('colore')">Colore</th>
+                        <th>Taglia</th>
+                        <th class="ui-num" :aria-sort="aria('qta')" @click="ordina('qta')">Giacenza</th>
+                        <th class="ui-num" :aria-sort="aria('prezzo')" @click="ordina('prezzo')">Prezzo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template x-for="a in righe()" :key="a.id">
+                        <tr>
+                            <th x-text="a.codice"></th>
+                            <td x-text="a.descrizione"></td>
+                            <td x-text="a.colore"></td>
+                            <td x-text="a.taglia"></td>
+                            <td class="ui-num"><span x-show="a.qta === 0" class="ui-badge ui-badge-error">esaurito</span><span x-show="a.qta > 0" x-text="a.qta"></span></td>
+                            <td class="ui-num" x-text="euro(a.prezzo)"></td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+            <p class="ui-listview-empty" x-show="art.loaded && !art.loading && !righe().length" x-cloak>Nessun articolo per "<span x-text="q"></span>"</p>
+        </div>
+    </main>
+</div>
+
+
+<!-- =====================================================================
+     AJAX — dal vecchio $.getJSON(...).fail(vfFail) + alert() al nuovo
+     ===================================================================== -->
+<div class="ui-page" id="p-ajax" data-title="Ajax — jqm2twa"
+     x-data="{
+        log: [],
+        scrivi(t) { this.log.unshift(new Date().toLocaleTimeString('it-IT') + '  ' + t); },
+        cerca: jqm.resource('api.php', { action: 'articoli' }, { loader: false }),
+        q: '',
+        async prova(nome, fn) {
+            this.scrivi('▶ ' + nome);
+            try { this.scrivi('✓ ' + nome + ': ' + await fn()); }
+            catch (e) { this.scrivi('✗ ' + nome + ': ' + e.message + (e.handled ? ' (già mostrato)' : '')); }
+        },
+     }">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Ajax senza alert()</h1>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-4xl">
+            <p style="margin-top:0">Tre livelli, dal più dichiarativo al più manuale. Nelle pagine di tutti i giorni bastano i primi due: <strong>niente promise, niente try/catch</strong>.</p>
+
+            <details class="ui-collapsible ui-collapsible-inset ui-corner-all" open>
+                <summary class="ui-collapsible-heading ui-btn">1. Un modulo: jqmForm</summary>
+                <div class="ui-collapsible-content">
+                    <p>Controlli del browser → conferma → POST → toast → svuota, con gli errori 422 del server sotto i campi. Esempio vero nella pagina <a href="#p-form">Form</a>.</p>
+<pre><code>&lt;form x-data="jqmForm({ url: 'api.php?action=salva',
+                        confirm: 'Confermi il salvataggio?',
+                        fields: { riferimento: '', qta: 1 } })"
+      @submit.prevent="send()" novalidate&gt;
+  &lt;input name="riferimento" x-model="f.riferimento" required&gt;
+  &lt;p class="ui-field-error" x-show="errors.riferimento" x-text="errors.riferimento"&gt;&lt;/p&gt;
+  &lt;button type="submit" :disabled="busy"&gt;Salva&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                </div>
+            </details>
+
+            <details class="ui-collapsible ui-collapsible-inset ui-corner-all" open>
+                <summary class="ui-collapsible-heading ui-btn">2. Dei dati da mostrare: jqm.resource</summary>
+                <div class="ui-collapsible-content">
+                    <p><code>loading</code>, <code>error</code> e <code>data</code> già reattivi. Una richiesta nuova <strong>annulla</strong> quella in corso: qui sotto le ricerche corte sono apposta più lente (1,2 s meno 0,3 s a lettera), eppure vince sempre l'ultima digitata.</p>
+                    <div class="ui-input-group">
+                        <span class="ui-input-addon ui-input-addon-plain"><span class="ui-icon ui-icon-search"></span></span>
+                        <input type="search" placeholder="Scrivi veloce: c, ca, cam, cami…" aria-label="Ricerca con annullamento"
+                               x-model="q" @input="cerca.load({ q, ritardo: Math.max(0, 1200 - q.length * 300) })">
+                    </div>
+                    <p class="text-sm" aria-live="polite">
+                        <span x-show="cerca.loading" x-cloak>cerco "<span x-text="q"></span>"…</span>
+                        <span x-show="!cerca.loading && cerca.loaded">Risultati per "<strong x-text="cerca.data?.q"></strong>": <strong x-text="cerca.data?.articoli.length"></strong> articoli</span>
+                    </p>
+<pre><code>x-data="{ art: jqm.resource('api.php', { action: 'articoli' }) }"
+@page-show="art.load()"
+&lt;input x-model="q" @input.debounce="art.load({ q })"&gt;
+&lt;template x-for="a in art.data?.articoli"&gt;…</code></pre>
+                </div>
+            </details>
+
+            <details class="ui-collapsible ui-collapsible-inset ui-corner-all" open>
+                <summary class="ui-collapsible-heading ui-btn">3. A mano: await jqm.get / jqm.post</summary>
+                <div class="ui-collapsible-content">
+                    <p>Per i casi fuori dagli schemi. Un errore si mostra da solo e interrompe la funzione, come il vecchio <code>.fail(vfFail)</code> saltava il success.</p>
+                    <div class="grid grid-cols-2 gap-x-2 md:grid-cols-4">
+                        <button type="button" class="ui-btn ui-corner-all ui-shadow ui-mini" @click="prova('get', async () => (await jqm.get('api.php', { action: 'articoli' })).articoli.length + ' articoli')">GET ok</button>
+                        <button type="button" class="ui-btn ui-corner-all ui-shadow ui-mini" @click="prova('lento', async () => (await jqm.get('api.php', { action: 'lento' })).message)">Lenta (loader)</button>
+                        <button type="button" class="ui-btn ui-corner-all ui-shadow ui-mini" @click="prova('500', async () => { await jqm.get('api.php', { action: 'errore' }); return 'questa riga non gira' })">Errore 500</button>
+                        <button type="button" class="ui-btn ui-corner-all ui-shadow ui-mini" @click="prova('fatal', async () => { await jqm.get('api.php', { action: 'fatal' }); return 'mai' })">Fatal PHP (HTML)</button>
+                        <button type="button" class="ui-btn ui-corner-all ui-shadow ui-mini" @click="prova('timeout', async () => { await jqm.get('api.php', { action: 'lento' }, { timeout: 1000 }); return 'mai' })">Timeout 1 s</button>
+                        <button type="button" class="ui-btn ui-corner-all ui-shadow ui-mini" @click="prova('silent', async () => { try { await jqm.get('api.php', { action: 'errore' }, { silent: true }) } catch (e) { jqm.toast.warning('Gestito da me: ' + e.status); return 'gestito nel catch' } })">Errore gestito da me</button>
+                        <button type="button" class="ui-btn ui-corner-all ui-shadow ui-mini" @click="prova('parallelo', async () => { const t = performance.now(); const r = await Promise.all([1, 2, 3].map(() => jqm.get('api.php', { action: 'articoli', ritardo: 800 }))); return r.length + ' risposte in ' + Math.round(performance.now() - t) + ' ms (una alla volta: oltre 2400)' })">3 in parallelo</button>
+                        <button type="button" class="ui-btn ui-corner-all ui-shadow ui-mini" @click="prova('vecchio', async () => { vfFail({ responseJSON: { error: 'Messaggio di una pagina vecchia' } }, 'error', 'Errore'); return 'vfFail() ora apre il dialog' })">vfFail (vecchio)</button>
+                    </div>
+                    <pre class="h-40 overflow-y-auto" aria-live="polite"><code x-text="log.join('\n') || 'Il registro delle prove appare qui.'"></code></pre>
+
+                    <!-- grid-cols-1 non è di troppo: senza, la colonna è "auto" e il <pre>
+                         la allarga oltre lo schermo del telefono. -->
+                    <div class="grid grid-cols-1 gap-x-4 md:grid-cols-2">
+                        <div>
+                            <h4>Prima</h4>
+<pre><code>$.getJSON(url, {action:'init'}, function(res) {
+    gDB.locazioni = res.locazioni;
+}).fail(vfFail);
+
+if (confirm("Confermi il salvataggio?")) {
+    $.post(url, q, function(res) {
+        toast_info(res.message);
+    }).fail(vfFail);
+}</code></pre>
+                        </div>
+                        <div>
+                            <h4>Adesso</h4>
+<pre><code>const res = await jqm.get(url, {action: 'init'});
+gDB.locazioni = res.locazioni;
+
+if (await jqm.confirm('Confermi il salvataggio?')) {
+    const res = await jqm.post(url, q);
+    jqm.toast.success(res.message);
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </main>
+</div>
+
+
+<!-- =====================================================================
+     AUTOCOMPLETE E FILTRI
+     ===================================================================== -->
+<div class="ui-page" id="p-autocomplete" data-title="Autocomplete — jqm2twa">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Autocomplete</h1>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-3xl">
+
+            <h3 style="margin-top:0">1. Dal server: jqmAutocomplete</h3>
+            <p class="text-sm text-ui-muted">Dalla seconda lettera chiede al server (<code>api.php?action=comuni</code>) i capoluoghi che iniziano o contengono quello che scrivi. Frecce, Invio, Esc. Una richiesta nuova annulla la precedente.</p>
+            <div x-data="jqmAutocomplete({ url: 'api.php', params: { action: 'comuni' }, list: d => d.comuni, label: c => c.nome + ' (' + c.sigla + ')' })"
+                 @click.outside="open = false"
+                 @ac-select="jqm.toast.success('Scelto: ' + $event.detail.nome)">
+                <label for="ac-comune">Capoluogo di provincia</label>
+                <div class="ui-input-group">
+                    <span class="ui-input-addon ui-input-addon-plain"><span class="ui-icon ui-icon-location"></span></span>
+                    <input id="ac-comune" type="text" autocomplete="off" placeholder=" " role="combobox"
+                           aria-autocomplete="list" aria-controls="ac-comune-lista" :aria-expanded="open"
+                           x-model="q" @input.debounce.200ms="search()"
+                           @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)"
+                           @keydown.enter.prevent="enter()" @keydown.escape="open = false"
+                           @focus="q.trim().length >= 2 && items.length && (open = true)">
+                    <button type="button" class="ui-input-btn" data-clear aria-label="Cancella"><span class="ui-icon ui-icon-delete"></span></button>
+                </div>
+                <ul id="ac-comune-lista" role="listbox" class="ui-listview ui-listview-inset ui-corner-all ui-shadow" style="margin-top:.25em" x-show="open" x-cloak>
+                    <li class="ui-li-static" x-show="r.loading && !items.length">Cerco…</li>
+                    <template x-for="(c, i) in items" :key="c.sigla">
+                        <li>
+                            <a href="#" class="ui-btn" role="option" :aria-selected="i === idx" :class="i === idx && 'ui-btn-active'"
+                               @click.prevent="choose(c)" @mousemove="idx = i">
+                                <span x-html="hl(c.nome)"></span>
+                                <span class="float-right font-normal opacity-70" x-text="c.sigla + ' · ' + c.regione"></span>
+                            </a>
+                        </li>
+                    </template>
+                    <li class="ui-li-static ui-listview-empty" x-show="!r.loading && r.loaded && !items.length">Nessun capoluogo per "<span x-text="q"></span>"</li>
+                    <li class="ui-li-divider" x-show="(r.data?.totale ?? 0) > items.length" x-text="'Altri ' + ((r.data?.totale ?? 0) - items.length) + ': scrivi qualche lettera in più'"></li>
+                </ul>
+                <p class="ui-body ui-corner-all mt-2" aria-live="polite">Scelto: <strong x-text="scelto ? scelto.nome + ' — ' + scelto.regione : '—'"></strong></p>
+            </div>
+
+            <h3>2. Locale: la lista compare scrivendo (data-filter-reveal)</h3>
+            <p class="text-sm text-ui-muted">Come l'autocomplete "locale" delle demo jQM: le righe ci sono già nella pagina e restano nascoste finché non scrivi.</p>
+            <div class="ui-input-group">
+                <span class="ui-input-addon ui-input-addon-plain"><span class="ui-icon ui-icon-search"></span></span>
+                <input type="search" data-filter="#ac-regioni" placeholder="Regione (prova: ve, lo, sic)…" aria-label="Cerca una regione">
+            </div>
+            <ul id="ac-regioni" class="ui-listview ui-listview-inset ui-corner-all ui-shadow" data-filter-reveal data-filter-empty="Nessuna regione">
+                <li><a href="#" class="ui-btn">Abruzzo</a></li><li><a href="#" class="ui-btn">Basilicata</a></li>
+                <li><a href="#" class="ui-btn">Calabria</a></li><li><a href="#" class="ui-btn">Campania</a></li>
+                <li><a href="#" class="ui-btn">Emilia-Romagna</a></li><li><a href="#" class="ui-btn">Friuli-Venezia Giulia</a></li>
+                <li><a href="#" class="ui-btn">Lazio</a></li><li><a href="#" class="ui-btn">Liguria</a></li>
+                <li><a href="#" class="ui-btn">Lombardia</a></li><li><a href="#" class="ui-btn">Marche</a></li>
+                <li><a href="#" class="ui-btn">Molise</a></li><li><a href="#" class="ui-btn">Piemonte</a></li>
+                <li><a href="#" class="ui-btn">Puglia</a></li><li><a href="#" class="ui-btn">Sardegna</a></li>
+                <li><a href="#" class="ui-btn">Sicilia</a></li><li><a href="#" class="ui-btn">Toscana</a></li>
+                <li><a href="#" class="ui-btn">Trentino-Alto Adige</a></li><li><a href="#" class="ui-btn">Umbria</a></li>
+                <li><a href="#" class="ui-btn">Valle d'Aosta</a></li><li><a href="#" class="ui-btn">Veneto</a></li>
+            </ul>
+
+            <h3>3. Ricerca su testo nascosto: data-filtertext</h3>
+            <p class="text-sm text-ui-muted">
+                Ogni riga si cerca su quello che c'è in <code>data-filtertext</code>, non su quello che si vede: codici a barre,
+                sigle, sinonimi. Con un lettore di codici a barre basta "sparare" il codice nel campo.
+            </p>
+            <div x-data>
+                <div class="ui-input-group">
+                    <span class="ui-input-addon ui-input-addon-plain"><span class="ui-icon ui-icon-search"></span></span>
+                    <input type="search" x-ref="ft" data-filter="#ac-filtertext" data-filter-empty="Nessun articolo con quel codice o nome"
+                           placeholder="Nome, sigla o EAN…" aria-label="Cerca per nome, sigla o codice a barre">
+                    <button type="button" class="ui-input-btn" data-clear aria-label="Cancella"><span class="ui-icon ui-icon-delete"></span></button>
+                </div>
+                <div class="flex flex-wrap gap-2 text-sm">
+                    Prova:
+                    <template x-for="p in ['8001234500018', 'BLN', 'navy', 'cammello', 'lana']" :key="p">
+                        <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-mini" style="margin:0"
+                                @click="$refs.ft.value = p; $refs.ft.dispatchEvent(new Event('input', { bubbles: true }))" x-text="p"></button>
+                    </template>
+                </div>
+                <ul id="ac-filtertext" class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                    <li data-filtertext="Felpa girocollo blu notte navy marine BLN 8001234500018"><a href="#" class="ui-btn"><h2>Felpa girocollo</h2><p>Blu notte</p></a></li>
+                    <li data-filtertext="Cardigan lana cammello beige CAM 8001234500025"><a href="#" class="ui-btn"><h2>Cardigan</h2><p>Cammello</p></a></li>
+                    <li data-filtertext="Pantalone cargo verde salvia sage SAL 8001234500032"><a href="#" class="ui-btn"><h2>Pantalone cargo</h2><p>Verde salvia</p></a></li>
+                    <li data-filtertext="Dolcevita lana nero black NER 8001234500049"><a href="#" class="ui-btn"><h2>Dolcevita</h2><p>Nero</p></a></li>
+                    <li data-filtertext="Giacca imbottita bordeaux wine BOR 8001234500056"><a href="#" class="ui-btn"><h2>Giacca imbottita</h2><p>Bordeaux</p></a></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- =====================================================================
+     TABELLA PAGINATA DAL SERVER — jqmTable
+     ===================================================================== -->
+<div class="ui-page" id="p-pager" data-title="Tabella paginata — jqm2twa">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Catalogo</h1>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-5xl" style="scroll-margin-top:4em"
+             x-data="jqmTable({ url: 'api.php', params: { action: 'articoli_pagina' }, per: 10, sort: 'codice' })">
+
+            <p class="text-sm text-ui-muted" style="margin-top:0">
+                Pagine, ordinamento e ricerca li fa il server (<code>api.php?action=articoli_pagina</code>): al browser arrivano solo le righe
+                della pagina. Le richieste superate (clic veloci sulle pagine, ricerca mentre scrivi) vengono annullate.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-x-3">
+                <div class="ui-input-group grow">
+                    <span class="ui-input-addon ui-input-addon-plain"><span class="ui-icon ui-icon-search"></span></span>
+                    <input type="search" placeholder="Cerca codice, descrizione, categoria…" aria-label="Cerca nel catalogo"
+                           x-model="q" @input.debounce.300ms="search()">
+                </div>
+                <label class="flex items-center gap-2 text-sm" style="margin:0">Righe
+                    <select class="ui-input" style="width:auto;margin:0" @change="setPer($event.target.value)">
+                        <option selected>10</option><option>25</option><option>50</option><option>100</option>
+                    </select>
+                </label>
+                <!-- Solo telefono: a schede le intestazioni da cliccare non ci sono. -->
+                <label class="flex items-center gap-2 text-sm md:hidden" style="margin:0">Ordina
+                    <select class="ui-input" style="width:auto;margin:0" @change="setSort($event.target.value)"
+                            :value="sort + ':' + dir">
+                        <option value="codice:asc">Codice</option>
+                        <option value="descrizione:asc">Descrizione A–Z</option>
+                        <option value="qta:asc">Giacenza, prima le basse</option>
+                        <option value="prezzo:desc">Prezzo, prima i più alti</option>
+                        <option value="prezzo:asc">Prezzo, prima i più bassi</option>
+                        <option value="aggiornato:desc">Aggiornati di recente</option>
+                    </select>
+                </label>
+            </div>
+
+            <table class="ui-table ui-table-reflow ui-table-stroke ui-table-stripe mt-3" :class="r.loading && 'opacity-50'" aria-live="polite">
+                <thead>
+                    <tr>
+                        <th :aria-sort="aria('codice')" @click="sortBy('codice')">Codice</th>
+                        <th :aria-sort="aria('descrizione')" @click="sortBy('descrizione')">Descrizione</th>
+                        <th :aria-sort="aria('categoria')" @click="sortBy('categoria')">Categoria</th>
+                        <th class="ui-num" :aria-sort="aria('qta')" @click="sortBy('qta')">Giacenza</th>
+                        <th class="ui-num" :aria-sort="aria('prezzo')" @click="sortBy('prezzo')">Prezzo</th>
+                        <th :aria-sort="aria('aggiornato')" @click="sortBy('aggiornato')">Aggiornato</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template x-for="a in rows" :key="a.id">
+                        <tr>
+                            <th x-text="a.codice"></th>
+                            <td x-text="a.descrizione"></td>
+                            <td x-text="a.categoria"></td>
+                            <td class="ui-num"><span x-show="a.qta === 0" class="ui-badge ui-badge-error">esaurito</span><span x-show="a.qta > 0" x-text="a.qta"></span></td>
+                            <td class="ui-num" x-text="a.prezzo.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' })"></td>
+                            <td x-text="new Date(a.aggiornato).toLocaleDateString('it-IT')"></td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+            <p class="ui-listview-empty" x-show="r.loaded && !r.loading && !total" x-cloak>Nessun articolo per "<span x-text="q"></span>"</p>
+
+            <nav class="ui-pager" aria-label="Pagine del catalogo" x-show="total" x-cloak>
+                <span class="ui-pager-info" x-text="from + '–' + to + ' di ' + total"></span>
+                <!-- Telefono: solo avanti/indietro, grandi. -->
+                <div class="ui-controlgroup ui-controlgroup-horizontal ui-corner-all md:hidden">
+                    <button type="button" class="ui-btn ui-btn-icon-notext ui-icon-carat-l" :disabled="page <= 1" @click="go(page - 1)">Precedente</button>
+                    <span class="ui-pager-now" x-text="page + ' / ' + pages"></span>
+                    <button type="button" class="ui-btn ui-btn-icon-notext ui-icon-carat-r" :disabled="page >= pages" @click="go(page + 1)">Successiva</button>
+                </div>
+                <!-- Desktop: i numeri, per saltare. -->
+                <div class="ui-controlgroup ui-controlgroup-horizontal ui-corner-all hidden md:inline-flex">
+                    <button type="button" class="ui-btn ui-btn-icon-notext ui-icon-carat-l" :disabled="page <= 1" @click="go(page - 1)">Precedente</button>
+                    <template x-for="(p, i) in pageList()" :key="i + '-' + p">
+                        <button type="button" class="ui-btn" :class="{ 'ui-btn-active': p === page, 'ui-pager-gap': p === '…' }"
+                                :aria-current="p === page ? 'page' : null" :tabindex="p === '…' ? -1 : null"
+                                @click="p !== '…' && go(p)" x-text="p"></button>
+                    </template>
+                    <button type="button" class="ui-btn ui-btn-icon-notext ui-icon-carat-r" :disabled="page >= pages" @click="go(page + 1)">Successiva</button>
+                </div>
+            </nav>
+        </div>
+    </main>
+</div>
+
+
+<!-- =====================================================================
+     TEMPLATE: JSON con Alpine, JSON con <template>, HTML dal server
+     ===================================================================== -->
+<div class="ui-page" id="p-template" data-title="Template — jqm2twa"
+     x-data="{
+        u: jqm.resource('api.php', { action: 'utenti' }),
+        paginaHtml: 0, fine: false,
+        async altri() {
+            this.paginaHtml++;
+            await jqm.load('#tpl-html', 'api.php', { action: 'utenti_html', pagina: this.paginaHtml }, { append: true });
+            this.fine = !!document.querySelector('#tpl-html [data-fine]');
+        },
+        async disegna() {
+            const res = await jqm.get('api.php', { action: 'utenti' });
+            jqm.render('#tpl-out', '#tpl-utente', res.utenti.slice(4, 8));
+        },
+        prova() {
+            jqm.render('#tpl-out', '#tpl-utente', [{ nome: '<b>Nome con HTML</b> & &quot;virgolette&quot;', ruolo: '<script> resta testo', ultimo: 'ora', foto: 'img/utenti/u05.svg' }], { append: true });
+        },
+     }"
+     @page-create="u.load(); altri()">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Template</h1>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-6xl">
+            <p style="margin-top:0">Tre modi di costruire una listview dai dati. Il primo è quello da usare nelle pagine nuove; gli altri due servono per le pagine vecchie e per l'HTML che il server sa già fare.</p>
+
+            <!-- grid-cols-1 esplicito: la colonna implicita di una grid si allarga
+                 quanto la riga più lunga dei <pre> e la pagina sfora sul telefono. -->
+            <div class="grid grid-cols-1 gap-x-6 md:grid-cols-3">
+                <section>
+                    <h3>1. JSON + Alpine (x-for)</h3>
+                    <ul class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                        <li class="ui-li-static" x-show="u.loading">Carico…</li>
+                        <template x-for="p in (u.data?.utenti ?? []).slice(0, 4)" :key="p.id">
+                            <li class="ui-li-has-thumb" :class="p.nuovi && 'ui-li-has-count'">
+                                <a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r" @click.prevent="jqm.toast.info(p.nome)">
+                                    <img class="ui-li-thumb" :src="p.foto" alt="">
+                                    <h2 x-text="p.nome"></h2>
+                                    <p x-text="p.ruolo"></p>
+                                    <span class="ui-li-count" x-show="p.nuovi" x-text="p.nuovi"></span>
+                                </a>
+                            </li>
+                        </template>
+                    </ul>
+<pre><code>&lt;template x-for="p in u.data?.utenti"&gt;
+  &lt;li class="ui-li-has-thumb"&gt;
+    &lt;a class="ui-btn"&gt;
+      &lt;img class="ui-li-thumb" :src="p.foto"&gt;
+      &lt;h2 x-text="p.nome"&gt;&lt;/h2&gt; …</code></pre>
+                </section>
+
+                <section>
+                    <h3>2. JSON + &lt;template&gt; (jqm.render)</h3>
+                    <!-- Il <template> non si vede e non carica le immagini: i {{campo}}
+                         li riempie jqm.render, con l'escape. Senza Alpine. -->
+                    <template id="tpl-utente">
+                        <li class="ui-li-has-thumb">
+                            <a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r">
+                                <img class="ui-li-thumb" src="{{foto}}" alt="">
+                                <h2>{{nome}}</h2>
+                                <p>{{ruolo}} · ultimo accesso {{ultimo}}</p>
+                            </a>
+                        </li>
+                    </template>
+                    <div class="ui-grid-a">
+                        <button type="button" class="ui-btn ui-corner-all ui-shadow ui-mini" @click="disegna()">Disegna</button>
+                        <button type="button" class="ui-btn ui-corner-all ui-shadow ui-mini" @click="prova()">Dato con HTML</button>
+                    </div>
+                    <ul id="tpl-out" class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                        <li class="ui-li-static text-ui-muted">Premi "Disegna"</li>
+                    </ul>
+<pre><code>const res = await jqm.get('api.php', {action: 'utenti'});
+jqm.render('#tpl-out', '#tpl-utente', res.utenti);
+// {{nome}} passa da hesc(): "&lt;b&gt;" resta testo</code></pre>
+                </section>
+
+                <section>
+                    <h3>3. HTML dal server (jqm.load)</h3>
+                    <ul id="tpl-html" class="ui-listview ui-listview-inset ui-corner-all ui-shadow"></ul>
+                    <button type="button" class="ui-btn ui-corner-all ui-shadow ui-btn-icon-left ui-icon-plus" :disabled="fine" @click="altri()"
+                            x-text="fine ? 'Tutti caricati' : 'Carica altri 4'"></button>
+<pre><code>await jqm.load('#tpl-html', 'api.php',
+    {action: 'utenti_html', pagina: 2},
+    {append: true});
+// i @click nel frammento funzionano:
+// Alpine accende da sé l'HTML aggiunto</code></pre>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- =====================================================================
+     PANNELLI E ACTION SHEET
+     ===================================================================== -->
+<div class="ui-page" id="p-panels" data-title="Pannelli e action sheet — jqm2twa" x-data="{ esito: '' }">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Pannelli</h1>
+        <a href="#pn-filtri" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-gear ui-btn-right">Filtri</a>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-3xl">
+            <h3 style="margin-top:0">Pannelli laterali (come in jQM)</h3>
+            <p class="text-sm text-ui-muted">Si aprono con un normale <code>&lt;a href="#id-pannello"&gt;</code>. Le classi sono quelle finali di jQM: <code>ui-panel-display-overlay|push|reveal</code>, <code>ui-panel-position-left|right</code>.</p>
+            <div class="ui-grid-b ui-responsive">
+                <a href="#pn-overlay" class="ui-btn ui-corner-all ui-shadow">Overlay</a>
+                <a href="#pn-push" class="ui-btn ui-corner-all ui-shadow">Push</a>
+                <a href="#pn-reveal" class="ui-btn ui-corner-all ui-shadow">Reveal</a>
+            </div>
+            <div class="ui-grid-a ui-responsive">
+                <a href="#pn-filtri" class="ui-btn ui-corner-all ui-shadow ui-btn-icon-left ui-icon-gear">A destra, con un form</a>
+                <a href="#pn-fisso" class="ui-btn ui-corner-all ui-shadow ui-btn-icon-left ui-icon-lock">Non si chiude toccando fuori</a>
+            </div>
+
+            <h3>Action sheet (in jQM non c'erano)</h3>
+            <p class="text-sm text-ui-muted">
+                Un pannello che <strong>sale dal basso</strong> o <strong>scende dall'alto</strong>. Si aspetta con
+                <code>await</code>: restituisce il valore del bottone toccato, o <code>null</code> se si chiude
+                (velo, Esc, Annulla, o trascinando la maniglia verso il bordo). Sul telefono è a tutta larghezza, sul desktop un riquadro centrato.
+            </p>
+            <div class="ui-grid-a ui-responsive">
+                <button type="button" class="ui-btn ui-corner-all ui-shadow ui-btn-icon-left ui-icon-arrow-u"
+                        @click="const v = await jqm.sheet('sh-stampa'); esito = v ? 'stampa: ' + v : 'chiuso senza scegliere'">Dal basso: stampa</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow ui-btn-icon-left ui-icon-arrow-d"
+                        @click="const v = await jqm.sheet('sh-filtri'); esito = v === 'applica' ? 'filtri applicati' : 'filtri lasciati com\'erano'">Dall'alto: filtri</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow ui-btn-icon-left ui-icon-bullets"
+                        @click="const v = await jqm.actions({ title: 'Collo 4471/12', message: 'Bancale 18 · 12,4 kg', items: [
+                            { label: 'Ristampa etichetta', value: 'stampa', icon: 'tag' },
+                            { label: 'Sposta in un altro bancale', value: 'sposta', icon: 'forward' },
+                            { label: 'Segna come danneggiato', value: 'danno', icon: 'alert' },
+                            { label: 'Elimina il collo', value: 'elimina', icon: 'delete', danger: true } ] });
+                            if (v === 'elimina' && !(await jqm.confirm('Elimino il collo 4471/12?', { danger: true, ok: 'Elimina' }))) { esito = 'eliminazione annullata'; return; }
+                            esito = v ? 'azione: ' + v : 'annullato'">jqm.actions(): menu di azioni</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow ui-btn-icon-left ui-icon-arrow-d"
+                        @click="const v = await jqm.actions({ top: true, title: 'Vai a', items: [ { label: 'Ricevimento', value: 'ricevimento', icon: 'arrow-d' }, { label: 'Spedizioni', value: 'spedizioni', icon: 'arrow-u' } ] }); esito = v ? 'vai a: ' + v : 'annullato'">jqm.actions() dall'alto</button>
+            </div>
+            <p class="ui-body ui-corner-all" aria-live="polite">Esito: <strong x-text="esito || '—'"></strong></p>
+        </div>
+    </main>
+
+    <dialog id="sh-filtri" class="ui-sheet ui-sheet-top" aria-label="Filtri rapidi" x-data="{ periodo: 'oggi', urgenti: false }">
+        <div class="ui-sheet-head">
+            <h1 class="ui-sheet-title">Filtri rapidi</h1>
+        </div>
+        <div class="ui-sheet-body">
+            <div class="ui-controlgroup ui-controlgroup-horizontal ui-corner-all ui-fill" role="radiogroup" aria-label="Periodo">
+                <label class="ui-radio"><input type="radio" name="sh-periodo" value="oggi" x-model="periodo"> Oggi</label>
+                <label class="ui-radio"><input type="radio" name="sh-periodo" value="settimana" x-model="periodo"> Settimana</label>
+                <label class="ui-radio"><input type="radio" name="sh-periodo" value="mese" x-model="periodo"> Mese</label>
+            </div>
+            <label class="ui-switch"><input type="checkbox" role="switch" x-model="urgenti"><span class="ui-switch-track"></span> Solo urgenti</label>
+            <div class="ui-grid-a">
+                <button type="button" class="ui-btn ui-corner-all" data-rel="close">Annulla</button>
+                <button type="button" class="ui-btn ui-corner-all ui-btn-primary" data-value="applica">Applica</button>
+            </div>
+        </div>
+        <div class="ui-sheet-handle" aria-hidden="true"></div>
+    </dialog>
+</div>
+
+
+<!-- =====================================================================
+     FAB
+     ===================================================================== -->
+<div class="ui-page" id="p-fab" data-title="FAB — jqm2twa"
+     x-data="{
+        righe: Array.from({ length: 14 }, (_, i) => ({ id: 4480 - i, cliente: ['Boutique Aurora', 'Tessiture Riunite', 'Filati del Nord', 'Moda Vela'][i % 4], colli: 3 + (i * 7) % 40 })),
+        eseguite: 0,
+        async nuovo() {
+            await new Promise(r => setTimeout(r, 600));   // finto salvataggio
+            const id = this.righe[0].id + 1;
+            this.righe.unshift({ id, cliente: 'Nuovo cliente', colli: 1 });
+            this.eseguite++;
+            jqm.toast.success('DDT ' + id + ' creato');
+        },
+     }">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">FAB</h1>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-3xl">
+            <p style="margin-top:0">
+                Il pulsante tondo in basso a destra apre un <strong>ventaglio</strong> di azioni. Da usare per <strong>una</strong>
+                azione principale ovvia (o poche, con una che domina); per un menu di tante azioni meglio un action sheet.
+            </p>
+            <details class="ui-collapsible ui-collapsible-inset ui-corner-all">
+                <summary class="ui-collapsible-heading ui-btn">I tocchi sbagliati che evita</summary>
+                <div class="ui-collapsible-content">
+                    <ul class="ui-prose text-sm">
+                        <li><strong>Si apre e si richiude subito</strong>: il "click fuori" sta sul contenitore, non sul ventaglio, altrimenti il tocco che apre viene riletto come "fuori".</li>
+                        <li><strong>Il tocco passa sotto</strong>: il velo chiude al <em>click</em>, non al primo contatto, e il click se lo tiene lui; la riga dietro non si apre.</li>
+                        <li><strong>Doppio tocco = azione scelta per sbaglio</strong>: le azioni restano inerti 350 ms dopo l'apertura.</li>
+                        <li><strong>Doppio salvataggio</strong>: mentre l'azione è in corso un altro tocco viene ignorato (il contatore sotto conta le esecuzioni vere).</li>
+                        <li><strong>Copre l'ultima riga</strong>: la pagina con un FAB lascia spazio in fondo; con un footer fisso il FAB sale da solo sopra.</li>
+                        <li><strong>Salta durante le transizioni</strong>: un <code>fixed</code> dentro una pagina che si muove (transizione, pannello push/reveal) seguirebbe la pagina; in quei momenti è nascosto.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <h3>Varianti (qui ferme, per vederle)</h3>
+            <div class="flex flex-wrap items-center gap-3">
+                <button type="button" class="ui-fab-btn" aria-label="Aggiungi"><span class="ui-icon ui-icon-plus"></span></button>
+                <button type="button" class="ui-fab-btn ui-fab-mini" aria-label="Cerca"><span class="ui-icon ui-icon-search"></span></button>
+                <button type="button" class="ui-fab-btn ui-fab-extended"><span class="ui-icon ui-icon-camera"></span> Scansiona</button>
+            </div>
+
+            <h3>DDT di oggi <span class="ui-badge" x-text="'azioni eseguite: ' + eseguite"></span></h3>
+            <ul class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                <template x-for="r in righe" :key="r.id">
+                    <li class="ui-li-has-count"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r" @click.prevent="jqm.toast.info('Aperto DDT ' + r.id)"><span x-text="'DDT ' + r.id + ' — ' + r.cliente"></span><span class="ui-li-count" x-text="r.colli"></span></a></li>
+                </template>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="ui-footer ui-footer-fixed">
+        <div class="ui-navbar">
+            <a href="#home" class="ui-btn ui-btn-icon-top ui-icon-home">Inizio</a>
+            <a href="#p-panels" class="ui-btn ui-btn-icon-top ui-icon-bars">Pannelli</a>
+            <a href="#p-slider" class="ui-btn ui-btn-icon-top ui-icon-grid">Slider</a>
+        </div>
+    </footer>
+
+    <!-- Il FAB sta DENTRO la pagina (sparisce con lei) e con il velo nello
+         stesso x-data; @click.outside sul contenitore .ui-fab. -->
+    <div x-data="jqmFab()">
+        <div class="ui-fab-veil" x-show="open" x-cloak x-transition.opacity @click="close()"></div>
+        <div class="ui-fab" @click.outside="close()" @keydown.escape.window="close()">
+            <div class="ui-fab-actions" x-show="open" x-cloak x-transition.opacity.duration.150ms role="menu">
+                <button type="button" class="ui-fab-action" role="menuitem" :disabled="!ready || busy" @click="run(() => nuovo())">Nuovo DDT <span class="ui-fab-action-ico"><span class="ui-icon ui-icon-plus"></span></span></button>
+                <button type="button" class="ui-fab-action" role="menuitem" :disabled="!ready || busy" @click="run(async () => { eseguite++; jqm.toast.info('Fotocamera aperta (finta)') })">Scansiona <span class="ui-fab-action-ico"><span class="ui-icon ui-icon-camera"></span></span></button>
+                <button type="button" class="ui-fab-action" role="menuitem" :disabled="!ready || busy" @click="run(async () => { const v = await jqm.sheet('sh-stampa'); if (v) { eseguite++; jqm.toast.success('Stampa: ' + v) } })">Stampa… <span class="ui-fab-action-ico"><span class="ui-icon ui-icon-action"></span></span></button>
+            </div>
+            <button type="button" class="ui-fab-btn" @click="toggle()" :aria-expanded="open" :disabled="busy" aria-label="Azioni">
+                <span class="ui-icon ui-icon-plus"></span>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<!-- =====================================================================
+     SLIDER: singoli, doppi, doppi con lettere
+     ===================================================================== -->
+<div class="ui-page" id="p-slider" data-title="Slider — jqm2twa">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Slider</h1>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-3xl">
+            <h3 style="margin-top:0">Singolo, con la casella del numero (come jQM)</h3>
+            <div x-data="{ v: 40 }">
+                <label for="sl-qta">Quantità da prelevare</label>
+                <div class="ui-slider-row">
+                    <input id="sl-qta" type="range" class="ui-range" min="0" max="100" step="1" x-model.number="v" :style="'--pct:' + v / 100">
+                    <input type="number" class="ui-input" min="0" max="100" aria-label="Quantità" x-model.number="v">
+                </div>
+            </div>
+
+            <h3>Singolo a scatti, con il valore che segue il cursore</h3>
+            <div x-data="{ v: 15 }">
+                <label for="sl-sconto">Sconto</label>
+                <div class="ui-rangeslider mt-7" :style="'--lo:0;--hi:' + v / 50">
+                    <div class="ui-rangeslider-track"></div>
+                    <span class="ui-rangeslider-bubble" :style="'--at:' + v / 50" x-text="v + '%'"></span>
+                    <input id="sl-sconto" type="range" class="ui-range" min="0" max="50" step="5" :value="v" @input="v = Number($event.target.value)" :aria-valuetext="v + '%'">
+                </div>
+            </div>
+
+            <h3>Disabilitato</h3>
+            <input type="range" class="ui-range" min="0" max="10" value="6" disabled style="--pct:.6" aria-label="Esempio disabilitato">
+
+            <h3>Doppio, con i numeri</h3>
+            <div x-data="jqmRange({ min: 0, max: 500, step: 10, lo: 100, hi: 350, format: v => v + ' €' })">
+                <div class="flex items-center justify-between gap-2">
+                    <span id="lbl-prezzo">Prezzo</span>
+                    <div class="flex items-center gap-2 text-sm">
+                        da <input type="number" class="ui-input" style="width:5.5em;margin:0" min="0" max="500" step="10" aria-label="Prezzo minimo" :value="lo" @change="setLo($event)">
+                        a <input type="number" class="ui-input" style="width:5.5em;margin:0" min="0" max="500" step="10" aria-label="Prezzo massimo" :value="hi" @change="setHi($event)">
+                    </div>
+                </div>
+                <!-- min/max/step SCRITTI e non legati con ":": un :value applicato
+                     prima di un :max legato verrebbe tagliato al massimo
+                     predefinito (100). -->
+                <div class="ui-rangeslider" :style="vars()" role="group" aria-labelledby="lbl-prezzo">
+                    <div class="ui-rangeslider-track"></div>
+                    <input type="range" class="ui-range" :class="loOnTop() && 'is-top'" min="0" max="500" step="10" :value="lo" @input="setLo($event)" aria-label="Prezzo minimo" :aria-valuetext="text(lo)">
+                    <input type="range" class="ui-range" min="0" max="500" step="10" :value="hi" @input="setHi($event)" aria-label="Prezzo massimo" :aria-valuetext="text(hi)">
+                </div>
+                <p class="text-sm text-ui-muted" style="margin:0">Da <strong x-text="text(lo)"></strong> a <strong x-text="text(hi)"></strong></p>
+            </div>
+
+            <h3>Doppio, con le lettere: taglie</h3>
+            <div x-data="jqmRange({ labels: ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'], lo: 1, hi: 4 })">
+                <span id="lbl-taglie">Taglie</span>
+                <div class="ui-rangeslider mt-7" :style="vars()" role="group" aria-labelledby="lbl-taglie">
+                    <div class="ui-rangeslider-track"></div>
+                    <!-- :style a oggetto, non a stringa: la stringa riscrive tutto
+                         l'attributo style e cancella il display:none di x-show. -->
+                    <span class="ui-rangeslider-bubble" :style="{ '--at': frac(lo) }" x-text="text(lo)"></span>
+                    <span class="ui-rangeslider-bubble" :style="{ '--at': frac(hi) }" x-text="text(hi)" x-show="hi !== lo"></span>
+                    <input type="range" class="ui-range" :class="loOnTop() && 'is-top'" min="0" max="6" step="1" :value="lo" @input="setLo($event)" aria-label="Taglia minima" :aria-valuetext="text(lo)">
+                    <input type="range" class="ui-range" min="0" max="6" step="1" :value="hi" @input="setHi($event)" aria-label="Taglia massima" :aria-valuetext="text(hi)">
+                </div>
+                <div class="ui-rangeslider-ticks">
+                    <template x-for="i in ticks()" :key="i">
+                        <button type="button" :style="'--at:' + frac(i)" :class="i >= lo && i <= hi && 'is-in'" @click="pick(i)" x-text="text(i)" :aria-label="'Porta a ' + text(i)"></button>
+                    </template>
+                </div>
+                <!-- Nel form vanno le lettere, non le posizioni. -->
+                <input type="hidden" name="taglia_da" :value="text(lo)"><input type="hidden" name="taglia_a" :value="text(hi)">
+            </div>
+
+            <h3>Doppio, con le lettere: iniziale del cognome</h3>
+            <div x-data="jqmRange({ labels: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), lo: 0, hi: 12, tickEvery: 5 })">
+                <span id="lbl-iniziali">Clienti con cognome da <strong x-text="text(lo)"></strong> a <strong x-text="text(hi)"></strong></span>
+                <div class="ui-rangeslider mt-7" :style="vars()" role="group" aria-labelledby="lbl-iniziali">
+                    <div class="ui-rangeslider-track"></div>
+                    <span class="ui-rangeslider-bubble" :style="{ '--at': frac(lo) }" x-text="text(lo)"></span>
+                    <span class="ui-rangeslider-bubble" :style="{ '--at': frac(hi) }" x-text="text(hi)" x-show="hi !== lo"></span>
+                    <input type="range" class="ui-range" :class="loOnTop() && 'is-top'" min="0" max="25" step="1" :value="lo" @input="setLo($event)" aria-label="Dalla lettera" :aria-valuetext="text(lo)">
+                    <input type="range" class="ui-range" min="0" max="25" step="1" :value="hi" @input="setHi($event)" aria-label="Alla lettera" :aria-valuetext="text(hi)">
+                </div>
+                <div class="ui-rangeslider-ticks">
+                    <template x-for="i in ticks()" :key="i">
+                        <button type="button" :style="'--at:' + frac(i)" :class="i >= lo && i <= hi && 'is-in'" @click="pick(i)" x-text="text(i)" :aria-label="'Porta a ' + text(i)"></button>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

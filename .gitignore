@@ -1,0 +1,6 @@
+node_modules/
+.playwright-mcp/
+
+# Appunti di lavoro: restano sul computer.
+CLAUDE.md
+DIARIO.md

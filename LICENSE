@@ -19,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+----------------------------------------------------------------------------
+
+Third-party material included in this repository:
+
+- Colours and icons derived from jQuery Mobile 1.4.5
+  (c) 2010, 2014 jQuery Foundation, Inc. and other contributors — MIT License.
+  The original stylesheet is in tools/jquery.mobile-1.4.5.min.css.
+- Alpine.js (js/alpine.min.js) (c) Caleb Porzio and contributors — MIT License.
+- Tailwind CSS (compiled into css/app.css) (c) Tailwind Labs, Inc. — MIT License.

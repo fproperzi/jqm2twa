@@ -1,0 +1,1245 @@
+/* jqm2tw — l'aspetto FINALE di jQuery Mobile 1.4.5 (quello che si vedeva dopo
+ * che jQM aveva trasformato i data-*) rifatto in Tailwind CSS v4.
+ *
+ * SORGENTE: si modifica questo file, mai css/app.css (lo rigenera `npm run build`).
+ *
+ * Come è fatto:
+ *  - i colori dei temi "a" (chiaro) e "b" (scuro) sono VARIABILI copiate dal CSS
+ *    originale (tools/jquery.mobile-1.4.5.min.css): un tema è un blocco di
+ *    variabili, non una copia di ogni regola come in jQM;
+ *  - i componenti portano i nomi finali di jQM (.ui-btn, .ui-listview, ...),
+ *    così l'HTML si scrive come lo si leggeva nell'ispettore;
+ *  - gli stessi valori sono anche token Tailwind (bg-ui-bar, rounded-ui,
+ *    shadow-ui...), per gli aggiustamenti con le utility nelle pagine.
+ *
+ * Telefono e desktop (concordato): sotto 48rem (768px) etichette sopra i campi,
+ * pannello a scomparsa, tabelle "reflow" a schede; da 48rem pannello fisso a
+ * sinistra, etichette a lato (il vecchio ui-field-contain 20/78), tabelle vere.
+ */
+
+@import "tailwindcss" source(none);
+@import "./src/icone.css" layer(components);
+
+/* source(none): niente scansione automatica (finirebbe in node_modules). Le
+ * sorgenti delle classi sono queste: una pagina nuova va aggiunta qui, se no
+ * le sue utility non esistono nel CSS e nessun errore lo dice. */
+@source "./index.html";
+@source "./js/jqm.js";
+
+/* dark: delle utility = tema b, scelto con la classe su <html> (vedi head). */
+@custom-variant dark (&:where(.theme-b, .theme-b *));
+
+@theme {
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius-ui: .3125em;
+    --shadow-ui: 0 1px 3px rgb(0 0 0 / .15);
+    --shadow-ui-inset: inset 0 1px 3px rgb(0 0 0 / .2);
+    --shadow-ui-overlay: 0 0 12px rgb(0 0 0 / .6);
+}
+
+/* inline: le utility puntano alla variabile, quindi seguono il tema (a/b) e
+ * anche il tema locale di un riquadro (.ui-body-b dentro una pagina chiara). */
+@theme inline {
+    --color-ui-page: var(--ui-page);
+    --color-ui-text: var(--ui-text);
+    --color-ui-muted: var(--ui-muted);
+    --color-ui-bar: var(--ui-bar);
+    --color-ui-body: var(--ui-body);
+    --color-ui-border: var(--ui-body-border);
+    --color-ui-active: var(--ui-active);
+    --color-ui-link: var(--ui-link);
+    --color-ui-success: var(--ui-success);
+    --color-ui-warning: var(--ui-warning);
+    --color-ui-error: var(--ui-error);
+}
+
+/* ------------------------------------------------------------------------
+ * TEMI. Un elemento con una di queste classi ridefinisce le variabili per sé
+ * e per i figli: è il data-theme="b" di jQM su un header, un bottone, un body.
+ * Ordine: prima "a" poi "b", perché :root e .theme-b stanno sullo stesso <html>
+ * con la stessa specificità e vince il secondo.
+ * ------------------------------------------------------------------------ */
+@layer base {
+    :root,
+    .ui-swatch-a, .ui-bar-a, .ui-body-a, .ui-btn-a, .ui-group-theme-a {
+        --ui-page: #f9f9f9;
+        --ui-page-border: #bbb;
+        --ui-text: #333;
+        --ui-muted: #707070;
+        --ui-bar: #e9e9e9;
+        --ui-bar-border: #ddd;
+        --ui-bar-text: #333;
+        --ui-body: #fff;
+        --ui-body-border: #ddd;
+        --ui-btn: #f6f6f6;
+        --ui-btn-hover: #ededed;
+        --ui-btn-down: #e8e8e8;
+        --ui-btn-border: #ddd;
+        --ui-btn-text: #333;
+        --ui-active: #38c;
+        --ui-active-text: #fff;
+        --ui-link: #38c;
+        --ui-link-hover: #059;
+        --ui-field-line: rgb(0 0 0 / .15);
+        --ui-check-off: #fff;
+        --ui-check-border: #b8b8b8;
+        --ui-track: #ddd;
+        --ui-placeholder: #aaa;
+        /* Colori dei messaggi: quelli dei toast_* di jqm.js, per continuità. */
+        --ui-success: #028a0f;
+        --ui-warning: #fc6a03;
+        --ui-error: #d0312d;
+        color-scheme: light;
+    }
+
+    .theme-b,
+    .ui-swatch-b, .ui-bar-b, .ui-body-b, .ui-btn-b, .ui-group-theme-b {
+        --ui-page: #252525;
+        --ui-page-border: #454545;
+        --ui-text: #fff;
+        --ui-muted: #b0b0b0;
+        --ui-bar: #1d1d1d;
+        --ui-bar-border: #1b1b1b;
+        --ui-bar-text: #fff;
+        --ui-body: #2a2a2a;
+        --ui-body-border: #1d1d1d;
+        --ui-btn: #333;
+        --ui-btn-hover: #373737;
+        --ui-btn-down: #404040;
+        --ui-btn-border: #1f1f1f;
+        --ui-btn-text: #fff;
+        --ui-active: #2ad;
+        --ui-active-text: #fff;
+        --ui-link: #2ad;
+        --ui-link-hover: #08b;
+        --ui-field-line: rgb(255 255 255 / .12);
+        --ui-check-off: #1f1f1f;
+        --ui-check-border: #666;
+        --ui-track: #444;
+        --ui-placeholder: #888;
+        --ui-success: #1f9d33;
+        --ui-warning: #fc6a03;
+        --ui-error: #e0443f;
+        color-scheme: dark;
+    }
+
+    /* Il tema locale cambia anche testo e sfondo di chi lo dichiara, come
+     * .ui-body-b/.ui-bar-b in jQM. */
+    .ui-body-a, .ui-body-b { background-color: var(--ui-body); color: var(--ui-text); border-color: var(--ui-body-border); }
+    .ui-bar-a, .ui-bar-b { background-color: var(--ui-bar); color: var(--ui-bar-text); border-color: var(--ui-bar-border); }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+        /* I collapsible si aprono con un'animazione d'altezza (vedi sotto). */
+        interpolate-size: allow-keywords;
+        /* Il browser porta in vista il campo a fuoco (o l'ancora) ignorando
+         * header e footer sticky: senza questo, il campo finiva SOTTO l'header. */
+        scroll-padding-top: calc(3.5em + env(safe-area-inset-top));
+        scroll-padding-bottom: 4.5em;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        font-size: 1em;
+        line-height: 1.3;
+        margin: 0;
+        min-height: 100dvh;
+        background-color: var(--ui-page);
+        color: var(--ui-text);
+        accent-color: var(--ui-active);
+    }
+
+    /* ICONE: di base "ui-nodisc-icon ui-alt-icon" sempre accesi (più
+     * moderno di jQM): niente disco, glifo del colore del testo, quindi
+     * bianco sui bottoni blu e chiaro nel tema b senza regole in più.
+     * Il look classico di jQM (disco grigio, glifo bianco) si chiede con
+     * .ui-disc-icon su un bottone o su un contenitore. */
+    :root {
+        --ui-disc: transparent;
+        --ui-glyph: currentColor;
+    }
+
+    [x-cloak] { display: none !important; }
+
+    a { color: var(--ui-link); font-weight: 700; }
+    a:hover { color: var(--ui-link-hover); }
+
+    /* Il preflight di Tailwind azzera titoli e paragrafi; jQM si appoggiava ai
+     * valori del browser. Li ridiamo solo dentro il contenuto, a bassa
+     * specificità (:where), così una utility li batte sempre. */
+    .ui-content :where(h1) { font-size: 1.5em; font-weight: 700; margin: .67em 0; }
+    .ui-content :where(h2) { font-size: 1.25em; font-weight: 700; margin: .83em 0 .5em; }
+    .ui-content :where(h3) { font-size: 1.1em; font-weight: 700; margin: 1em 0 .5em; }
+    .ui-content :where(h4) { font-size: 1em; font-weight: 700; margin: 1em 0 .5em; }
+    .ui-content :where(p) { margin: .75em 0; }
+    .ui-content :where(ul.ui-prose, ol.ui-prose) { margin: .75em 0; padding-left: 1.5em; list-style: disc; }
+    .ui-content :where(code) { font-size: .875em; background: var(--ui-bar); padding: .1em .35em; border-radius: .3125em; }
+    .ui-content :where(pre) { font-size: .8125em; background: var(--ui-body); border: 1px solid var(--ui-body-border); border-radius: .3125em; padding: .75em 1em; overflow-x: auto; line-height: 1.45; }
+    .ui-content :where(pre code) { background: none; padding: 0; }
+}
+
+@layer components {
+    /* --------------------------------------------------------------------
+     * Utility di jQM (ui-corner-all, ui-shadow...) con i valori originali
+     * -------------------------------------------------------------------- */
+    .ui-corner-all { border-radius: .3125em; }
+    .ui-shadow { box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
+    .ui-shadow-inset { box-shadow: inset 0 1px 3px rgb(0 0 0 / .2); }
+    .ui-overlay-shadow { box-shadow: 0 0 12px rgb(0 0 0 / .6); }
+    .ui-mini { font-size: 12.5px; }
+    .ui-hidden-accessible {
+        position: absolute !important; height: 1px; width: 1px; overflow: hidden;
+        clip: rect(1px, 1px, 1px, 1px);
+    }
+    .ui-disabled, .ui-state-disabled {
+        opacity: .3; cursor: default !important; pointer-events: none;
+    }
+    .ui-bar { display: block; position: relative; padding: .4em 1em; border-width: 1px; border-style: solid; background-color: var(--ui-bar); border-color: var(--ui-bar-border); color: var(--ui-bar-text); font-weight: 700; }
+    .ui-body { display: block; position: relative; padding: .4em 1em; border-width: 1px; border-style: solid; background-color: var(--ui-body); border-color: var(--ui-body-border); color: var(--ui-text); }
+    .ui-bar > :where(h1, h2, h3, h4), .ui-body > :where(h1, h2, h3, h4) { margin: .45em 0; font-size: 1em; font-weight: 700; }
+
+    /* Icona libera, per esempio dentro un campo: prende il colore del testo. */
+    .ui-icon {
+        display: inline-block; width: 1em; height: 1em; vertical-align: -.125em; flex: none;
+        background-color: currentColor;
+        mask: var(--ui-icon) center / contain no-repeat;
+    }
+
+    /* --------------------------------------------------------------------
+     * Pagine. Più "pagine" nello stesso HTML come in jQM: le mostra il router
+     * di jqm.js aggiungendo .ui-page-active.
+     * -------------------------------------------------------------------- */
+    .ui-page {
+        display: none;
+        min-height: 100dvh;
+        background-color: var(--ui-page);
+        color: var(--ui-text);
+    }
+    .ui-page-active { display: flex; flex-direction: column; }
+    .ui-content { flex: 1 0 auto; padding: 1em; }
+
+    /* Transizioni di pagina (data-transition sul link o sulla pagina). */
+    .ui-page-in.ui-tr-fade { animation: ui-fade-in .2s ease-out; }
+    .ui-page-in.ui-tr-slide { animation: ui-slide-in .25s ease-out; }
+    .ui-page-in.ui-tr-slide.ui-tr-reverse { animation-name: ui-slide-in-reverse; }
+    .ui-page-in.ui-tr-slideup { animation: ui-slideup-in .25s ease-out; }
+    .ui-page-in.ui-tr-pop { animation: ui-pop-in .2s ease-out; }
+    @media (prefers-reduced-motion: reduce) {
+        .ui-page-in { animation: none !important; }
+    }
+
+    /* --------------------------------------------------------------------
+     * Header / footer (toolbar)
+     * -------------------------------------------------------------------- */
+    .ui-header, .ui-footer {
+        position: relative;
+        border-width: 1px 0;
+        border-style: solid;
+        background-color: var(--ui-bar);
+        border-color: var(--ui-bar-border);
+        color: var(--ui-bar-text);
+        font-weight: 700;
+        min-height: 2.75em;
+    }
+    /* Header e footer "fixed" diventano sticky: niente padding da calcolare
+     * come in jQM. TRAPPOLA: un solo sticky per bordo. Una navbar sotto il
+     * titolo va DENTRO l'header, non in un secondo sticky (con lo zoom al 125%
+     * Chrome lascia una fessura tra i due). */
+    .ui-header-fixed {
+        position: sticky; top: 0; z-index: 40;
+        padding-top: env(safe-area-inset-top);
+    }
+    .ui-footer-fixed {
+        position: sticky; bottom: 0; z-index: 40;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    .ui-title {
+        display: block;
+        font-size: 1em;
+        font-weight: 700;
+        min-height: 1.1em;
+        text-align: center;
+        margin: 0 30%;
+        padding: .7em 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .ui-header .ui-btn, .ui-footer .ui-btn { font-size: 12.5px; display: inline-block; vertical-align: middle; margin: 0; }
+    .ui-header button.ui-btn, .ui-footer button.ui-btn { width: auto; }
+    /* .ui-btn.ui-btn-left e non .ui-btn-left: la regola .ui-btn (più sotto,
+     * position: relative) a pari specificità vincerebbe e il bottone
+     * finirebbe in riga, raddoppiando l'altezza dell'header. */
+    .ui-btn.ui-btn-left, .ui-btn.ui-btn-right { position: absolute; top: calc(.4em + env(safe-area-inset-top)); margin: 0; }
+    .ui-btn.ui-btn-left { left: .4em; }
+    .ui-btn.ui-btn-right { right: .4em; }
+    .ui-footer .ui-btn.ui-btn-left, .ui-footer .ui-btn.ui-btn-right { top: .4em; }
+    /* Barra di bottoni nel footer (azioni del form): a griglia, a tutta larghezza. */
+    .ui-toolbar-actions { display: flex; gap: .5em; padding: .5em; }
+    .ui-toolbar-actions > .ui-btn { flex: 1; font-size: 16px; }
+
+    /* --------------------------------------------------------------------
+     * Bottoni
+     * -------------------------------------------------------------------- */
+    .ui-btn {
+        font-size: 16px;
+        line-height: 1.3;
+        margin: .5em 0;
+        padding: .7em 1em;
+        display: block;
+        position: relative;
+        text-align: center;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        cursor: pointer;
+        user-select: none;
+        font-weight: 700;
+        border-width: 1px;
+        border-style: solid;
+        background-color: var(--ui-btn);
+        border-color: var(--ui-btn-border);
+        color: var(--ui-btn-text);
+        text-decoration: none;
+        -webkit-appearance: none;
+        appearance: none;
+        transition: background-color .12s, border-color .12s, box-shadow .12s;
+    }
+    button.ui-btn { width: 100%; font-family: inherit; }
+    .ui-btn:visited { color: var(--ui-btn-text); }
+    /* Hover solo con un puntatore vero: sul telefono resterebbe "acceso". */
+    @media (hover: hover) {
+        .ui-btn:hover { background-color: var(--ui-btn-hover); color: var(--ui-btn-text); }
+    }
+    .ui-btn:active { background-color: var(--ui-btn-down); }
+    /* :focus-visible e non :focus: il bagliore di jQM restava acceso dopo ogni
+     * tocco; ora compare solo navigando da tastiera (o col lettore). */
+    .ui-btn:focus { outline: 0; }
+    .ui-btn:focus-visible, .ui-btn.ui-focus { box-shadow: 0 0 12px var(--ui-active); z-index: 1; }
+
+    .ui-btn.ui-btn-active, .ui-btn[aria-current="page"], .ui-btn[aria-pressed="true"], .ui-btn[aria-selected="true"] {
+        background-color: var(--ui-active);
+        border-color: var(--ui-active);
+        color: var(--ui-active-text);
+    }
+    /* Novità rispetto a jQM, che aveva solo i temi: un'azione principale e una
+     * pericolosa riconoscibili a colpo d'occhio. */
+    .ui-btn.ui-btn-primary { background-color: var(--ui-active); border-color: var(--ui-active); color: var(--ui-active-text); }
+    .ui-btn.ui-btn-danger { background-color: var(--ui-error); border-color: var(--ui-error); color: #fff; }
+    @media (hover: hover) {
+        .ui-btn.ui-btn-active:hover, .ui-btn[aria-current="page"]:hover, .ui-btn.ui-btn-primary:hover {
+            background-color: color-mix(in srgb, var(--ui-active) 88%, #000); color: var(--ui-active-text);
+        }
+        .ui-btn.ui-btn-danger:hover { background-color: color-mix(in srgb, var(--ui-error) 88%, #000); color: #fff; }
+    }
+    .ui-btn:disabled, .ui-btn[aria-disabled="true"] { opacity: .3; cursor: default; pointer-events: none; }
+
+    .ui-btn-inline { display: inline-block; vertical-align: middle; margin-right: .625em; }
+    button.ui-btn-inline { width: auto; }
+    .ui-btn.ui-mini, .ui-mini .ui-btn { font-size: 12.5px; }
+
+    /* Icone: come in jQM un disco grigio da 22px con il glifo bianco, ma il
+     * glifo è una maschera (src/icone.css) colorata da --ui-glyph.
+     * ::before = disco, ::after = glifo: l'ordine conta, ::after si dipinge
+     * sopra. Non invertirli: il disco semitrasparente velerebbe il glifo. */
+    .ui-btn-icon-left { padding-left: 2.5em; }
+    .ui-btn-icon-right { padding-right: 2.5em; }
+    .ui-btn-icon-top { padding-top: 2.5em; }
+    .ui-btn-icon-bottom { padding-bottom: 2.5em; }
+    /* .ui-btn.ui-btn-icon-notext (due classi): con una sola, button.ui-btn-inline
+     * { width: auto } vinceva e il bottone diventava una riga sottile. */
+    .ui-btn.ui-btn-icon-notext {
+        padding: 0; width: var(--ui-notext, 1.75em); height: var(--ui-notext, 1.75em);
+        text-indent: -9999px; white-space: nowrap !important;
+        border-radius: 1em;
+    }
+    /* Nelle barre il bottone solo-icona di jQM era di 22px: troppo piccolo da
+     * prendere col dito. Qui 28px, e 34px su schermi touch. */
+    .ui-header .ui-btn-icon-notext, .ui-footer .ui-btn-icon-notext { --ui-notext: 2.25em; }
+    @media (pointer: coarse) {
+        .ui-header .ui-btn-icon-notext, .ui-footer .ui-btn-icon-notext { --ui-notext: 2.75em; }
+    }
+    /* Centrato nella barra (alta 2.8125rem = titolo 1.3em + padding .7em×2). */
+    .ui-header .ui-btn.ui-btn-icon-notext:is(.ui-btn-left, .ui-btn-right) {
+        top: calc(env(safe-area-inset-top) + (2.8125rem - var(--ui-notext)) / 2);
+    }
+    :is(.ui-btn-icon-left, .ui-btn-icon-right, .ui-btn-icon-top, .ui-btn-icon-bottom, .ui-btn-icon-notext)::before,
+    :is(.ui-btn-icon-left, .ui-btn-icon-right, .ui-btn-icon-top, .ui-btn-icon-bottom, .ui-btn-icon-notext)::after {
+        content: "";
+        position: absolute;
+        display: block;
+        width: 22px;
+        height: 22px;
+    }
+    :is(.ui-btn-icon-left, .ui-btn-icon-right, .ui-btn-icon-top, .ui-btn-icon-bottom, .ui-btn-icon-notext)::before {
+        background-color: var(--ui-disc);
+        border-radius: 1em;
+    }
+    :is(.ui-btn-icon-left, .ui-btn-icon-right, .ui-btn-icon-top, .ui-btn-icon-bottom, .ui-btn-icon-notext)::after {
+        background-color: var(--ui-glyph);
+        mask: var(--ui-icon) center / 14px 14px no-repeat;
+    }
+    /* Scritte per esteso: un pseudo-elemento dentro :is() è CSS non valido e
+     * il browser butterebbe via l'intera regola, senza dire niente. */
+    :is(.ui-btn-icon-notext, .ui-btn-icon-left, .ui-btn-icon-right)::before,
+    :is(.ui-btn-icon-notext, .ui-btn-icon-left, .ui-btn-icon-right)::after { top: 50%; margin-top: -11px; }
+    .ui-btn-icon-left::before, .ui-btn-icon-left::after { left: .5625em; }
+    .ui-btn-icon-right::before, .ui-btn-icon-right::after { right: .5625em; }
+    :is(.ui-btn-icon-notext, .ui-btn-icon-top, .ui-btn-icon-bottom)::before,
+    :is(.ui-btn-icon-notext, .ui-btn-icon-top, .ui-btn-icon-bottom)::after { left: 50%; margin-left: -11px; }
+    .ui-btn-icon-top::before, .ui-btn-icon-top::after { top: .5625em; }
+    .ui-btn-icon-bottom::before, .ui-btn-icon-bottom::after { top: auto; bottom: .5625em; }
+    /* Il disco classico di jQM, a richiesta. Le classi di jQM ui-nodisc-icon e
+     * ui-alt-icon restano valide (dentro un .ui-disc-icon tornano a togliere
+     * il disco), ma non serve più scriverle: sono il comportamento di base. */
+    .ui-disc-icon, .ui-disc-icon .ui-btn { --ui-disc: rgb(0 0 0 / .3); --ui-glyph: #fff; }
+    .ui-nodisc-icon, .ui-nodisc-icon .ui-btn { --ui-disc: transparent; }
+    .ui-alt-icon, .ui-alt-icon .ui-btn { --ui-glyph: currentColor; }
+    /* Sul blu il disco grigio sparisce: lo rinforziamo leggermente. */
+    .ui-disc-icon:is(.ui-btn-active, .ui-btn-primary, .ui-btn-danger, [aria-current="page"])::before,
+    .ui-disc-icon :is(.ui-btn-active, .ui-btn-primary, .ui-btn-danger, [aria-current="page"])::before { background-color: rgb(0 0 0 / .2); }
+    /* Senza disco la freccia delle liste è un rimando, non un'azione: più tenue. */
+    .ui-listview > li > .ui-btn-icon-right:not(.ui-btn-active, [aria-current="page"])::after { opacity: .45; }
+    .ui-disc-icon .ui-listview > li > .ui-btn-icon-right::after, .ui-listview.ui-disc-icon > li > .ui-btn-icon-right::after { opacity: 1; }
+
+    /* --------------------------------------------------------------------
+     * Controlgroup: bottoni attaccati, verticali o orizzontali (segmented).
+     * Gli angoli li prende il gruppo (ui-corner-all) e li passa al primo e
+     * all'ultimo figlio, come faceva jQM con ui-first-child/ui-last-child.
+     * -------------------------------------------------------------------- */
+    .ui-controlgroup { margin: .5em 0; display: flex; flex-direction: column; border: 0; padding: 0; }
+    .ui-controlgroup > :is(.ui-btn, .ui-checkbox, .ui-radio) { margin: 0; border-radius: 0; }
+    .ui-controlgroup > :is(.ui-btn, .ui-checkbox, .ui-radio):not(:last-child) { border-bottom-width: 0; }
+    .ui-controlgroup > :first-child { border-top-left-radius: inherit; border-top-right-radius: inherit; }
+    .ui-controlgroup > :last-child { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
+    .ui-controlgroup-horizontal { flex-direction: row; display: inline-flex; vertical-align: middle; max-width: 100%; }
+    .ui-controlgroup-horizontal > :is(.ui-btn, .ui-checkbox, .ui-radio):not(:last-child) { border-bottom-width: 1px; border-right-width: 0; }
+    .ui-controlgroup-horizontal > :first-child { border-radius: 0; border-top-left-radius: inherit; border-bottom-left-radius: inherit; }
+    .ui-controlgroup-horizontal > :last-child { border-radius: 0; border-top-right-radius: inherit; border-bottom-right-radius: inherit; }
+    .ui-controlgroup-horizontal > :only-child { border-radius: inherit; }
+    .ui-controlgroup-horizontal > button.ui-btn:not(.ui-btn-icon-notext) { width: auto; }
+    /* Nel gruppo il solo-icona è alto come i fratelli (così in jQM), non un dischetto. */
+    .ui-controlgroup > .ui-btn.ui-btn-icon-notext { width: 2.75em; height: auto; padding: .7em 0; }
+    .ui-controlgroup.ui-fill { display: flex; }
+    .ui-controlgroup.ui-fill > * { flex: 1 1 0; min-width: 0; }
+    .ui-controlgroup.ui-shadow > * { box-shadow: none; }
+
+    /* --------------------------------------------------------------------
+     * Griglie (ui-grid-a..d): ora sono CSS grid; .ui-responsive le impila
+     * sotto i 48rem come faceva jQM.
+     * -------------------------------------------------------------------- */
+    .ui-grid-solo, .ui-grid-a, .ui-grid-b, .ui-grid-c, .ui-grid-d { display: grid; column-gap: .625em; }
+    .ui-grid-solo { grid-template-columns: minmax(0, 1fr); }
+    .ui-grid-a { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ui-grid-b { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ui-grid-c { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ui-grid-d { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    @media (width < 48rem) {
+        :is(.ui-grid-a, .ui-grid-b, .ui-grid-c, .ui-grid-d).ui-responsive { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* --------------------------------------------------------------------
+     * Listview
+     * -------------------------------------------------------------------- */
+    .ui-listview, .ui-listview > li { margin: 0; padding: 0; list-style: none; }
+    /* jQM metteva margin:-1em a ogni listview nel contenuto, anche in mezzo
+     * alla pagina, e si sovrapponeva al paragrafo sopra. Qui va a filo dei
+     * bordi solo ai lati, e in alto/in basso solo se è il primo/ultimo figlio. */
+    .ui-content > .ui-listview:not(.ui-listview-inset) { margin-left: -1em; margin-right: -1em; }
+    .ui-content > .ui-listview:not(.ui-listview-inset):first-child { margin-top: -1em; }
+    .ui-content > .ui-listview:not(.ui-listview-inset):last-child { margin-bottom: -1em; }
+    /* Stessa regola nel pannello: con margin:-1em su tutti i lati la lista
+     * mangiava il titolo sopra e l'interruttore sotto. */
+    .ui-panel-inner > .ui-listview:not(.ui-listview-inset) { margin-left: -1em; margin-right: -1em; }
+    .ui-panel-inner > .ui-listview:not(.ui-listview-inset):first-child { margin-top: -1em; }
+    .ui-panel-inner > .ui-listview:not(.ui-listview-inset):last-child { margin-bottom: -1em; }
+    .ui-listview-inset { margin: 1em 0; }
+    .ui-listview > li { display: block; position: relative; overflow: visible; }
+    .ui-listview > .ui-li-static, .ui-listview > .ui-li-divider, .ui-listview > li > .ui-btn {
+        margin: 0; display: block; position: relative; text-align: left;
+        text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
+        border-width: 1px 0 0; border-style: solid; border-radius: 0;
+    }
+    .ui-listview-inset > .ui-li-static, .ui-listview-inset > .ui-li-divider, .ui-listview-inset > li > .ui-btn { border-left-width: 1px; border-right-width: 1px; }
+    .ui-listview > li:last-child, .ui-listview > li:last-child > .ui-btn { border-bottom-width: 1px; }
+    .ui-listview > li:first-child, .ui-listview > li:first-child > .ui-btn { border-top-left-radius: inherit; border-top-right-radius: inherit; }
+    .ui-listview > li:last-child, .ui-listview > li:last-child > .ui-btn { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
+    /* Il filtro nasconde le righe con [hidden]: bordi e angoli vanno alla
+     * prima/ultima VISIBILE. Con il solo :last-child, se l'ultima riga è
+     * filtrata via la lista resta senza bordo in fondo. */
+    .ui-listview > li[hidden] { display: none; }
+    .ui-listview > li:nth-last-child(1 of :not([hidden])),
+    .ui-listview > li:nth-last-child(1 of :not([hidden])) > .ui-btn { border-bottom-width: 1px; border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
+    .ui-listview > li:nth-child(1 of :not([hidden])),
+    .ui-listview > li:nth-child(1 of :not([hidden])) > .ui-btn { border-top-left-radius: inherit; border-top-right-radius: inherit; }
+    .ui-listview mark { background: color-mix(in srgb, var(--ui-active) 25%, transparent); color: inherit; border-radius: 2px; }
+    .ui-listview > li > .ui-btn-active mark, .ui-listview > li > [aria-selected="true"] mark { background: rgb(255 255 255 / .3); }
+    .ui-listview > .ui-li-static { padding: .7em 1em; background-color: var(--ui-body); border-color: var(--ui-body-border); color: var(--ui-text); }
+    .ui-listview > .ui-li-divider {
+        padding: .5em 1.143em; font-size: 14px; font-weight: 700; cursor: default;
+        background-color: var(--ui-bar); border-color: var(--ui-bar-border); color: var(--ui-bar-text);
+    }
+    .ui-listview > li h1, .ui-listview > li h2, .ui-listview > li h3, .ui-listview > li h4 {
+        font-size: 1em; font-weight: 700; display: block; margin: .45em 0;
+        text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
+    }
+    .ui-listview > li p {
+        font-size: .75em; font-weight: 400; display: block; margin: .6em 0;
+        text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
+        color: var(--ui-muted);
+    }
+    .ui-listview > li :is(.ui-btn-active, [aria-current="page"]) p { color: inherit; }
+    /* Nota a lato: jQM la teneva sempre a 3.333em dal bordo, il posto della
+     * freccia. Senza freccia va in fondo a destra e lascia spazio al nome. */
+    .ui-listview .ui-li-aside { position: absolute; top: 1em; right: 1em; margin: 0; text-align: right; }
+    .ui-listview .ui-btn-icon-right > .ui-li-aside { right: 3.333em; }
+    /* In jQM un titolo lungo passava SOTTO la nota: qui si ferma prima, coi
+     * puntini. Il margine dipende da padding-right (contatore, freccia) e
+     * dalla posizione della nota: una nota fino a ~3em ("09:40", "18/11"). */
+    .ui-listview > li > .ui-btn:has(> .ui-li-aside) > :is(h1, h2, h3, h4),
+    .ui-listview > .ui-li-static:has(> .ui-li-aside) > :is(h1, h2, h3, h4) { margin-right: 3.25em; }
+    .ui-listview > li.ui-li-has-count > .ui-btn:has(> .ui-li-aside) > :is(h1, h2, h3, h4) { margin-right: 1.5em; }
+    .ui-listview > li > .ui-btn-icon-right:has(> .ui-li-aside) > :is(h1, h2, h3, h4) { margin-right: 4em; }
+    .ui-listview > li.ui-li-has-count > .ui-btn-icon-right:has(> .ui-li-aside) > :is(h1, h2, h3, h4) { margin-right: 1.75em; }
+    .ui-li-count {
+        position: absolute; right: .8em; top: 50%; transform: translateY(-50%);
+        font-size: 12.5px; font-weight: 700; text-align: center;
+        border: 1px solid var(--ui-body-border); background-color: var(--ui-body); color: var(--ui-text);
+        padding: 0 .48em; line-height: 1.6em; min-height: 1.6em; min-width: 1.6em;
+        /* Quadrato con gli angoli appena arrotondati, come in jQM 1.4 (.3125em). */
+        border-radius: .3125em;
+    }
+    .ui-listview .ui-btn-icon-right .ui-li-count { right: 3.2em; }
+    .ui-listview > .ui-li-has-count > .ui-btn, .ui-listview > .ui-li-static.ui-li-has-count, .ui-listview > .ui-li-divider.ui-li-has-count { padding-right: 2.8125em; }
+    .ui-listview > .ui-li-has-count > .ui-btn-icon-right { padding-right: 4.6875em; }
+    .ui-listview > .ui-li-has-thumb > .ui-btn, .ui-listview > .ui-li-static.ui-li-has-thumb { min-height: 5em; padding-left: 6.25em; }
+    .ui-listview .ui-li-has-thumb .ui-li-thumb {
+        /* Tutta l'altezza della riga (jQM la fermava a 80px e sotto restava
+         * una striscia vuota), ritagliata dall'alto: si perde il mento, non la testa. */
+        position: absolute; left: 0; top: 0; width: 5em; height: 100%; object-fit: cover; object-position: top;
+        border-top-left-radius: inherit; border-bottom-left-radius: inherit;
+    }
+    .ui-listview > .ui-li-has-icon > .ui-btn, .ui-listview > .ui-li-static.ui-li-has-icon { padding-left: 2.5em; }
+    .ui-listview > .ui-li-has-icon .ui-li-icon { position: absolute; left: .625em; top: 50%; margin-top: -.5em; width: 1em; height: 1em; }
+    /* Split button: il secondo bottone (azione) a destra, largo 2.5em. */
+    .ui-listview > li.ui-li-has-alt > .ui-btn:first-child { margin-right: 2.5em; border-right-width: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .ui-listview > li.ui-li-has-alt > .ui-btn + .ui-btn {
+        position: absolute; width: 2.5em; height: 100%; top: 0; right: 0; margin: 0; padding: 0;
+        border-left-width: 1px; z-index: 2; text-indent: -9999px; border-radius: 0;
+        border-top-right-radius: inherit; border-bottom-right-radius: inherit;
+    }
+    .ui-listview-inset > li.ui-li-has-alt > .ui-btn + .ui-btn { border-right-width: 1px; }
+    .ui-listview > li.ui-li-has-alt > .ui-btn + .ui-btn.ui-btn-icon-notext { border-radius: 0; }
+    .ui-listview-inset > li.ui-li-has-alt:first-child > .ui-btn + .ui-btn { border-top-right-radius: inherit; }
+    .ui-listview-inset > li.ui-li-has-alt:last-child > .ui-btn + .ui-btn { border-bottom-right-radius: inherit; }
+    .ui-listview-empty { padding: 1em; text-align: center; color: var(--ui-muted); }
+    .ui-listview > li > .ui-btn.ui-wrap, .ui-listview > .ui-li-static.ui-wrap { white-space: normal; }
+
+    /* --------------------------------------------------------------------
+     * Collapsible: <details>/<summary> nativi al posto di quelli di jQM.
+     * Accordion = <details name="..."> (si apre uno solo, senza JS).
+     * -------------------------------------------------------------------- */
+    .ui-collapsible { margin: 0 -1em; display: block; }
+    .ui-collapsible-inset, .ui-collapsible-set { margin: .5em 0; }
+    .ui-collapsible > summary { list-style: none; }
+    .ui-collapsible > summary::-webkit-details-marker { display: none; }
+    .ui-collapsible-heading {
+        /* È un .ui-btn con icona a sinistra; plus/minus li decide [open]. */
+        text-align: left !important; margin: 0 !important;
+        border-left-width: 0 !important; border-right-width: 0 !important;
+        border-radius: inherit;
+        padding-left: 2.5em !important;
+    }
+    .ui-collapsible-heading::before, .ui-collapsible-heading::after {
+        content: ""; position: absolute; display: block; width: 22px; height: 22px;
+        top: 50%; margin-top: -11px; left: .5625em;
+    }
+    .ui-collapsible-heading::before { background-color: var(--ui-disc); border-radius: 1em; }
+    .ui-collapsible-heading::after { background-color: var(--ui-glyph); mask: var(--ui-icon-plus) center / 14px 14px no-repeat; }
+    .ui-collapsible[open] > .ui-collapsible-heading::after { mask-image: var(--ui-icon-minus); }
+    .ui-collapsible-inset > .ui-collapsible-heading, .ui-collapsible-set.ui-corner-all > .ui-collapsible > .ui-collapsible-heading { border-left-width: 1px !important; border-right-width: 1px !important; }
+    .ui-collapsible-inset[open] > .ui-collapsible-heading { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    .ui-collapsible-content {
+        display: block; margin: 0; padding: .5em 1em;
+        background-color: var(--ui-body); color: var(--ui-text);
+        border: 0 solid var(--ui-body-border); border-bottom-width: 1px;
+    }
+    .ui-collapsible-inset > .ui-collapsible-content { border-left-width: 1px; border-right-width: 1px; border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
+    .ui-collapsible-content > .ui-listview:not(.ui-listview-inset) { margin: -.5em -1em; }
+    .ui-collapsible-content > .ui-listview:not(.ui-listview-inset) > li:first-child > :is(.ui-btn, .ui-li-static),
+    .ui-collapsible-content > .ui-listview:not(.ui-listview-inset) > li.ui-li-static:first-child { border-top-width: 0; }
+    .ui-collapsible-content > .ui-listview:not(.ui-listview-inset) > li:last-child > .ui-btn,
+    .ui-collapsible-content > .ui-listview:not(.ui-listview-inset) > li.ui-li-static:last-child { border-bottom-width: 0; }
+    /* Set: i figli si attaccano, gli angoli li passa il set. */
+    .ui-collapsible-set > .ui-collapsible { margin: 0 -1em; border-radius: 0; }
+    .ui-collapsible-set.ui-corner-all > .ui-collapsible { margin-left: 0; margin-right: 0; }
+    .ui-collapsible-set > .ui-collapsible + .ui-collapsible { margin-top: -1px; }
+    .ui-collapsible-set > .ui-collapsible:first-child { border-top-left-radius: inherit; border-top-right-radius: inherit; }
+    .ui-collapsible-set > .ui-collapsible:last-child { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
+    .ui-collapsible-set > .ui-collapsible:last-child > .ui-collapsible-content { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
+    .ui-collapsible-set.ui-corner-all > .ui-collapsible > .ui-collapsible-content { border-left-width: 1px; border-right-width: 1px; }
+    .ui-collapsible-set > .ui-collapsible[open]:last-child > .ui-collapsible-heading { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    .ui-collapsible-set > .ui-collapsible:not(:first-child) > .ui-collapsible-heading { border-top-left-radius: 0; border-top-right-radius: 0; }
+    /* Apertura animata dove il browser la sa fare (Chrome 131+); altrove si
+     * apre di colpo come prima, niente si rompe. */
+    .ui-collapsible::details-content {
+        block-size: 0; overflow-y: clip;
+        transition: block-size .2s ease, content-visibility .2s allow-discrete;
+    }
+    .ui-collapsible[open]::details-content { block-size: auto; }
+    @media (prefers-reduced-motion: reduce) { .ui-collapsible::details-content { transition: none; } }
+
+    /* --------------------------------------------------------------------
+     * Navbar: N bottoni della stessa larghezza (ora con CSS grid).
+     * -------------------------------------------------------------------- */
+    .ui-navbar, .ui-navbar > ul {
+        display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+        list-style: none; margin: 0; padding: 0;
+    }
+    .ui-navbar > ul > li { display: contents; }
+    .ui-navbar .ui-btn { font-size: 12.5px; margin: 0; border-right-width: 0; border-radius: 0; width: 100%; }
+    .ui-navbar .ui-btn:last-child, .ui-navbar li:last-child > .ui-btn { border-right-width: 1px; }
+    .ui-header .ui-navbar .ui-btn, .ui-footer .ui-navbar .ui-btn { border-top-width: 0; border-bottom-width: 0; }
+    .ui-header .ui-title ~ .ui-navbar .ui-btn { border-top-width: 1px; }
+    .ui-header .ui-navbar .ui-btn:first-child, .ui-footer .ui-navbar .ui-btn:first-child { border-left-width: 0; }
+    .ui-header .ui-navbar .ui-btn:last-child, .ui-footer .ui-navbar .ui-btn:last-child,
+    .ui-header .ui-navbar li:last-child > .ui-btn, .ui-footer .ui-navbar li:last-child > .ui-btn { border-right-width: 0; }
+    .ui-content .ui-navbar.ui-corner-all > .ui-btn:first-child { border-top-left-radius: inherit; border-bottom-left-radius: inherit; }
+    .ui-content .ui-navbar.ui-corner-all > .ui-btn:last-child { border-top-right-radius: inherit; border-bottom-right-radius: inherit; }
+    .ui-navbar .ui-btn-icon-top { padding-left: .3125em; padding-right: .3125em; }
+
+    /* --------------------------------------------------------------------
+     * Pannello. Telefono: scorre sopra il contenuto (display overlay di jQM)
+     * con un velo che lo chiude al tocco. Desktop (>=48rem) con
+     * .ui-panel-docked: resta aperto e le pagine gli fanno spazio.
+     * -------------------------------------------------------------------- */
+    .ui-panel {
+        position: fixed; top: 0; bottom: 0; left: 0; z-index: 60;
+        width: 17em; max-width: 85vw;
+        overflow-y: auto; overscroll-behavior: contain;
+        background-color: var(--ui-body); color: var(--ui-text);
+        border: 0 solid var(--ui-body-border);
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        transform: translateX(-100%);
+        visibility: hidden;
+        /* visibility in ritardo alla chiusura: lascia finire lo scorrimento e
+         * poi toglie il pannello dal Tab, così non si naviga dentro un
+         * pannello invisibile. */
+        transition: transform .3s ease, visibility 0s linear .3s;
+    }
+    .ui-panel-position-right { left: auto; right: 0; transform: translateX(100%); }
+    .ui-panel-open {
+        transform: none; visibility: visible;
+        transition: transform .3s ease, visibility 0s;
+        box-shadow: 5px 0 5px rgb(0 0 0 / .15);
+    }
+    .ui-panel-position-right.ui-panel-open { box-shadow: -5px 0 5px rgb(0 0 0 / .15); }
+    .ui-panel-inner { padding: 1em; }
+    .ui-panel-dismiss {
+        position: fixed; inset: 0; z-index: 59;
+        background: rgb(0 0 0 / .35);
+        opacity: 0; pointer-events: none; transition: opacity .3s ease;
+    }
+    .ui-panel-dismiss-open { opacity: 1; pointer-events: auto; }
+    html.ui-panel-is-open { overflow: hidden; }
+    /* pan-y: lo scorrimento verticale resta al browser, quello orizzontale
+     * arriva a jqm.js (chiusura col dito). Senza, il browser si prende il
+     * gesto e manda pointercancel. */
+    .ui-panel { touch-action: pan-y; }
+
+    /* Push e reveal: la pagina attiva si sposta della larghezza del pannello. */
+    .ui-page { transition: transform .3s ease; }
+    html[data-panel-shift="left"] .ui-page-active { transform: translateX(min(17em, 85vw)); }
+    html[data-panel-shift="right"] .ui-page-active { transform: translateX(calc(-1 * min(17em, 85vw))); }
+    html[data-panel-shift] .ui-page-active { position: relative; z-index: 1; box-shadow: 0 0 12px rgb(0 0 0 / .25); }
+    html[data-panel-shift] { overflow-x: hidden; }
+    /* Push: il pannello entra insieme alla pagina, niente ombra sopra. */
+    .ui-panel-display-push.ui-panel-open { box-shadow: none; }
+    /* Reveal: il pannello non scorre, sta SOTTO la pagina che si apre. Resta
+     * visibile durante la chiusura (visibility in ritardo) se no sparisce
+     * prima che la pagina l'abbia ricoperto. */
+    .ui-panel-display-reveal { transform: none; z-index: 0; box-shadow: inset -5px 0 5px rgb(0 0 0 / .15); }
+    .ui-panel-display-reveal.ui-panel-position-right { box-shadow: inset 5px 0 5px rgb(0 0 0 / .15); }
+    .ui-panel-display-reveal.ui-panel-open { transform: none; }
+    /* Il velo copre solo la pagina spostata, non il pannello (in reveal il
+     * pannello sta più in basso del velo: coperto, non si potrebbe toccare). */
+    html[data-panel-shift] .ui-panel-dismiss { background: transparent; z-index: 61; }
+    html[data-panel-shift="left"] .ui-panel-dismiss { left: min(17em, 85vw); }
+    html[data-panel-shift="right"] .ui-panel-dismiss { right: min(17em, 85vw); }
+    @media (prefers-reduced-motion: reduce) { .ui-panel, .ui-panel-dismiss, .ui-page { transition: none; } }
+    @media (width >= 48rem) {
+        .ui-panel-docked {
+            transform: none; visibility: visible; transition: none;
+            box-shadow: none; border-right-width: 1px; z-index: 30;
+        }
+        .ui-panel-docked ~ .ui-page { margin-left: 17em; }
+        .ui-hide-docked { display: none !important; }
+        /* Un reveal a sinistra finirebbe SOTTO il pannello fisso e non si
+         * vedrebbe: sul desktop sale sopra (l'effetto diventa quello del push). */
+        .ui-panel-display-reveal.ui-panel-open { z-index: 31; }
+    }
+
+    /* --------------------------------------------------------------------
+     * Popup (Popover API: sta nello strato più alto, nessun contenitore lo
+     * taglia) e dialog (<dialog> nativo: tastiera ed Esc gratis).
+     * -------------------------------------------------------------------- */
+    .ui-popup {
+        margin: 0; padding: 0; inset: auto;
+        border: 1px solid var(--ui-body-border); border-radius: .3125em;
+        background-color: var(--ui-body); color: var(--ui-text);
+        box-shadow: 0 0 12px rgb(0 0 0 / .6);
+        max-width: min(92vw, 24em);
+        overflow: auto;
+    }
+    .ui-popup::backdrop { background: transparent; }
+    .ui-popup > .ui-listview { margin: 0; }
+    .ui-popup > .ui-listview > li:first-child > .ui-btn, .ui-popup > .ui-listview > li:first-child.ui-li-divider { border-top-width: 0; }
+    .ui-popup > .ui-listview > li:nth-last-child(1 of :not([hidden])) > .ui-btn { border-bottom-width: 0; }
+    .ui-popup.ui-content { padding: 1em; }
+    .ui-popup-center { inset: 0; margin: auto; height: fit-content; }
+    .ui-popup-center::backdrop { background: rgb(0 0 0 / .4); }
+    .ui-tooltip { padding: .6em 1em; font-size: .9375em; max-width: min(80vw, 20em); text-align: center; }
+
+    .ui-dialog {
+        padding: 0; margin: auto;
+        width: min(92vw, 25em); max-height: 85dvh;
+        border: 1px solid var(--ui-body-border); border-radius: .3125em;
+        background-color: var(--ui-body); color: var(--ui-text);
+        box-shadow: 0 0 12px rgb(0 0 0 / .6);
+        overflow: hidden;
+    }
+    .ui-dialog[open] { display: flex; flex-direction: column; animation: ui-pop-in .18s ease-out; }
+    .ui-dialog::backdrop { background: rgb(0 0 0 / .45); }
+    .ui-dialog > .ui-header { border-top-width: 0; border-top-left-radius: inherit; border-top-right-radius: inherit; }
+    .ui-dialog > .ui-header .ui-title { margin: 0 1em; }
+    .ui-dialog > .ui-content { overflow-y: auto; }
+    .ui-dialog-msg { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+    .ui-dialog-error > .ui-header { color: var(--ui-error); }
+    .ui-dialog-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .5em; padding: 0 1em 1em; }
+    .ui-dialog-actions > .ui-btn { margin: 0; }
+    @media (prefers-reduced-motion: reduce) { .ui-dialog[open] { animation: none; } }
+
+    /* --------------------------------------------------------------------
+     * Action sheet: <dialog class="ui-sheet ui-sheet-bottom|ui-sheet-top">.
+     * Telefono: a tutta larghezza dal bordo. Desktop: un riquadro centrato
+     * staccato dal bordo (un foglio largo 1200px non si legge).
+     * -------------------------------------------------------------------- */
+    .ui-sheet {
+        position: fixed; margin: 0; padding: 0; border: 0;
+        inset: auto 0 0 0; width: 100%; max-width: 100%; max-height: 85dvh;
+        background-color: var(--ui-body); color: var(--ui-text);
+        box-shadow: 0 0 12px rgb(0 0 0 / .45);
+        flex-direction: column; overflow: hidden;
+        transition: transform .2s ease;
+    }
+    .ui-sheet[open] { display: flex; }
+    .ui-sheet::backdrop { background: rgb(0 0 0 / .45); }
+    .ui-sheet-bottom { inset: auto 0 0 0; border-radius: .75em .75em 0 0; padding-bottom: env(safe-area-inset-bottom); }
+    .ui-sheet-top { inset: 0 0 auto 0; border-radius: 0 0 .75em .75em; padding-top: env(safe-area-inset-top); }
+    .ui-sheet-bottom[open] { animation: ui-sheet-up .25s ease-out; }
+    .ui-sheet-top[open] { animation: ui-sheet-down .25s ease-out; }
+    .ui-sheet-bottom.is-closing { animation: ui-sheet-up .2s ease-in reverse forwards; }
+    .ui-sheet-top.is-closing { animation: ui-sheet-down .2s ease-in reverse forwards; }
+    .ui-sheet[open]::backdrop { animation: ui-fade-in .25s ease-out; }
+    .ui-sheet.is-closing::backdrop { animation: ui-fade-in .2s ease-in reverse forwards; }
+    .ui-sheet-handle {
+        flex: none; height: 1.5em; cursor: grab; touch-action: none; position: relative;
+    }
+    .ui-sheet-handle::after {
+        content: ""; position: absolute; left: 50%; top: 50%; width: 2.75em; height: 5px; margin: -2.5px 0 0 -1.375em;
+        border-radius: 3px; background: var(--ui-check-border);
+    }
+    .ui-sheet-head { flex: none; padding: 0 1em .5em; text-align: center; touch-action: none; }
+    .ui-sheet-top .ui-sheet-head { padding-top: .75em; }
+    .ui-sheet-title { margin: 0; font-size: 1em; font-weight: 700; }
+    .ui-sheet-msg { margin: .25em 0 0; font-size: .875em; color: var(--ui-muted); }
+    .ui-sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 0 1em 1em; }
+    .ui-sheet-body > .ui-listview-inset:first-child { margin-top: 0; }
+    .ui-sheet .ui-listview > li > .ui-btn { font-weight: 400; }
+    .ui-sheet .ui-btn.ui-sheet-danger { color: var(--ui-error); font-weight: 700; }
+    .ui-sheet .ui-sheet-cancel { font-weight: 700; margin-bottom: 0; }
+    @media (width >= 48rem) {
+        .ui-sheet { width: min(30em, calc(100% - 2em)); margin-inline: auto; inset-inline: 0; border-radius: .75em; }
+        .ui-sheet-bottom { bottom: 1.5em; }
+        .ui-sheet-top { top: 1.5em; }
+    }
+    /* Chiuso trascinando: esce con una transizione DA DOV'È, non con
+     * l'animazione che ripartirebbe dalla posizione iniziale (salto indietro). */
+    .ui-sheet.is-closing-drag::backdrop { animation: ui-fade-in .2s ease-in reverse forwards; }
+    @media (prefers-reduced-motion: reduce) {
+        .ui-sheet[open], .ui-sheet.is-closing, .ui-sheet::backdrop { animation-duration: .01s !important; }
+    }
+
+    /* --------------------------------------------------------------------
+     * FAB. Fisso in basso a destra; sale da solo sopra un footer fisso della
+     * stessa pagina, e il contenuto gli lascia spazio in fondo (se no copre
+     * l'ultima riga, che non si riesce più a toccare).
+     * -------------------------------------------------------------------- */
+    .ui-fab {
+        position: fixed; z-index: 45;
+        right: calc(1em + env(safe-area-inset-right));
+        bottom: calc(1em + env(safe-area-inset-bottom));
+        display: flex; flex-direction: column; align-items: flex-end; gap: .75em;
+    }
+    .ui-fab-left { right: auto; left: calc(1em + env(safe-area-inset-left)); align-items: flex-start; }
+    .ui-page:has(> .ui-footer-fixed) .ui-fab { bottom: calc(4.25em + env(safe-area-inset-bottom)); }
+    .ui-page:has(.ui-fab) > .ui-content { padding-bottom: 6em; }
+    @media (width >= 48rem) {
+        /* Col pannello fisso a sinistra, un FAB a sinistra gli starebbe sopra. */
+        .ui-panel-docked ~ .ui-page .ui-fab-left { left: calc(17em + 1em); }
+    }
+    /* TRAPPOLA: un position:fixed dentro un antenato con transform smette di
+     * essere fisso e segue l'antenato. Le pagine hanno un transform durante
+     * la transizione d'ingresso e con un pannello push/reveal aperto: lì il
+     * FAB salterebbe in fondo alla pagina. In quei momenti non si mostra. */
+    .ui-page-in .ui-fab, html[data-panel-shift] .ui-fab { visibility: hidden; }
+    .ui-fab-btn {
+        display: flex; align-items: center; justify-content: center; gap: .5em;
+        width: 3.5em; height: 3.5em; padding: 0; border: 0; border-radius: 1.75em;
+        background-color: var(--ui-active); color: var(--ui-active-text);
+        box-shadow: 0 3px 10px rgb(0 0 0 / .3);
+        font: inherit; font-weight: 700; cursor: pointer;
+        /* manipulation: niente zoom al doppio tocco (e niente attesa per capire se lo era) */
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+        transition: transform .15s, box-shadow .15s, background-color .15s;
+    }
+    .ui-fab-btn:active { transform: scale(.94); }
+    .ui-fab-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--ui-active) 45%, transparent); outline-offset: 3px; }
+    .ui-fab-btn:disabled { opacity: .5; cursor: default; }
+    .ui-fab-btn > .ui-icon { width: 1.4em; height: 1.4em; }
+    .ui-fab-btn.ui-fab-extended { width: auto; padding: 0 1.4em 0 1.1em; }
+    .ui-fab-btn.ui-fab-mini { width: 2.75em; height: 2.75em; }
+    .ui-fab-btn[aria-expanded="true"] > .ui-icon { transform: rotate(45deg); }
+    .ui-fab-btn > .ui-icon { transition: transform .2s; }
+    .ui-fab-actions { display: flex; flex-direction: column; align-items: flex-end; gap: .6em; }
+    .ui-fab-left .ui-fab-actions { align-items: flex-start; }
+    .ui-fab-action {
+        display: flex; align-items: center; gap: .65em; min-height: 3em;
+        padding: 0 .4em 0 1.1em; border: 0; border-radius: 1.5em;
+        background-color: var(--ui-body); color: var(--ui-text);
+        box-shadow: 0 2px 8px rgb(0 0 0 / .25);
+        font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation;
+    }
+    .ui-fab-action > .ui-fab-action-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--ui-bar); color: var(--ui-active); }
+    .ui-fab-action > .ui-fab-action-ico > .ui-icon { width: 1.1em; height: 1.1em; }
+    .ui-fab-action:disabled { opacity: .45; }
+    .ui-fab-action:focus-visible { outline: 3px solid var(--ui-active); outline-offset: 2px; }
+    .ui-fab-veil { position: fixed; inset: 0; z-index: 44; background: rgb(0 0 0 / .35); }
+
+    /* --------------------------------------------------------------------
+     * Slider. Singolo: un range nativo col tratto pieno colorato (--pct da
+     * 0 a 1). Doppio (.ui-rangeslider): due range sovrapposti, il tratto tra
+     * i due cursori (--lo, --hi) lo disegna .ui-rangeslider-track.
+     * -------------------------------------------------------------------- */
+    .ui-range {
+        -webkit-appearance: none; appearance: none;
+        display: block; width: 100%; height: 2.75em; margin: 0; padding: 0;
+        background: transparent; cursor: pointer;
+    }
+    .ui-range:focus { outline: 0; }
+    .ui-range::-webkit-slider-runnable-track {
+        height: .5em; border-radius: 1em; box-shadow: inset 0 1px 3px rgb(0 0 0 / .2);
+        background: linear-gradient(to right, var(--ui-active) calc(var(--pct, 0) * 100%), var(--ui-track) calc(var(--pct, 0) * 100%));
+    }
+    .ui-range::-moz-range-track { height: .5em; border-radius: 1em; background: var(--ui-track); box-shadow: inset 0 1px 3px rgb(0 0 0 / .2); }
+    .ui-range::-moz-range-progress { height: .5em; border-radius: 1em; background: var(--ui-active); }
+    .ui-range::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none;
+        width: 1.75em; height: 1.75em; margin-top: -.625em; border-radius: 50%;
+        background: var(--ui-btn); border: 1px solid var(--ui-btn-border); box-shadow: 0 1px 4px rgb(0 0 0 / .35);
+    }
+    .ui-range::-moz-range-thumb {
+        width: 1.75em; height: 1.75em; border-radius: 50%; box-sizing: border-box;
+        background: var(--ui-btn); border: 1px solid var(--ui-btn-border); box-shadow: 0 1px 4px rgb(0 0 0 / .35);
+    }
+    .ui-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 12px var(--ui-active); border-color: var(--ui-active); }
+    .ui-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 12px var(--ui-active); border-color: var(--ui-active); }
+    .ui-range:disabled { opacity: .4; cursor: default; }
+    /* Riga "slider + casella del numero" come in jQM: la casella a destra. */
+    .ui-slider-row { display: flex; align-items: center; gap: .75em; }
+    .ui-slider-row > .ui-range { flex: 1; }
+    .ui-slider-row > input[type="number"] { width: 4.75em; flex: none; margin: 0; text-align: center; }
+
+    .ui-rangeslider { position: relative; height: 2.75em; --lo: 0; --hi: 1; }
+    /* Il tratto è rientrato di mezzo cursore per lato: così le percentuali
+     * cadono sotto il CENTRO dei cursori, che il browser tiene dentro. */
+    .ui-rangeslider-track {
+        position: absolute; left: .875em; right: .875em; top: 50%; height: .5em; margin-top: -.25em;
+        border-radius: 1em; box-shadow: inset 0 1px 3px rgb(0 0 0 / .2);
+        background: linear-gradient(to right,
+            var(--ui-track) calc(var(--lo) * 100%), var(--ui-active) calc(var(--lo) * 100%),
+            var(--ui-active) calc(var(--hi) * 100%), var(--ui-track) calc(var(--hi) * 100%));
+    }
+    .ui-rangeslider > .ui-range { position: absolute; inset: 0; pointer-events: none; }
+    .ui-rangeslider > .ui-range::-webkit-slider-runnable-track { background: transparent; box-shadow: none; }
+    .ui-rangeslider > .ui-range::-moz-range-track { background: transparent; box-shadow: none; }
+    .ui-rangeslider > .ui-range::-moz-range-progress { background: transparent; }
+    /* Solo i cursori prendono il tocco: il resto passa al range sotto. */
+    .ui-rangeslider > .ui-range::-webkit-slider-thumb { pointer-events: auto; }
+    .ui-rangeslider > .ui-range::-moz-range-thumb { pointer-events: auto; }
+    .ui-rangeslider > .ui-range.is-top { z-index: 2; }
+    .ui-rangeslider-bubble {
+        position: absolute; bottom: 100%; transform: translateX(-50%);
+        left: calc(.875em + (100% - 1.75em) * var(--at));
+        padding: .1em .5em; border-radius: .3125em; font-size: .8125em; font-weight: 700; white-space: nowrap;
+        background: var(--ui-active); color: var(--ui-active-text); pointer-events: none;
+    }
+    .ui-rangeslider-ticks { position: relative; height: 1.75em; margin: 0 0 .25em; }
+    .ui-rangeslider-ticks > button {
+        position: absolute; top: 0; transform: translateX(-50%);
+        left: calc(.875em + (100% - 1.75em) * var(--at));
+        min-width: 2.25em; height: 1.75em; padding: 0 .25em; border: 0; background: transparent; cursor: pointer;
+        font: inherit; font-size: .8125em; color: var(--ui-muted); border-radius: .3125em;
+        touch-action: manipulation;
+    }
+    .ui-rangeslider-ticks > button.is-in { color: var(--ui-text); font-weight: 700; }
+    .ui-rangeslider-ticks > button:focus-visible { outline: 2px solid var(--ui-active); }
+
+    /* --------------------------------------------------------------------
+     * Form. Qui jQM era fermo al 2014: niente gruppi con prefissi, niente
+     * etichette flottanti, niente errori sotto il campo. Il look (bordo, ombra
+     * interna, bagliore blu al focus) resta il suo.
+     * -------------------------------------------------------------------- */
+    .ui-field {
+        display: block; position: relative; padding: .8em 0;
+        border-bottom: 1px solid var(--ui-field-line);
+    }
+    .ui-field:last-child, .ui-field.ui-field-last { border-bottom-width: 0; }
+    .ui-field > label, .ui-field > .ui-field-label { display: block; margin: 0 0 .4em; font-weight: 400; font-size: 16px; }
+    .ui-field-required::after { content: " *"; color: var(--ui-error); }
+    .ui-field-help { margin: .35em 0 0; font-size: .875em; color: var(--ui-muted); }
+    .ui-field-error {
+        display: flex; gap: .35em; align-items: flex-start;
+        margin: .35em 0 0; font-size: .875em; font-weight: 700; color: var(--ui-error);
+    }
+    .ui-field-error::before {
+        content: ""; flex: none; width: 1em; height: 1em; margin-top: .1em;
+        background-color: currentColor; mask: var(--ui-icon-alert) center / contain no-repeat;
+    }
+    @media (width >= 48rem) {
+        .ui-field { display: grid; grid-template-columns: 20% minmax(0, 1fr); column-gap: 2%; align-items: start; }
+        .ui-field > label, .ui-field > .ui-field-label { margin: .65em 0 0; }
+        .ui-field > :not(label, .ui-field-label) { grid-column: 2; }
+        .ui-field.ui-field-stacked { display: block; }
+        .ui-field.ui-field-stacked > label { margin: 0 0 .4em; }
+    }
+
+    .ui-input {
+        display: block; width: 100%;
+        margin: .5em 0;
+        padding: .55em .6em;
+        min-height: 2.75em;
+        font: inherit; font-size: 16px; /* 16px: sotto, iOS zooma al focus */
+        line-height: 1.4;
+        color: var(--ui-text);
+        background-color: var(--ui-body);
+        border: 1px solid var(--ui-body-border);
+        border-radius: .3125em;
+        box-shadow: inset 0 1px 3px rgb(0 0 0 / .2);
+        transition: border-color .12s, box-shadow .12s;
+    }
+    .ui-field .ui-input, .ui-field .ui-input-group, .ui-field .ui-select, .ui-field .ui-float { margin: 0; }
+    .ui-input::placeholder { color: var(--ui-placeholder); }
+    .ui-input:focus, .ui-input-group:focus-within, .ui-select-btn[aria-expanded="true"] {
+        outline: 0; border-color: var(--ui-active); box-shadow: 0 0 12px var(--ui-active);
+    }
+    .ui-input:disabled { opacity: .5; cursor: not-allowed; }
+    .ui-input[aria-invalid="true"], .ui-input-group:has([aria-invalid="true"]), .ui-select:has(select[aria-invalid="true"]) .ui-select-btn {
+        border-color: var(--ui-error);
+    }
+    .ui-input[aria-invalid="true"]:focus, .ui-input-group:has([aria-invalid="true"]):focus-within { box-shadow: 0 0 10px var(--ui-error); }
+    textarea.ui-input { min-height: 5.5em; resize: vertical; field-sizing: content; max-height: 20em; }
+    select.ui-input {
+        appearance: none; padding-right: 2.5em; cursor: pointer;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpolygon fill='%23888' points='11.949,3.404 7,8.354 2.05,3.404 -0.071,5.525 7,12.596 14.07,5.525'/%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: right .8em center; background-size: .8em;
+    }
+    input.ui-input[type="date"], input.ui-input[type="time"] { min-width: 0; }
+    input.ui-input[type="number"]::-webkit-inner-spin-button { opacity: 1; }
+
+    /* Gruppo: prefissi, suffissi, bottone "cancella" (il data-clear-btn di
+     * jQM), occhio della password. Il bordo e il focus stanno sul gruppo,
+     * come stavano sul div .ui-input-text di jQM. */
+    .ui-input-group {
+        display: flex; align-items: stretch;
+        margin: .5em 0;
+        background-color: var(--ui-body);
+        border: 1px solid var(--ui-body-border);
+        border-radius: .3125em;
+        box-shadow: inset 0 1px 3px rgb(0 0 0 / .2);
+        overflow: hidden;
+        transition: border-color .12s, box-shadow .12s;
+    }
+    .ui-input-group > input, .ui-input-group > select {
+        flex: 1 1 auto; min-width: 0;
+        margin: 0; border: 0; border-radius: 0; box-shadow: none !important; background-color: transparent;
+        min-height: 2.75em; padding: .55em .6em;
+        font: inherit; font-size: 16px; line-height: 1.4; color: var(--ui-text);
+        outline: 0;
+    }
+    .ui-input-group > input::placeholder { color: var(--ui-placeholder); }
+    .ui-input-addon {
+        display: flex; align-items: center; gap: .35em; flex: none;
+        padding: 0 .75em;
+        background-color: var(--ui-bar); color: var(--ui-muted);
+        font-weight: 700; white-space: nowrap;
+    }
+    .ui-input-addon:first-child { border-right: 1px solid var(--ui-body-border); }
+    .ui-input-addon:last-child { border-left: 1px solid var(--ui-body-border); }
+    .ui-input-addon.ui-input-addon-plain { background: transparent; border: 0; padding-right: 0; }
+    .ui-input-btn {
+        flex: none; display: flex; align-items: center; justify-content: center;
+        width: 2.75em; border: 0; margin: 0; padding: 0; background: transparent; cursor: pointer;
+        color: var(--ui-muted);
+    }
+    .ui-input-btn:hover { color: var(--ui-text); }
+    .ui-input-btn:focus-visible { outline: 2px solid var(--ui-active); outline-offset: -4px; }
+    /* La X compare solo quando c'è qualcosa da cancellare: serve
+     * placeholder=" " (anche vuoto) sull'input, se no :placeholder-shown non
+     * scatta mai. */
+    .ui-input-group:has(input:placeholder-shown) > [data-clear] { visibility: hidden; }
+
+    /* Etichetta flottante: serve placeholder=" " sull'input, per la stessa ragione. */
+    .ui-float { position: relative; margin: .5em 0; }
+    .ui-float > .ui-input { margin: 0; padding-top: 1.35em; padding-bottom: .3em; }
+    .ui-float > label {
+        position: absolute; left: .65em; top: .8em; margin: 0;
+        color: var(--ui-muted); pointer-events: none; transform-origin: left top;
+        transition: transform .12s, color .12s;
+        font-size: 16px; font-weight: 400;
+    }
+    .ui-float > .ui-input:focus + label,
+    .ui-float > .ui-input:not(:placeholder-shown) + label { transform: translateY(-.55em) scale(.75); color: var(--ui-active); font-weight: 700; }
+    .ui-float > .ui-input:not(:focus):not(:placeholder-shown) + label { color: var(--ui-muted); }
+
+    /* Stepper − [n] +: per le quantità, si usa col pollice (magazzino). */
+    .ui-stepper { display: inline-flex; max-width: 100%; }
+    .ui-stepper > input { text-align: center; font-weight: 700; width: 4.5em; flex: 0 1 auto; -moz-appearance: textfield; }
+    .ui-stepper > input::-webkit-inner-spin-button, .ui-stepper > input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .ui-stepper > button {
+        flex: none; width: 3em; border: 0; margin: 0; cursor: pointer;
+        background-color: var(--ui-btn); color: var(--ui-btn-text);
+        font: inherit; font-size: 1.25em; font-weight: 700;
+    }
+    .ui-stepper > button:first-child { border-right: 1px solid var(--ui-body-border); }
+    .ui-stepper > button:last-child { border-left: 1px solid var(--ui-body-border); }
+    .ui-stepper > button:active { background-color: var(--ui-btn-down); }
+    .ui-stepper > button:disabled { opacity: .35; cursor: default; }
+
+    /* Checkbox e radio "alla jQM": righe grandi come bottoni, la casella a
+     * sinistra. Sul telefono si prendono anche coi guanti. */
+    .ui-checkbox, .ui-radio {
+        display: block; position: relative; margin: .5em 0;
+        padding: .7em 1em .7em 2.75em;
+        font-weight: 700; cursor: pointer; user-select: none;
+        border: 1px solid var(--ui-btn-border);
+        background-color: var(--ui-btn); color: var(--ui-btn-text);
+        overflow: hidden; text-overflow: ellipsis;
+    }
+    @media (hover: hover) { :is(.ui-checkbox, .ui-radio):hover { background-color: var(--ui-btn-hover); } }
+    :is(.ui-checkbox, .ui-radio) > input {
+        appearance: none; position: absolute; margin: -10px 0 0; top: 50%; left: .75em;
+        width: 20px; height: 20px;
+        /* Variabili proprie, NON --ui-disc: senza disco di base la casella
+         * vuota diventerebbe trasparente, cioè invisibile. */
+        background-color: var(--ui-check-off); border: 2px solid var(--ui-check-border); cursor: pointer;
+    }
+    .ui-checkbox > input { border-radius: .1875em; }
+    .ui-radio > input { border-radius: 50%; }
+    .ui-checkbox > input:checked {
+        border-color: var(--ui-active);
+        background-color: var(--ui-active);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpolygon fill='%23fff' points='14,4 11,1 5.003,6.997 3,5 0,8 4.966,13 4.983,12.982 5,13'/%3E%3C/svg%3E");
+        background-size: 12px; background-position: center; background-repeat: no-repeat;
+    }
+    .ui-radio > input:checked { background-color: #fff; border: 6px solid var(--ui-active); }
+    :is(.ui-checkbox, .ui-radio):has(input:focus-visible) { box-shadow: 0 0 12px var(--ui-active); z-index: 1; }
+    :is(.ui-checkbox, .ui-radio):has(input:disabled) { opacity: .3; cursor: default; pointer-events: none; }
+    /* Orizzontali = segmented control: niente casella, la scelta si accende. */
+    .ui-controlgroup-horizontal > :is(.ui-checkbox, .ui-radio) { padding: .7em 1em; text-align: center; }
+    .ui-controlgroup-horizontal > :is(.ui-checkbox, .ui-radio) > input { opacity: 0; pointer-events: none; }
+    .ui-controlgroup-horizontal > :is(.ui-checkbox, .ui-radio):has(input:checked) {
+        background-color: var(--ui-active); border-color: var(--ui-active); color: var(--ui-active-text);
+    }
+
+    /* Interruttore: il flipswitch di jQM, senza le scritte On/Off. */
+    .ui-switch { display: inline-flex; align-items: center; gap: .65em; cursor: pointer; user-select: none; font-weight: 400; margin: .5em 0; }
+    .ui-switch > input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .ui-switch-track {
+        position: relative; flex: none; width: 3.25em; height: 1.875em;
+        border: 1px solid var(--ui-btn-border); border-radius: 1em;
+        background-color: var(--ui-btn); box-shadow: inset 0 1px 3px rgb(0 0 0 / .2);
+        transition: background-color .15s, border-color .15s;
+    }
+    .ui-switch-track::after {
+        content: ""; position: absolute; top: .125em; left: .125em;
+        width: 1.5em; height: 1.5em; border-radius: 50%;
+        background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .35);
+        transition: transform .15s;
+    }
+    .ui-switch > input:checked + .ui-switch-track { background-color: var(--ui-active); border-color: var(--ui-active); }
+    .ui-switch > input:checked + .ui-switch-track::after { transform: translateX(1.375em); }
+    .ui-switch > input:focus-visible + .ui-switch-track { box-shadow: 0 0 12px var(--ui-active); }
+    .ui-switch > input:disabled + .ui-switch-track { opacity: .35; }
+
+    /* Slider: range nativo con il colore del tema. */
+    .ui-slider { width: 100%; margin: .75em 0; accent-color: var(--ui-active); height: 1.75em; cursor: pointer; }
+
+    /* --------------------------------------------------------------------
+     * Select con ricerca (jqm.js la costruisce sopra un <select data-search>).
+     * Telefono: foglio dal basso. Desktop: tendina sotto il campo.
+     * -------------------------------------------------------------------- */
+    .ui-select { position: relative; margin: .5em 0; }
+    .ui-select-native { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .ui-select-btn {
+        display: block; width: 100%; text-align: left; cursor: pointer; margin: 0;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        padding-right: 2.5em;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpolygon fill='%23888' points='11.949,3.404 7,8.354 2.05,3.404 -0.071,5.525 7,12.596 14.07,5.525'/%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: right .8em center; background-size: .8em;
+    }
+    .ui-select-btn.is-placeholder { color: var(--ui-placeholder); }
+    .ui-select-menu {
+        position: fixed; display: none; flex-direction: column;
+        max-width: none; overflow: hidden;
+    }
+    .ui-select-menu:popover-open { display: flex; }
+    .ui-select-search { padding: .5em; border-bottom: 1px solid var(--ui-body-border); background: var(--ui-bar); flex: none; }
+    .ui-select-search .ui-input { margin: 0; }
+    .ui-select-list { overflow-y: auto; overscroll-behavior: contain; flex: 1 1 auto; margin: 0 !important; }
+    .ui-select-list > li > .ui-btn { white-space: normal; font-weight: 400; }
+    .ui-select-list > li:first-child > .ui-btn { border-top-width: 0; }
+    .ui-select-list > li:nth-last-child(1 of :not([hidden])) > .ui-btn { border-bottom-width: 0; }
+    .ui-select-list > li > .ui-btn.is-focus { background-color: var(--ui-btn-hover); box-shadow: inset 3px 0 0 var(--ui-active); }
+    .ui-select-list > li > .ui-btn[aria-selected="true"] { font-weight: 700; }
+    .ui-select-empty { padding: 1em; text-align: center; color: var(--ui-muted); }
+    @media (width < 48rem) {
+        .ui-select-menu {
+            inset: auto 0 0 0 !important; width: 100% !important; max-width: 100%;
+            max-height: 75dvh !important; border-radius: .6em .6em 0 0;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .ui-select-menu::backdrop { background: rgb(0 0 0 / .4); }
+        .ui-select-list > li > .ui-btn { padding-top: .95em; padding-bottom: .95em; }
+    }
+
+    /* --------------------------------------------------------------------
+     * Tabelle. Telefono: "reflow" (ogni riga una scheda, l'etichetta la mette
+     * jqm.js in data-label dal thead). Desktop: tabella vera.
+     * -------------------------------------------------------------------- */
+    .ui-table { border: 0; border-collapse: collapse; padding: 0; width: 100%; }
+    .ui-table th, .ui-table td { line-height: 1.5em; text-align: left; padding: .4em .5em; vertical-align: top; }
+    .ui-table th { font-weight: 700; }
+    .ui-table caption { text-align: left; margin-bottom: 1em; color: var(--ui-muted); }
+    .ui-table .ui-num { text-align: right; font-variant-numeric: tabular-nums; }
+    .ui-table-stroke thead th, .ui-table-stroke tbody tr { border-bottom: 1px solid var(--ui-body-border); }
+    .ui-table-stripe tbody tr:nth-child(odd) { background-color: color-mix(in srgb, var(--ui-bar) 60%, transparent); }
+    .ui-table th[aria-sort] { cursor: pointer; user-select: none; white-space: nowrap; }
+    .ui-table th[aria-sort]::after { content: ""; display: inline-block; width: .65em; height: .65em; margin-left: .35em; background-color: currentColor; opacity: .25; mask: var(--ui-icon-carat-d) center / contain no-repeat; }
+    .ui-table th[aria-sort="ascending"]::after { opacity: 1; mask-image: var(--ui-icon-carat-u); }
+    .ui-table th[aria-sort="descending"]::after { opacity: 1; }
+    @media (width < 48rem) {
+        .ui-table-reflow thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); }
+        .ui-table-reflow, .ui-table-reflow tbody, .ui-table-reflow tr, .ui-table-reflow td, .ui-table-reflow tbody th { display: block; }
+        .ui-table-reflow tbody tr { padding: .5em 0; border-bottom: 1px solid var(--ui-body-border); }
+        .ui-table-reflow tbody tr:nth-child(odd) { background: none; }
+        .ui-table-reflow td, .ui-table-reflow tbody th { display: grid; grid-template-columns: 35% minmax(0, 1fr); gap: 1em; padding: .25em .5em; }
+        .ui-table-reflow td::before, .ui-table-reflow tbody th::before { content: attr(data-label); font-weight: 700; color: var(--ui-muted); }
+        .ui-table-reflow .ui-num { text-align: left; }
+        .ui-table-reflow tbody th { font-size: 1.05em; }
+        .ui-table-reflow td:empty { display: none; }
+    }
+    /* Column toggle: <table data-hide="3 5"> nasconde le colonne 3 e 5. Le
+     * regole sono scritte per esteso: una classe composta a pezzi
+     * ('hide-col-' + n) non esisterebbe nel CSS compilato. */
+    .ui-table[data-hide~="1"] :is(th, td):nth-child(1), .ui-table[data-hide~="2"] :is(th, td):nth-child(2),
+    .ui-table[data-hide~="3"] :is(th, td):nth-child(3), .ui-table[data-hide~="4"] :is(th, td):nth-child(4),
+    .ui-table[data-hide~="5"] :is(th, td):nth-child(5), .ui-table[data-hide~="6"] :is(th, td):nth-child(6),
+    .ui-table[data-hide~="7"] :is(th, td):nth-child(7), .ui-table[data-hide~="8"] :is(th, td):nth-child(8) { display: none; }
+    .ui-table-scroll { overflow-x: auto; }
+
+    /* --------------------------------------------------------------------
+     * Loader (il $.mobile.loading) e toast (il vfToast)
+     * -------------------------------------------------------------------- */
+    .ui-loader {
+        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2000;
+        display: none; padding: .9em; min-width: 4.25em;
+        border-radius: .6em; background: rgb(0 0 0 / .78); color: #fff; text-align: center;
+        pointer-events: none;
+    }
+    .ui-loader.is-on { display: block; animation: ui-fade-in .15s ease-out; }
+    .ui-loader-spinner {
+        display: block; margin: 0 auto; width: 2.5em; height: 2.5em;
+        border: .25em solid rgb(255 255 255 / .25); border-top-color: #fff; border-radius: 50%;
+        animation: ui-spin .8s linear infinite;
+    }
+    .ui-loader h1 { margin: .6em 0 0; font-size: .875em; font-weight: 700; }
+    .ui-loader h1:empty { display: none; }
+
+    .ui-toasts {
+        position: fixed; z-index: 1500; display: flex; flex-direction: column; gap: .5em;
+        padding: .75em; pointer-events: none; width: min(100%, 26em);
+    }
+    .ui-toasts[data-pos="top"] { top: env(safe-area-inset-top); left: 50%; transform: translateX(-50%); }
+    .ui-toasts[data-pos="bottom"] { bottom: env(safe-area-inset-bottom); left: 50%; transform: translateX(-50%); flex-direction: column-reverse; }
+    .ui-toasts[data-pos="center"] { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .ui-toasts[data-pos="top-right"] { top: env(safe-area-inset-top); right: 0; }
+    .ui-toasts[data-pos="bottom-right"] { bottom: env(safe-area-inset-bottom); right: 0; flex-direction: column-reverse; }
+    .ui-toasts[data-pos="top-left"] { top: env(safe-area-inset-top); left: 0; }
+    .ui-toasts[data-pos="bottom-left"] { bottom: env(safe-area-inset-bottom); left: 0; flex-direction: column-reverse; }
+    .ui-toast {
+        pointer-events: auto;
+        display: flex; align-items: center; gap: .65em;
+        padding: .7em .5em .7em .9em;
+        border-radius: .3125em;
+        background-color: var(--ui-toast-bg, var(--ui-active)); color: var(--ui-toast-fg, #fff);
+        box-shadow: 0 4px 16px rgb(0 0 0 / .3);
+        font-weight: 700;
+        animation: ui-toast-in .2s ease-out;
+    }
+    .ui-toast.is-out { animation: ui-toast-out .2s ease-in forwards; }
+    .ui-toast-success { --ui-toast-bg: var(--ui-success); }
+    .ui-toast-info { --ui-toast-bg: var(--ui-active); }
+    .ui-toast-warning { --ui-toast-bg: var(--ui-warning); --ui-toast-fg: #000; }
+    .ui-toast-error { --ui-toast-bg: var(--ui-error); }
+    .ui-toast-msg { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .ui-toast > .ui-icon { width: 1.25em; height: 1.25em; }
+    .ui-toast-close {
+        flex: none; width: 2em; height: 2em; border: 0; padding: 0; border-radius: 50%; cursor: pointer;
+        background: transparent; color: inherit; opacity: .75;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .ui-toast-close:hover { opacity: 1; background: rgb(0 0 0 / .12); }
+    @media (prefers-reduced-motion: reduce) { .ui-toast, .ui-toast.is-out, .ui-loader.is-on { animation-duration: .01s; } }
+
+    /* --------------------------------------------------------------------
+     * Paginatore (jqmTable). Telefono: ‹ 3/24 › grandi da pollice.
+     * Desktop: i numeri. Lo decide il markup con le utility md:.
+     * -------------------------------------------------------------------- */
+    .ui-pager { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5em 1em; margin: .75em 0; }
+    .ui-pager-info { color: var(--ui-muted); font-size: .875em; }
+    .ui-pager .ui-controlgroup { margin: 0; }
+    .ui-pager .ui-controlgroup > .ui-btn { min-width: 2.75em; padding-left: .75em; padding-right: .75em; }
+    .ui-pager-gap { pointer-events: none; color: var(--ui-muted); }
+    .ui-pager-now { display: flex; align-items: center; padding: 0 1em; font-weight: 700; font-variant-numeric: tabular-nums;
+        border: 1px solid var(--ui-btn-border); border-left: 0; border-right: 0; background: var(--ui-body); }
+
+    /* Piccoli pezzi delle pagine demo. */
+    .ui-badge { display: inline-block; padding: .1em .55em; border-radius: 1em; font-size: .75em; font-weight: 700; background: var(--ui-bar); color: var(--ui-text); border: 1px solid var(--ui-body-border); }
+    .ui-badge-success { background: var(--ui-success); border-color: var(--ui-success); color: #fff; }
+    .ui-badge-warning { background: var(--ui-warning); border-color: var(--ui-warning); color: #000; }
+    .ui-badge-error { background: var(--ui-error); border-color: var(--ui-error); color: #fff; }
+}
+
+@keyframes ui-fade-in { from { opacity: 0; } }
+@keyframes ui-slide-in { from { transform: translateX(30%); opacity: 0; } }
+@keyframes ui-slide-in-reverse { from { transform: translateX(-30%); opacity: 0; } }
+@keyframes ui-slideup-in { from { transform: translateY(30%); opacity: 0; } }
+@keyframes ui-pop-in { from { transform: scale(.85); opacity: 0; } }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+@keyframes ui-sheet-up { from { transform: translateY(100%); } }
+@keyframes ui-sheet-down { from { transform: translateY(-100%); } }
+@keyframes ui-toast-in { from { transform: translateY(-.75em); opacity: 0; } }
+@keyframes ui-toast-out { to { transform: scale(.95); opacity: 0; } }

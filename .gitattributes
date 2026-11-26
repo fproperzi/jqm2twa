@@ -1,0 +1,10 @@
+# Nel repository sempre LF, nella copia di lavoro quello che
+# serve alla piattaforma.
+* text=auto
+
+*.png  binary
+*.jpg  binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.woff2 binary
