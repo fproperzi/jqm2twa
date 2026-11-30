@@ -1113,7 +1113,12 @@
     .ui-select-list > li:first-child > .ui-btn { border-top-width: 0; }
     .ui-select-list > li:nth-last-child(1 of :not([hidden])) > .ui-btn { border-bottom-width: 0; }
     .ui-select-list > li > .ui-btn.is-focus { background-color: var(--ui-btn-hover); box-shadow: inset 3px 0 0 var(--ui-active); }
-    .ui-select-list > li > .ui-btn[aria-selected="true"] { font-weight: 700; }
+    /* La voce scelta tiene i colori di selezione anche sotto il cursore: il menu
+     * si apre col cursore proprio lì, e .is-focus (più specifica della regola
+     * generale su aria-selected) le dava lo sfondo grigio col testo bianco.
+     * Non ridurre la specificità di queste due. */
+    .ui-select-list > li > .ui-btn[aria-selected="true"] { font-weight: 700; background-color: var(--ui-active); color: var(--ui-active-text); }
+    .ui-select-list > li > .ui-btn.is-focus[aria-selected="true"] { background-color: color-mix(in srgb, var(--ui-active) 88%, #000); box-shadow: none; }
     .ui-select-empty { padding: 1em; text-align: center; color: var(--ui-muted); }
     @media (width < 48rem) {
         .ui-select-menu {
