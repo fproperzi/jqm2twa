@@ -12,6 +12,12 @@ Si modificano `input.css` e `js/jqm.js`, mai `css/app.css` (si ricompila con `np
 
 ## Non rilasciato
 
+(niente per ora)
+
+## 0.2.0 — 2026-12-03
+
+Solo aggiunte: le pagine scritte per 0.1.x funzionano come prima.
+
 - `COMPONENTI.md`: catalogo dei componenti per bisogno, con le regole per aggiungere e modificare.
 - Demo: in fondo a ogni pagina un riquadro "Codice" con il sorgente originale e il tasto Copia
   (`js/demo-codice.js`, solo per la demo, non si copia nei progetti). Esempio di `ui-field-stacked`.
