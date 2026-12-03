@@ -1,0 +1,31 @@
+# Changelog
+
+Ogni versione ha un tag git (`v0.1.0`…). Numerazione `MAGGIORE.MINORE.PATCH`:
+
+- **PATCH**: correzione di un difetto, le pagine esistenti non cambiano;
+- **MINORE**: componente o opzione nuova, le pagine esistenti funzionano come prima;
+- **MAGGIORE**: cambia qualcosa che può rompere le pagine esistenti (classe rinominata, attributo tolto):
+  si legge qui prima di aggiornare un progetto.
+
+Un progetto che copia `css/app.css`, `js/jqm.js` e `js/alpine.min.js` si segna da quale versione.
+Si modificano `input.css` e `js/jqm.js`, mai `css/app.css` (si ricompila con `npm run build`).
+
+## Non rilasciato
+
+(niente per ora)
+
+## 0.1.1 — 2026-12-03
+
+- Select con ricerca: la voce scelta tiene i colori di selezione anche sotto il cursore
+  (prima, aprendo il menu, risultava grigia con il testo bianco, quasi illeggibile).
+  Non ridurre la specificità delle due regole di `.ui-select-list` in `input.css` (commit `02c4ead`).
+
+## 0.1.0 — 2026-11-26
+
+Prima versione: il layout di jQuery Mobile in Tailwind CSS v4 e Alpine.js, senza jQuery.
+
+- Classi finali di jQuery Mobile (`ui-btn`, `ui-listview`, `ui-panel`…) scritte direttamente nell'HTML.
+- Temi `a` e `b` e 50 icone da jQuery Mobile 1.4.5.
+- `js/jqm.js` (pagine, pannelli, popup, dialog `alert`/`confirm`/`prompt`, select con ricerca, filtri, `jqm.get`/`jqm.post`)
+  e componenti Alpine `jqmForm`, `jqmTable`, `jqmAutocomplete`, `jqmFab`, `jqmRange`.
+- Demo in italiano (`index.html`) e in inglese (`index.en.html`).
