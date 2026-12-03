@@ -20,7 +20,9 @@ un componente Alpine o una funzione `jqm.*` non compare qui. Va lanciato prima d
      e se è una **variante** di un componente esistente si scrive come modificatore di quello
      (`ui-table-reflow bl-schede-bordo`), non come componente nuovo.
 4. Non modificare mai le copie nei progetti (`assets/jqm.js`, `assets/jqm2twa.css`): si cambia
-   qui e si ricopia.
+   qui e si ricopia con `node tools/copia.js <cartella-assets> [--da vX.Y.Z | --lavoro]`. Lo script scrive
+   `jqm2twa.versione` nel progetto (versione, commit, impronte dei file) e **si ferma** se una copia è
+   stata modificata a mano: la modifica va portata qui. `--controlla` dice solo se il progetto è allineato.
 
 ## Come si aggiunge o si modifica un componente
 
@@ -29,7 +31,8 @@ un componente Alpine o una funzione `jqm.*` non compare qui. Va lanciato prima d
 2. Se serve una utility Tailwind nuova, o si scrive in `input.css`, o il file che la usa va in
    `@source` di `input.css`: nel CSS compilato esistono solo le utility trovate nei file elencati,
    e una nuova **non fa niente senza dare errori**.
-3. Ogni componente nuovo ha: un esempio nella demo (`index.html` e `index.en.html`), un commento
+3. Ogni componente nuovo ha: un esempio nella demo (`index.html` e `index.en.html`; il riquadro
+   "Codice" in fondo alla pagina si aggiunge da solo, `js/demo-codice.js` rilegge il sorgente), un commento
    in `jqm.js` se ha comportamento, una voce **in questo file**, una riga in `CHANGELOG.md`.
 4. `node tools/catalogo.js` deve passare. Poi `npm run build`.
 5. Versione: aggiunta = MINORE (0.2.0), correzione = PATCH (0.1.2), rinomina o rimozione che può
@@ -38,7 +41,10 @@ un componente Alpine o una funzione `jqm.*` non compare qui. Va lanciato prima d
 6. Una regola di `input.css` nata da un bug porta il commento "non fare X: ribalta Y". Non
    toglierlo.
 
-Gli stili del progetto (non layered) **vincono sulle utility Tailwind** a parità di specificità:
+Gli stili del progetto (non layered) **vincono su tutto quello della libreria**, a prescindere dalla
+specificità (i componenti di jqm2twa stanno in `@layer components`): una regola come
+`.mia-tabella td { text-align: left }` annulla `ui-num`. Dopo aver adottato un componente, togli le
+regole del progetto che lo contraddicono. Per lo stesso motivo, le utility Tailwind:
 in un progetto non si nasconde con `md:hidden` un elemento che ha una classe propria che gli
 dà `display`. Meglio una media query nel CSS del progetto.
 
@@ -53,7 +59,8 @@ Breakpoint: telefono sotto `48rem` (768 px), desktop da lì.
 | Più "pagine" nello stesso HTML, indietro del browser | `ui-page` (+ `id`, `data-title`, `data-default`), `ui-page-active`, `ui-page-in`; `jqm.go`, `jqm.back`, `jqm.page`, `jqm.onPage`; eventi `page-create` `page-show` `page-hide` | tutta |
 | Transizione fra pagine | `data-transition="fade\|slide\|slideup\|pop\|none"`; classi interne `ui-tr-fade` `ui-tr-slide` `ui-tr-slideup` `ui-tr-pop` `ui-tr-reverse` | `#home` |
 | Barra in alto / in basso | `ui-header`, `ui-footer`, `ui-header-fixed`, `ui-footer-fixed`, `ui-title`, `ui-btn-left`, `ui-btn-right` | `#home` |
-| Bottoni d'azione nel footer, a griglia, tutta larghezza | `ui-toolbar-actions` con `ui-btn` dentro; con icone sopra il testo: `ui-navbar` + `ui-btn-icon-top` nel footer | `#p-navbar` |
+| Bottoni d'azione nel footer, a griglia, tutta larghezza | `ui-toolbar-actions` con `ui-btn` dentro | `#p-form` |
+| **Tasti grandi per palmare nel footer** (icona sopra, una riga da ~60 px, guanti; compatti a destra da 768 px) | `ui-footer ui-footer-fixed ui-toolbar-actions ui-toolbar-actions-big` con `ui-btn ui-btn-icon-top ui-icon-<nome> ui-corner-all`; `ui-btn-danger` per il rosso | `#p-navbar` |
 | Contenuto della pagina | `ui-content`; testo con liste `ui-prose`; colonne di larghezza `mx-auto max-w-5xl` | `#p-form` |
 | Menu laterale (fisso su desktop, a scomparsa sul telefono) | `ui-panel`, `ui-panel-docked`, `ui-panel-inner`, `ui-panel-open`, `ui-panel-is-open`, `ui-panel-position-right`, `ui-panel-display-push`, `ui-panel-display-reveal`, `ui-panel-dismiss`, `ui-panel-dismiss-open`; `ui-hide-docked` nasconde il bottone menu quando è fisso; `jqm.panel`, `jqm.closePanels` | `#p-panels` |
 | Colori e tema | `ui-bar-a` `ui-bar-b`, `ui-body-a` `ui-body-b`, `ui-btn-a` `ui-btn-b`, `ui-swatch-a` `ui-swatch-b`, `ui-group-theme-a` `ui-group-theme-b`, `ui-bar`, `ui-body`; `jqm.theme` cambia fra `a` e `b` | `#home` |
@@ -95,7 +102,9 @@ Breakpoint: telefono sotto `48rem` (768 px), desktop da lì.
 | Tabella semplice | `ui-table`, `ui-table-stroke`, `ui-table-stripe`, `ui-num` (colonna numerica a destra) | `#p-table` |
 | **Tabella che sul telefono diventa schede** (una per riga, l'etichetta davanti al valore) | `ui-table ui-table-reflow`: `jqm.js` copia le intestazioni del `thead` in `data-label` (anche per le righe fatte da Alpine, `jqm.reflow`); la prima cella può essere un `<th>` e fa da titolo. **Non scrivere `data-th` o altre etichette a mano** | `#p-table`, `#p-pager` |
 | Colonne ordinabili con la freccia | `th` con `:aria-sort="…"` e `@click` (la freccia la disegna la libreria) | `#p-table` |
+| **Schede con bordo** sul telefono (titolo grande, valore a destra: palmari, tocco) | `ui-table ui-table-reflow ui-table-cards`; la cella `<th>` è il titolo, senza etichetta | `#p-table` |
 | Nascondere alcune colonne | `<table data-hide="3 5">` (fino alla 8), a **tutte** le larghezze | `#p-table` |
+| Colonna visibile solo su desktop / solo su telefono | `ui-hide-phone` / `ui-hide-desktop` sulla `th` e su ogni `td` (anche altrove, non solo nelle tabelle) | `#p-table` |
 | Tabella larga che scorre di lato | `ui-table-scroll` sul contenitore | `#home` |
 | **Paginazione dal server** (pagina, ordinamento, ricerca) | `jqmTable({url, params, per, sort})` + `nav.ui-pager` con `ui-pager-info`, `ui-pager-now`, `ui-pager-gap` (telefono: ‹ 3/24 ›, desktop: i numeri) | `#p-pager` |
 
@@ -142,14 +151,12 @@ Breakpoint: telefono sotto `48rem` (768 px), desktop da lì.
 
 ## Casi già visti (non rifarli)
 
-- **Tabella a schede sul telefono**: `ui-table-reflow`. In Blauer era stata riscritta come `.bl-schede`
-  con `data-th`: è un doppione. La differenza di aspetto (scheda con bordo, valore a destra) va
-  aggiunta qui come variante, non copiata nel progetto.
-- **Colonne solo-desktop**: `data-hide` nasconde a tutte le larghezze; per nasconderle solo sul
-  telefono manca l'opzione (variante da aggiungere, poi si usa quella).
+- **Tabella a schede sul telefono**: `ui-table-reflow`, e con il bordo `ui-table-cards`. In Blauer era
+  stata riscritta come `.bl-schede` con `data-th`: era un doppione (ora sostituito).
+- **Colonne solo-desktop**: `ui-hide-phone` (e `ui-hide-desktop`). `data-hide` nasconde a tutte le larghezze.
 - **Scorrimento orizzontale**: `ui-table-scroll`.
-- **Footer con tre bottoni e icona sopra**: `ui-navbar` + `ui-btn-icon-top`; le misure per il
-  palmare (bottoni alti, icone grandi) sono una variante da portare qui.
+- **Footer con tre bottoni e icona sopra** (Blauer, `.bl-azioni`): `ui-toolbar-actions ui-toolbar-actions-big`.
+  `ui-navbar` non è la base giusta: attacca i bottoni (niente spazio, angoli a zero), qui servono staccati.
 
 ## Per il controllo automatico
 

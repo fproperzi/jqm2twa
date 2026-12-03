@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="css/app.css?v=12">
 <!-- Solo per la demo senza PHP (GitHub Pages): altrove non fa niente. -->
 <script defer src="js/demo-api.js?v=1"></script>
+<!-- Solo per la demo: aggiunge "Codice" (il sorgente della pagina) in fondo a ogni pagina. -->
+<script defer src="js/demo-codice.js?v=1"></script>
 <script defer src="js/jqm.js?v=8"></script>
 <script defer src="js/alpine.min.js?v=3"></script>
 </head>
@@ -778,6 +780,19 @@
                 <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-mini ui-btn-icon-left ui-icon-tag" style="margin:0">Etichette</button>
                 <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-mini ui-btn-icon-left ui-icon-delete" style="margin:0">Togli</button>
             </div>
+
+            <h3>Tasti grandi per palmare (footer)</h3>
+            <p class="text-sm text-ui-muted" style="margin-top:0">
+                <code>ui-toolbar-actions ui-toolbar-actions-big</code>: tasti della stessa larghezza, icona sopra e parola sotto, su una riga
+                sola di circa 60 px (da usare con i guanti). Da 768 px restano compatti a destra. Un tasto solo occupa tutta la larghezza;
+                <code>ui-btn-danger</code> lo tinge di rosso. Qui il footer non è fisso: nelle pagine vere si scrive
+                <code>&lt;footer class="ui-footer ui-footer-fixed ui-toolbar-actions ui-toolbar-actions-big"&gt;</code>.
+            </p>
+            <footer class="ui-footer ui-toolbar-actions ui-toolbar-actions-big ui-corner-all">
+                <button type="button" class="ui-btn ui-btn-icon-top ui-icon-plus ui-corner-all">Nuovo</button>
+                <button type="button" class="ui-btn ui-btn-icon-top ui-icon-refresh ui-corner-all">Rileggi</button>
+                <button type="button" class="ui-btn ui-btn-icon-top ui-icon-alert ui-corner-all ui-btn-danger">Non conf.</button>
+            </footer>
         </div>
     </main>
 
@@ -930,6 +945,23 @@
                 </tbody>
             </table>
             <p class="ui-listview-empty" x-show="art.loaded && !art.loading && !righe().length" x-cloak>Nessun articolo per "<span x-text="q"></span>"</p>
+
+            <h3>Schede e colonne solo desktop</h3>
+            <p class="text-sm text-ui-muted" style="margin-top:0">
+                <code>ui-table-cards</code> (insieme a <code>ui-table-reflow</code>): sul telefono ogni riga è una scheda con bordo,
+                la cella <code>&lt;th&gt;</code> è il titolo. <code>ui-hide-phone</code> nasconde una colonna solo sul telefono
+                (<code>ui-hide-desktop</code> il contrario); <code>data-hide</code> invece la nasconde a tutte le larghezze.
+            </p>
+            <table class="ui-table ui-table-stroke ui-table-reflow ui-table-cards">
+                <thead>
+                    <tr><th>Spedizione</th><th>Cliente</th><th class="ui-hide-phone">Corriere</th><th class="ui-num">Colli</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th>SP-2041</th><td>Rossi Abbigliamento</td><td class="ui-hide-phone">BRT</td><td class="ui-num">12</td></tr>
+                    <tr><th>SP-2042</th><td>Moda Bianchi</td><td class="ui-hide-phone">GLS</td><td class="ui-num">3</td></tr>
+                    <tr><th>SP-2043</th><td>Outlet Verdi</td><td class="ui-hide-phone">DHL</td><td class="ui-num">28</td></tr>
+                </tbody>
+            </table>
         </div>
     </main>
 </div>

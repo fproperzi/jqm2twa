@@ -17,6 +17,7 @@
 </script>
 <link rel="stylesheet" href="css/app.css?v=12">
 <script defer src="js/demo-api.js?v=1"></script>
+<script defer src="js/demo-codice.js?v=1"></script>
 <script defer src="js/jqm.js?v=8"></script>
 <script defer src="js/alpine.min.js?v=3"></script>
 </head>
@@ -739,6 +740,19 @@
                 <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-mini ui-btn-icon-left ui-icon-tag" style="margin:0">Labels</button>
                 <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-mini ui-btn-icon-left ui-icon-delete" style="margin:0">Remove</button>
             </div>
+
+            <h3>Big buttons for handhelds (footer)</h3>
+            <p class="text-sm text-ui-muted" style="margin-top:0">
+                <code>ui-toolbar-actions ui-toolbar-actions-big</code>: equal-width buttons, icon on top and word below, on a single row of
+                about 60 px (made for gloves). From 768 px they stay compact on the right. A single button takes the full width;
+                <code>ui-btn-danger</code> turns it red. The footer here is not fixed: in real pages write
+                <code>&lt;footer class="ui-footer ui-footer-fixed ui-toolbar-actions ui-toolbar-actions-big"&gt;</code>.
+            </p>
+            <footer class="ui-footer ui-toolbar-actions ui-toolbar-actions-big ui-corner-all">
+                <button type="button" class="ui-btn ui-btn-icon-top ui-icon-plus ui-corner-all">New</button>
+                <button type="button" class="ui-btn ui-btn-icon-top ui-icon-refresh ui-corner-all">Re-read</button>
+                <button type="button" class="ui-btn ui-btn-icon-top ui-icon-alert ui-corner-all ui-btn-danger">Non-compl.</button>
+            </footer>
         </div>
     </main>
 
@@ -884,6 +898,23 @@
                 </tbody>
             </table>
             <p class="ui-listview-empty" x-show="art.loaded && !art.loading && !righe().length" x-cloak>No items for "<span x-text="q"></span>"</p>
+
+            <h3>Cards and desktop-only columns</h3>
+            <p class="text-sm text-ui-muted" style="margin-top:0">
+                <code>ui-table-cards</code> (together with <code>ui-table-reflow</code>): on a phone every row is a bordered card,
+                the <code>&lt;th&gt;</code> cell is the title. <code>ui-hide-phone</code> hides a column on phones only
+                (<code>ui-hide-desktop</code> the opposite); <code>data-hide</code> hides it at every width.
+            </p>
+            <table class="ui-table ui-table-stroke ui-table-reflow ui-table-cards">
+                <thead>
+                    <tr><th>Shipment</th><th>Customer</th><th class="ui-hide-phone">Carrier</th><th class="ui-num">Parcels</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th>SP-2041</th><td>Rossi Apparel</td><td class="ui-hide-phone">BRT</td><td class="ui-num">12</td></tr>
+                    <tr><th>SP-2042</th><td>Bianchi Fashion</td><td class="ui-hide-phone">GLS</td><td class="ui-num">3</td></tr>
+                    <tr><th>SP-2043</th><td>Verdi Outlet</td><td class="ui-hide-phone">DHL</td><td class="ui-num">28</td></tr>
+                </tbody>
+            </table>
         </div>
     </main>
 </div>

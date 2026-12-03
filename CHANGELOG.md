@@ -13,6 +13,15 @@ Si modificano `input.css` e `js/jqm.js`, mai `css/app.css` (si ricompila con `np
 ## Non rilasciato
 
 - `COMPONENTI.md`: catalogo dei componenti per bisogno, con le regole per aggiungere e modificare.
+- Demo: in fondo a ogni pagina un riquadro "Codice" con il sorgente originale e il tasto Copia
+  (`js/demo-codice.js`, solo per la demo, non si copia nei progetti). Esempio di `ui-field-stacked`.
+- Tabelle: `ui-table-cards` (variante schede con bordo di `ui-table-reflow`, titolo = `<th>` senza etichetta) e
+  `ui-hide-phone` / `ui-hide-desktop` (visibilità per larghezza, anche fuori dalle tabelle). Nate in Blauer, dove
+  erano state riscritte come `.bl-schede` e `.bl-solo-pc`.
+- `ui-toolbar-actions-big`: footer con tasti grandi per palmare (icona sopra, una riga da ~60 px, compatti a destra da 768 px),
+  variante di `ui-toolbar-actions`. Nata in Blauer come `.bl-azioni`.
+- `tools/copia.js`: copia la libreria in un progetto da un tag o dal lavoro, scrive `jqm2twa.versione` e
+  si ferma se le copie sono state toccate a mano.
 - `tools/catalogo.js`: fallisce se una classe `ui-*`, un componente Alpine o una funzione `jqm.*`
   manca nel catalogo (da lanciare prima di ogni tag).
 

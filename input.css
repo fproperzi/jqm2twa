@@ -278,6 +278,20 @@
     /* Barra di bottoni nel footer (azioni del form): a griglia, a tutta larghezza. */
     .ui-toolbar-actions { display: flex; gap: .5em; padding: .5em; }
     .ui-toolbar-actions > .ui-btn { flex: 1; font-size: 16px; }
+    /* Variante "tasti grandi" (ui-toolbar-actions ui-toolbar-actions-big): per i palmari, usati con i guanti.
+     * Icona (ui-btn-icon-top) sopra e parola sotto, su UNA riga di circa 60 px: su due righe il footer
+     * mangiava lo spazio del contenuto (Blauer, 320x384). Non riportarla a tasti più alti o a griglia 2+1.
+     * Dischetto e glifo delle icone ingranditi (26 e 18 px: quelli standard, 22 e 14, erano piccoli).
+     * Da 48rem i tasti non si allargano: restano compatti a destra. I selettori hanno 3 classi per battere
+     * le regole di .ui-btn e di .ui-toolbar-actions qui sopra. */
+    .ui-toolbar-actions.ui-toolbar-actions-big { gap: .4rem; padding: .3rem .4rem; }
+    .ui-toolbar-actions.ui-toolbar-actions-big > .ui-btn { min-width: 0; margin: 0; min-height: 3.25rem; padding: 2.2rem .1rem .2rem; font-size: .8rem; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+    .ui-toolbar-actions.ui-toolbar-actions-big > .ui-btn::before, .ui-toolbar-actions.ui-toolbar-actions-big > .ui-btn::after { width: 26px; height: 26px; margin-left: -13px; top: .3rem; }
+    .ui-toolbar-actions.ui-toolbar-actions-big > .ui-btn::after { -webkit-mask-size: 18px 18px; mask-size: 18px 18px; }
+    @media (width >= 48rem) {
+        .ui-toolbar-actions.ui-toolbar-actions-big { justify-content: flex-end; }
+        .ui-toolbar-actions.ui-toolbar-actions-big > .ui-btn { flex: none; padding-inline: 1.5rem; font-size: 1rem; }
+    }
 
     /* --------------------------------------------------------------------
      * Bottoni
@@ -1155,7 +1169,22 @@
         .ui-table-reflow .ui-num { text-align: left; }
         .ui-table-reflow tbody th { font-size: 1.05em; }
         .ui-table-reflow td:empty { display: none; }
+        /* Variante "schede" (ui-table-reflow ui-table-cards): ogni riga è una scheda con bordo, etichetta a
+         * sinistra e valore a destra; la cella <th> è il titolo, grande e senza etichetta. Nata in Blauer
+         * (palmare 320 px), dove le righe del reflow classico, senza bordo, si confondevano fra loro.
+         * Le regole hanno 2 classi apposta: devono battere quelle del reflow qui sopra. */
+        .ui-table-reflow.ui-table-cards tbody tr { background: var(--ui-body); border: 1px solid var(--ui-body-border); border-radius: .4em; margin-bottom: .5em; padding: .4em .6em; }
+        .ui-table-reflow.ui-table-cards td { display: flex; justify-content: space-between; gap: .6em; padding: .1em 0; text-align: right; overflow-wrap: anywhere; }
+        .ui-table-reflow.ui-table-cards td::before { flex: none; text-align: left; white-space: nowrap; overflow-wrap: normal; color: inherit; }
+        .ui-table-reflow.ui-table-cards tbody th { display: block; padding: .1em 0; font-size: 1.15em; font-weight: 800; overflow-wrap: anywhere; }
+        .ui-table-reflow.ui-table-cards tbody th::before { content: none; }
     }
+
+    /* Visibilità per larghezza, per colonne di tabella o pezzi di pagina: stesso confine dei 48rem di
+     * tutto il resto. !important perché devono battere il display di componenti come ui-table-reflow
+     * (stessa tecnica di ui-hide-docked). Per nascondere a TUTTE le larghezze c'è data-hide. */
+    @media (width < 48rem) { .ui-hide-phone { display: none !important; } }
+    @media (width >= 48rem) { .ui-hide-desktop { display: none !important; } }
     /* Column toggle: <table data-hide="3 5"> nasconde le colonne 3 e 5. Le
      * regole sono scritte per esteso: una classe composta a pezzi
      * ('hide-col-' + n) non esisterebbe nel CSS compilato. */
