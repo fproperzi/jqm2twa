@@ -103,15 +103,15 @@ Breakpoint: telefono sotto `48rem` (768 px), desktop da lì.
 
 | Serve | Classi / attributi | Demo |
 |---|---|---|
-| Riga etichetta + campo (sopra sul telefono, a lato sul desktop) | `ui-field`, `ui-field-label`, `ui-field-required`, `ui-field-help`, `ui-field-error`, `ui-field-stacked` (senza esempio nella demo), `ui-field-last` | `#p-form` |
+| Riga etichetta + campo (sopra sul telefono, a lato sul desktop) | `ui-field`, `ui-field-label`, `ui-field-required`, `ui-field-help`, `ui-field-error`, `ui-field-stacked` (etichetta sopra anche su desktop: campi larghi o etichette lunghe), `ui-field-last` | `#p-form` (`#note-stacked`) |
 | Campo di testo | `ui-input`, `ui-input-text`; gruppo con prefisso/suffisso: `ui-input-group`, `ui-input-addon`, `ui-input-addon-plain`, `ui-input-btn` (X per cancellare: `data-clear`) | `#p-form` |
 | **Campo di ricerca con la lente** | `ui-input-group` con `<span class="ui-input-addon ui-input-addon-plain"><span class="ui-icon ui-icon-search"></span></span>` e `<input type="search">` | `#p-pager` |
 | Etichetta che galleggia | `ui-float` (serve `placeholder=" "`) | `#p-form` |
 | Numero con − e + | `ui-input-group ui-stepper` (`data-step`) | `#p-form` |
 | Interruttore | `label.ui-switch` + `ui-switch-track` | `#p-form` |
 | Checkbox, radio | `ui-checkbox`, `ui-radio` | `#p-form` |
-| Menu a tendina nativo | `ui-select`, `ui-input` | (nessun esempio nella demo: da aggiungere) |
-| **Select con ricerca** (elenco filtrabile, anche con molte opzioni) | `<select class="ui-input" data-search>`, `data-placeholder`, `data-allow-empty`; classi interne `ui-select-btn`, `ui-select-menu`, `ui-select-search`, `ui-select-list`, `ui-select-empty`, `ui-select-native` | `#p-form` |
+| Menu a tendina **nativo** (poche voci) | `<select class="ui-input">`, anche con `md:max-w-[14em]` | `#p-form` (`#unita`) |
+| **Select con ricerca** (elenco filtrabile, anche con molte opzioni) | `<select class="ui-input" data-search>`, `data-placeholder`, `data-allow-empty`; classi interne (le crea `jqm.js`, non si scrivono) `ui-select` (contenitore), `ui-select-btn`, `ui-select-menu`, `ui-select-search`, `ui-select-list`, `ui-select-empty`, `ui-select-native` | `#p-form` |
 | Slider singolo, con casella del numero | `ui-slider`, `ui-range`, `ui-slider-row` | `#p-slider` |
 | Slider doppio (da…a) | `jqmRange` con `ui-rangeslider`, `ui-rangeslider-track`, `ui-rangeslider-bubble`, `ui-rangeslider-ticks` | `#p-slider` |
 | Form completo: controlli, conferma, POST, errori sotto il campo | `jqmForm({url, fields, confirm, …})` | `#p-form` |
@@ -125,7 +125,7 @@ Breakpoint: telefono sotto `48rem` (768 px), desktop da lì.
 | Messaggio che sparisce da solo | `jqm.toast`, `jqm.toast.success` `.error`; classi `ui-toasts`, `ui-toast`, `ui-toast-success`, `ui-toast-info`, `ui-toast-warning`, `ui-toast-error`, `ui-toast-msg`, `ui-toast-close` | `#p-popup` |
 | Rotella di attesa | `jqm.loading` (automatica in `jqm.get/post`); classi `ui-loader`, `ui-loader-spinner` | `#p-ajax` |
 | Piccola finestra accanto al bottone | `<div popover class="ui-popup">` + `data-popup="id"`; `ui-popup-center`; `jqm.popup` | `#p-popup` |
-| Suggerimento al passaggio | `ui-tooltip`, `jqm.tooltip` | (nessun esempio nella demo: da aggiungere) |
+| Suggerimento al passaggio | `ui-tooltip`, `jqm.tooltip` | `#p-popup` (`#btn-tip`: `jqm.tooltip($el, 'testo')`, si chiude da solo o al tocco) |
 | Foglio che sale dal basso (scelta di un'azione) | `<dialog class="ui-sheet ui-sheet-bottom\|ui-sheet-top">`, `ui-sheet-handle`, `ui-sheet-head`, `ui-sheet-title`, `ui-sheet-msg`, `ui-sheet-body`, `ui-sheet-danger`, `ui-sheet-cancel`; `jqm.sheet`, `jqm.closeSheet`, `jqm.actions` | `#p-panels` |
 | Bottone tondo fisso in basso a destra (anche a ventaglio) | `ui-fab`, `ui-fab-btn`, `ui-fab-left`, `ui-fab-extended`, `ui-fab-mini`, `ui-fab-actions`, `ui-fab-action`, `ui-fab-action-ico`, `ui-fab-veil`; `jqmFab` per il ventaglio | `#p-fab` |
 

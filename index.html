@@ -654,6 +654,14 @@
                 <option>Pezzi</option><option>Colli</option><option>Bancali</option>
             </select>
 
+            <!-- ui-field di solito mette l'etichetta a sinistra sul desktop; ui-field-stacked la tiene sopra
+                 anche lì (campi larghi, o etichette lunghe che non stanno nel 20%). -->
+            <div class="ui-field ui-field-stacked mt-3">
+                <label for="note-stacked">Note per il magazziniere (etichetta sopra anche su desktop)</label>
+                <input id="note-stacked" type="text" class="ui-input" placeholder="Es. merce fragile">
+                <p class="ui-field-help">Con <code>ui-field-stacked</code> il campo occupa tutta la larghezza.</p>
+            </div>
+
             <span class="block mt-3">Controlli a fine turno (checkbox alla jQM: righe grandi da toccare)</span>
             <div class="ui-controlgroup ui-corner-all">
                 <label class="ui-checkbox"><input type="checkbox" checked> Etichette stampate</label>

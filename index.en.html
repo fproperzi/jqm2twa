@@ -622,6 +622,14 @@
                 <option>Pieces</option><option>Parcels</option><option>Pallets</option>
             </select>
 
+            <!-- ui-field normally puts the label on the left on desktop; ui-field-stacked keeps it on top
+                 there too (wide fields, or long labels that don't fit in the 20%). -->
+            <div class="ui-field ui-field-stacked mt-3">
+                <label for="note-stacked">Note for the warehouse worker (label on top, even on desktop)</label>
+                <input id="note-stacked" type="text" class="ui-input" placeholder="E.g. fragile goods">
+                <p class="ui-field-help">With <code>ui-field-stacked</code> the field takes the full width.</p>
+            </div>
+
             <span class="block mt-3">End-of-shift checks (jQM-style checkboxes: big rows to tap)</span>
             <div class="ui-controlgroup ui-corner-all">
                 <label class="ui-checkbox"><input type="checkbox" checked> Labels printed</label>
