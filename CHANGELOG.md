@@ -12,7 +12,9 @@ Si modificano `input.css` e `js/jqm.js`, mai `css/app.css` (si ricompila con `np
 
 ## Non rilasciato
 
-(niente per ora)
+- `COMPONENTI.md`: catalogo dei componenti per bisogno, con le regole per aggiungere e modificare.
+- `tools/catalogo.js`: fallisce se una classe `ui-*`, un componente Alpine o una funzione `jqm.*`
+  manca nel catalogo (da lanciare prima di ogni tag).
 
 ## 0.1.1 — 2026-12-03
 
