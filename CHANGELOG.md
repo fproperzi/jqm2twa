@@ -12,6 +12,12 @@ Si modificano `input.css` e `js/jqm.js`, mai `css/app.css` (si ricompila con `np
 
 ## Non rilasciato
 
+(niente per ora)
+
+## 0.4.0 — 2026-12-04
+
+Aggiunte, più una correzione di comportamento sul collapsible (la prima voce): leggerla prima di aggiornare.
+
 - **Cambia (leggere prima di aggiornare)**: `ui-collapsible` (e `ui-collapsible-set` senza `ui-corner-all`) non ha più
   `margin: 0 -1em` ovunque: sbordava di 1em per lato e, in una griglia o in un contenitore con larghezza massima,
   usciva dal contenitore e si sovrapponeva alla colonna accanto. Ora sborda solo come figlio diretto di `.ui-content`
