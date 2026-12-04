@@ -50,6 +50,22 @@ dà `display`. Meglio una media query nel CSS del progetto.
 
 Breakpoint: telefono sotto `48rem` (768 px), desktop da lì.
 
+**Margini: ogni componente ha i suoi, ma le classi gestiscono i casi noti: niente CSS correttivo nel progetto.**
+Margini esterni dei componenti:
+
+| Componente | Margine esterno | Nota |
+|---|---|---|
+| `ui-callout` | `.75em 0` | |
+| `ui-collapsible-inset` | `.5em 0` | il box con bordo: quello da usare in griglie e contenitori |
+| `ui-collapsible` (senza `-inset`) | `0`; `0 -1em` se è figlio diretto di `.ui-content` o del pannello | a filo della **pagina** solo lì (come la listview); altrove a filo del suo contenitore, senza sporgere |
+| `ui-listview` (senza `-inset`) | `0`; `0 -1em` se figlio diretto di `.ui-content` o del pannello | un wrapper (`mx-auto max-w-*`) tra `.ui-content` e la lista toglie lo sbordo: per una lista a filo pagina non metterlo |
+| `ui-grid-a..d` | `column-gap: .625em` | niente `padding` a mano sulle colonne: si somma al gap |
+
+**Colonne di contenuto: `ui-grid-content`.** Aggiunto a `ui-grid-a..d` dà `row-gap` uguale al `column-gap` (impilate
+sul telefono lo stacco è lo stesso) e toglie il margine sopra al primo e sotto all'ultimo elemento di ogni colonna,
+così callout, box e collapsible partono dalla stessa riga. Non serve alle griglie di soli bottoni. Il `:first-child`
+non salta un elemento nascosto con `x-show`/`hidden`: il primo elemento della colonna va tenuto visibile.
+
 ---
 
 ## 1. Struttura della pagina
@@ -71,11 +87,15 @@ Breakpoint: telefono sotto `48rem` (768 px), desktop da lì.
 
 | Serve | Classi | Demo |
 |---|---|---|
-| Bottone, con o senza icona | `ui-btn`, `ui-icon` e `ui-icon-<nome>` (50 icone), `ui-btn-icon-left`, `ui-btn-icon-right`, `ui-btn-icon-top`, `ui-btn-icon-bottom`, `ui-btn-icon-notext`, `ui-btn-inline`, `ui-mini` | `#p-buttons` |
+| Bottone, con o senza icona | `ui-btn`, `ui-icon` e `ui-icon-<nome>` (50 di jQM + 79 del mestiere, vedi la riga sotto), `ui-btn-icon-left`, `ui-btn-icon-right`, `ui-btn-icon-top`, `ui-btn-icon-bottom`, `ui-btn-icon-notext`, `ui-btn-inline`, `ui-mini` | `#p-buttons` |
+| **Icone del mestiere** (magazzino, spedizioni, codici, ufficio, documenti, cancelleria, persone: `pallet`, `forklift`, `warehouse`, `barcode-scan`, `truck`, `pc`, `printer`, `paperclip`…) come icona di bottone, di lista (`ui-li-icon`) o di footer | `ui-icon-<nome>` come le native (elenco completo nella demo e in `tools/icone-lavoro.json`) | `#p-icone` |
+| **Miniatura colorata per una voce di lista** (le stesse icone su una tessera 80×80, per `ui-li-thumb`) | `<img class="ui-li-thumb" src="img/thumb/<nome>.svg">` dentro `ui-li-has-thumb` | `#p-icone` |
+| Aggiungere un'icona del mestiere | una riga in `tools/icone-lavoro.json` + `node tools/icone-lavoro.js` + `npm run build`: genera `src/icone-lavoro.css` e `img/thumb/` (non modificarli a mano). Fonte: Material Design Icons, Apache-2.0 (`THIRD-PARTY.md`) | `#p-icone` |
 | Bottone principale / pericoloso / attivo | `ui-btn-primary`, `ui-btn-danger`, `ui-btn-active` | `#p-buttons` |
 | Stile delle icone | `ui-disc-icon` (disco grigio come jQM), `ui-nodisc-icon`, `ui-alt-icon` | `#p-buttons` |
 | Bottoni attaccati (anche segmented) | `ui-controlgroup`, `ui-controlgroup-horizontal`, `ui-fill` (celle uguali) | `#p-buttons` |
-| Colonne | `ui-grid-solo`, `ui-grid-a`, `ui-grid-b`, `ui-grid-c`, `ui-grid-d`; `ui-responsive` le impila sotto 768 px | `#p-buttons` |
+| Colonne | `ui-grid-solo`, `ui-grid-a`, `ui-grid-b`, `ui-grid-c`, `ui-grid-d`; `ui-responsive` le impila sotto 768 px; i blocchi `ui-block-a`, `ui-block-b`, `ui-block-c`, `ui-block-d`, `ui-block-e` | `#p-buttons` |
+| Colonne di contenuto (callout, box, collapsible, form: partono dalla stessa riga, stesso stacco accanto e impilate) | `ui-grid-content` insieme a `ui-grid-a..d` | `#p-buttons` |
 
 ## 3. Tab e navigazione
 
@@ -93,7 +113,7 @@ Breakpoint: telefono sotto `48rem` (768 px), desktop da lì.
 | Riga con secondo bottone a destra | `ui-li-has-alt` | `#p-list` |
 | **Filtro** (ricerca locale) | `<input data-filter="#lista">`, `data-filter-empty`, `data-filtertext` sul `<li>`, `data-filter-reveal` | `#p-list` |
 | Autocomplete dal server | `jqmAutocomplete` | `#p-autocomplete` |
-| Sezioni che si aprono | `ui-collapsible`, `ui-collapsible-heading`, `ui-collapsible-content`, `ui-collapsible-inset`, `ui-collapsible-set` (accordion: `<details name="…">`) | `#p-collapsible` |
+| Sezioni che si aprono (a filo del contenitore; `ui-collapsible-inset` per il box con bordo) | `ui-collapsible`, `ui-collapsible-heading`, `ui-collapsible-content`, `ui-collapsible-inset`, `ui-collapsible-set` (accordion: `<details name="…">`) | `#p-collapsible` |
 
 ## 5. Tabelle
 

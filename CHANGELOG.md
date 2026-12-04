@@ -12,7 +12,21 @@ Si modificano `input.css` e `js/jqm.js`, mai `css/app.css` (si ricompila con `np
 
 ## Non rilasciato
 
-(niente per ora)
+- **Cambia (leggere prima di aggiornare)**: `ui-collapsible` (e `ui-collapsible-set` senza `ui-corner-all`) non ha più
+  `margin: 0 -1em` ovunque: sbordava di 1em per lato e, in una griglia o in un contenitore con larghezza massima,
+  usciva dal contenitore e si sovrapponeva alla colonna accanto. Ora sborda solo come figlio diretto di `.ui-content`
+  o del pannello (come la listview); altrove sta a filo del suo contenitore. Le pagine con un collapsible semplice
+  dentro un wrapper lo vedranno più stretto di 1em per lato; chi lo voleva a filo pagina lo metta figlio diretto
+  di `.ui-content`, chi vuole il box con bordo usi `ui-collapsible-inset`.
+- `ui-grid-content` (da aggiungere a `ui-grid-a..d`): colonne di contenuto (callout, box, collapsible, form) che
+  partono dalla stessa riga e hanno lo stesso stacco accanto e impilate sul telefono (`row-gap` = `column-gap`,
+  niente margine sopra al primo e sotto all'ultimo elemento di ogni colonna). Le griglie di soli bottoni non cambiano.
+- `COMPONENTI.md`: tabella dei margini esterni dei componenti; `ui-block-a..e` nel catalogo.
+- **79 icone del mestiere** (magazzino, spedizioni, codici, ufficio, documenti, cancelleria, persone) come `ui-icon-<nome>`,
+  oltre alle 50 di jQM: usabili in bottoni, liste (`ui-li-icon`) e footer. Le stesse come **miniature colorate**
+  `img/thumb/<nome>.svg` per `ui-li-thumb`. Generate da Material Design Icons (Apache-2.0, `THIRD-PARTY.md`,
+  `licenses/`) con `node tools/icone-lavoro.js` dall'elenco `tools/icone-lavoro.json` (nuova devDependency `@mdi/svg`).
+  `css/app.css` cresce di ~41 KB (maschere in data-URI). Demo: pagina "Icone e miniature".
 
 ## 0.3.0 — 2026-12-04
 

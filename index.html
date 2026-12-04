@@ -14,7 +14,7 @@
         if (t === 'b') document.documentElement.classList.add('theme-b');
     })();
 </script>
-<link rel="stylesheet" href="css/app.css?v=14">
+<link rel="stylesheet" href="css/app.css?v=16">
 <!-- Solo per la demo senza PHP (GitHub Pages): altrove non fa niente. -->
 <script defer src="js/demo-api.js?v=1"></script>
 <!-- Solo per la demo: aggiunge "Codice" (il sorgente della pagina) in fondo a ogni pagina. -->
@@ -52,6 +52,7 @@
             <li><a href="#p-panels" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Pannelli e action sheet</a></li>
             <li><a href="#p-fab" class="ui-btn ui-btn-icon-right ui-icon-carat-r">FAB</a></li>
             <li><a href="#p-slider" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Slider</a></li>
+            <li><a href="#p-icone" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Icone e miniature</a></li>
             <li class="ui-li-divider">Dati</li>
             <li><a href="#p-ajax" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Ajax senza alert()</a></li>
             <li><a href="#p-pager" class="ui-btn ui-btn-icon-right ui-icon-carat-r">Tabella paginata</a></li>
@@ -184,6 +185,7 @@
                 <li class="ui-li-has-count"><a href="#p-panels" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Pannelli e action sheet</h2><p>Overlay, push, reveal; fogli dall'alto e dal basso</p><span class="ui-li-count">plus</span></a></li>
                 <li class="ui-li-has-count"><a href="#p-fab" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>FAB</h2><p>Pulsante flottante e ventaglio, senza tocchi sbagliati</p><span class="ui-li-count">plus</span></a></li>
                 <li><a href="#p-slider" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Slider</h2><p>Singoli, doppi, doppi con lettere</p></a></li>
+                <li class="ui-li-has-count"><a href="#p-icone" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Icone e miniature</h2><p>Magazzino, spedizioni, codici, ufficio, cancelleria</p><span class="ui-li-count">nuovo</span></a></li>
                 <li class="ui-li-divider">Dati</li>
                 <li class="ui-li-has-count"><a href="#p-ajax" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Ajax senza alert()</h2><p>Errori del server, loader, richieste annullate</p><span class="ui-li-count">nuovo</span></a></li>
                 <li class="ui-li-has-count"><a href="#p-pager" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><h2>Tabella paginata dal server</h2><p>Pagine, ordinamento e ricerca fatti in PHP</p><span class="ui-li-count">plus</span></a></li>
@@ -314,6 +316,27 @@
                 <div class="ui-bar ui-bar-a ui-corner-all my-1" style="height:4em">Blocco A</div>
                 <div class="ui-bar ui-bar-a ui-corner-all my-1" style="height:4em">Blocco B</div>
                 <div class="ui-bar ui-bar-a ui-corner-all my-1" style="height:4em">Blocco C</div>
+            </div>
+
+            <h3>Griglia di contenuto</h3>
+            <p class="text-sm text-ui-muted">Per colonne di <em>contenuto</em> (callout, box, collapsible, form) aggiungi <code>ui-grid-content</code> a <code>ui-grid-a</code>…<code>ui-grid-d</code>: le colonne partono dalla stessa riga anche se i componenti hanno margini diversi, e impilate sul telefono hanno lo stesso spazio che hanno accanto. Le griglie di soli bottoni non ne hanno bisogno. Dentro una colonna usa <code>ui-collapsible-inset</code> per il box con bordo.</p>
+            <div class="ui-grid-a ui-responsive ui-grid-content">
+                <div class="ui-block-a">
+                    <div class="ui-callout ui-callout-info">
+                        <strong class="ui-callout-title">Come si stampa</strong>
+                        Carica il file, scegli il tipo e premi Stampa.
+                    </div>
+                    <div class="ui-field mt-3">
+                        <label for="gc-note">Note</label>
+                        <input id="gc-note" type="text" class="ui-input" placeholder="Es. merce fragile">
+                    </div>
+                </div>
+                <div class="ui-block-b">
+                    <details class="ui-collapsible ui-collapsible-inset ui-corner-all" open>
+                        <summary class="ui-collapsible-heading ui-btn">Colonne del file</summary>
+                        <div class="ui-collapsible-content"><p>order_id, order_date, status…</p></div>
+                    </details>
+                </div>
             </div>
         </div>
     </main>
@@ -694,9 +717,10 @@
         <div class="mx-auto max-w-3xl">
             <p style="margin-top:0">Sono <code>&lt;details&gt;</code> nativi: si aprono anche senza JavaScript, con la tastiera e la ricerca del browser (Ctrl+F) che apre quello giusto.</p>
 
-            <h3>A tutta larghezza</h3>
+            <h3>A filo del contenitore</h3>
+            <p class="text-sm text-ui-muted">Senza <code>-inset</code> il collapsible sta a filo del contenitore in cui lo metti; va a filo della <em>pagina</em> solo se è figlio diretto di <code>.ui-content</code> (come la listview). Qui sta dentro un contenitore con larghezza massima.</p>
             <details class="ui-collapsible">
-                <summary class="ui-collapsible-heading ui-btn">Come in jQM, a filo dei bordi</summary>
+                <summary class="ui-collapsible-heading ui-btn">Come in jQM, a filo del contenitore</summary>
                 <div class="ui-collapsible-content"><p>Contenuto del collapsible. Il titolo è un <code>ui-btn</code>, l'icona passa da più a meno da sola.</p></div>
             </details>
 
@@ -1625,6 +1649,72 @@ jqm.render('#tpl-out', '#tpl-utente', res.utenti);
                     </template>
                 </div>
             </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- =====================================================================
+     ICONE E MINIATURE: quelle del mestiere (magazzino, spedizioni, codici, ufficio, documenti, cancelleria).
+     L'elenco si legge da tools/icone-lavoro.json: è lo stesso file da cui le genera tools/icone-lavoro.js.
+     ===================================================================== -->
+<div class="ui-page" id="p-icone" data-title="Icone e miniature — jqm2twa"
+     x-data="{ gruppi: [], scelta: '',
+        async init() {
+            const j = await (await fetch('tools/icone-lavoro.json')).json();
+            this.gruppi = Object.keys(j.gruppi).map(k => ({ nome: k, icone: j.icone.filter(i => i[2] === k).map(i => i[0]) }));
+        } }">
+    <header class="ui-header ui-header-fixed">
+        <a href="#nav" class="ui-btn ui-corner-all ui-btn-icon-notext ui-icon-bars ui-btn-left ui-hide-docked">Menu</a>
+        <h1 class="ui-title">Icone e miniature</h1>
+    </header>
+
+    <main class="ui-content">
+        <div class="mx-auto max-w-4xl">
+            <p style="margin-top:0">Oltre alle 50 icone di jQuery Mobile ci sono quelle del lavoro in magazzino e in ufficio. Sono maschere come le altre: prendono il colore del testo e si usano con le stesse classi (<code>ui-icon-NOME</code>) nei bottoni, nelle liste e nei footer. Le stesse icone esistono anche come miniature colorate (<code>img/thumb/NOME.svg</code>) per <code>ui-li-thumb</code>.</p>
+
+            <h3>Nei bottoni</h3>
+            <div class="flex flex-wrap" style="gap:.5em">
+                <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-left ui-icon-pallet">Bancali</button>
+                <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-left ui-icon-barcode-scan">Scansiona</button>
+                <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-left ui-icon-printer">Stampa</button>
+                <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-notext ui-icon-truck-delivery">Spedizioni</button>
+            </div>
+
+            <h3>Nelle liste (<code>ui-li-icon</code>)</h3>
+            <ul class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                <li class="ui-li-has-icon"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><span class="ui-icon ui-icon-warehouse ui-li-icon"></span>Magazzino</a></li>
+                <li class="ui-li-has-icon"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><span class="ui-icon ui-icon-truck ui-li-icon"></span>Spedizioni</a></li>
+                <li class="ui-li-has-icon"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><span class="ui-icon ui-icon-clipboard-list ui-li-icon"></span>Inventario</a></li>
+                <li class="ui-li-has-icon"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><span class="ui-icon ui-icon-office ui-li-icon"></span>Ufficio</a></li>
+            </ul>
+
+            <h3>Miniature (<code>ui-li-thumb</code>)</h3>
+            <ul class="ui-listview ui-listview-inset ui-corner-all ui-shadow">
+                <li class="ui-li-has-thumb"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><img class="ui-li-thumb" src="img/thumb/warehouse.svg" alt=""><h2>Magazzino</h2><p>Giacenze, ubicazioni, inventario</p></a></li>
+                <li class="ui-li-has-thumb"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><img class="ui-li-thumb" src="img/thumb/pallet.svg" alt=""><h2>Bancali</h2><p>Composizione e spedizione</p></a></li>
+                <li class="ui-li-has-thumb"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><img class="ui-li-thumb" src="img/thumb/barcode-scan.svg" alt=""><h2>Barcode</h2><p>Etichette e lettura</p></a></li>
+                <li class="ui-li-has-thumb"><a href="#" class="ui-btn ui-btn-icon-right ui-icon-carat-r"><img class="ui-li-thumb" src="img/thumb/pc.svg" alt=""><h2>Ufficio</h2><p>Postazioni e dotazioni</p></a></li>
+            </ul>
+
+            <h3>Tutte le icone</h3>
+            <p class="text-sm text-ui-muted">Tocca un'icona per vederne il nome e la miniatura. Elenco in <code>tools/icone-lavoro.json</code>; per aggiungerne una si scrive una riga e si lancia <code>node tools/icone-lavoro.js</code>.</p>
+            <div class="ui-body ui-corner-all mb-3" x-show="scelta" x-cloak aria-live="polite">
+                <div class="flex items-center" style="gap:1em">
+                    <img :src="scelta ? 'img/thumb/' + scelta + '.svg' : null" alt="" width="64" height="64" style="border-radius:.3125em">
+                    <div><code x-text="'ui-icon-' + scelta"></code><br><code x-text="'img/thumb/' + scelta + '.svg'"></code></div>
+                </div>
+            </div>
+            <template x-for="g in gruppi" :key="g.nome">
+                <section>
+                    <h4 style="margin:1.2em 0 .4em; text-transform:capitalize" x-text="g.nome"></h4>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6" style="gap:.4em">
+                        <template x-for="n in g.icone" :key="n">
+                            <button type="button" class="ui-btn ui-corner-all ui-btn-icon-top" :class="'ui-icon-' + n" style="margin:0; font-size:.75rem" :aria-pressed="scelta === n" @click="scelta = n" x-text="n"></button>
+                        </template>
+                    </div>
+                </section>
+            </template>
         </div>
     </main>
 </div>

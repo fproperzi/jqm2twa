@@ -156,6 +156,8 @@ un iPhone vero né su terminali industriali.
 
 [MIT](LICENSE). Colori e icone vengono da
 [jQuery Mobile](https://github.com/jquery-archive/jquery-mobile) 1.4.5 (MIT,
-© jQuery Foundation). Costruito con [Tailwind CSS](https://tailwindcss.com/) e
+© jQuery Foundation). Le icone di lavoro in più (magazzino, spedizioni, codici, ufficio) sono di
+[Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache-2.0), modificate:
+vedi [THIRD-PARTY.md](THIRD-PARTY.md). Costruito con [Tailwind CSS](https://tailwindcss.com/) e
 [Alpine.js](https://alpinejs.dev/). Non è affiliato al progetto jQuery né da
 questo approvato. Tutti i nomi e i dati della demo sono inventati.

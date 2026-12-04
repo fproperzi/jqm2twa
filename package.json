@@ -14,6 +14,7 @@
         "assets": "npm run vendor && npm run build"
     },
     "devDependencies": {
+        "@mdi/svg": "^7.4.47",
         "@tailwindcss/cli": "^4.1.0",
         "tailwindcss": "^4.1.0"
     },

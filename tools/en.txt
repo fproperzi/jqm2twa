@@ -476,10 +476,6 @@
 # --- collapsible
 < Sono <code>&lt;details&gt;</code> nativi: si aprono anche senza JavaScript, con la tastiera e la ricerca del browser (Ctrl+F) che apre quello giusto.
 > These are native <code>&lt;details&gt;</code>: they open without JavaScript, from the keyboard, and browser search (Ctrl+F) opens the right one.
-< >A tutta larghezza</h3>
-> >Full width</h3>
-< >Come in jQM, a filo dei bordi</summary>
-> >As in jQM, flush with the edges</summary>
 < Contenuto del collapsible. Il titolo è un <code>ui-btn</code>, l'icona passa da più a meno da sola.
 > Collapsible content. The heading is a <code>ui-btn</code>, the icon switches from plus to minus by itself.
 < >Aperto all'inizio</summary>
@@ -1022,3 +1018,65 @@
 > the <code>&lt;th&gt;</code> cell is the title. <code>ui-hide-phone</code> hides a column on the phone only
 < (<code>ui-hide-desktop</code> il contrario); <code>data-hide</code> invece la nasconde a tutte le larghezze.
 > (<code>ui-hide-desktop</code> the opposite); <code>data-hide</code> instead hides it at all widths.
+
+# --- griglia di contenuto e collapsible a filo del contenitore (0.4.0)
+< >A filo del contenitore</h3>
+> >Flush with the container</h3>
+< Senza <code>-inset</code> il collapsible sta a filo del contenitore in cui lo metti; va a filo della <em>pagina</em> solo se è figlio diretto di <code>.ui-content</code> (come la listview). Qui sta dentro un contenitore con larghezza massima.
+> Without <code>-inset</code> the collapsible is flush with the container you put it in; it goes flush with the <em>page</em> only when it is a direct child of <code>.ui-content</code> (like the listview). Here it sits inside a container with a maximum width.
+< Come in jQM, a filo del contenitore
+> As in jQM, flush with the container
+< >Griglia di contenuto</h3>
+> >Content grid</h3>
+< Per colonne di <em>contenuto</em> (callout, box, collapsible, form) aggiungi <code>ui-grid-content</code> a <code>ui-grid-a</code>…<code>ui-grid-d</code>: le colonne partono dalla stessa riga anche se i componenti hanno margini diversi, e impilate sul telefono hanno lo stesso spazio che hanno accanto. Le griglie di soli bottoni non ne hanno bisogno. Dentro una colonna usa <code>ui-collapsible-inset</code> per il box con bordo.
+> For columns of <em>content</em> (callouts, boxes, collapsibles, forms) add <code>ui-grid-content</code> to <code>ui-grid-a</code>…<code>ui-grid-d</code>: the columns start on the same row even though the components have different margins, and stacked on the phone they get the same gap they have side by side. Button-only grids do not need it. Inside a column use <code>ui-collapsible-inset</code> for the box with a border.
+< Carica il file, scegli il tipo e premi Stampa.
+> Upload the file, choose the type and press Print.
+< Colonne del file
+> File columns
+
+# --- icone e miniature (0.4.0)
+< >Icone e miniature</a></li>
+> >Icons and thumbnails</a></li>
+< <h2>Icone e miniature</h2><p>Magazzino, spedizioni, codici, ufficio, cancelleria</p><span class="ui-li-count">nuovo</span>
+> <h2>Icons and thumbnails</h2><p>Warehouse, shipping, codes, office, stationery</p><span class="ui-li-count">new</span>
+< Icone e miniature — jqm2twa
+> Icons and thumbnails — jqm2twa
+< >Icone e miniature</h1>
+> >Icons and thumbnails</h1>
+< Oltre alle 50 icone di jQuery Mobile ci sono quelle del lavoro in magazzino e in ufficio. Sono maschere come le altre: prendono il colore del testo e si usano con le stesse classi (<code>ui-icon-NOME</code>) nei bottoni, nelle liste e nei footer. Le stesse icone esistono anche come miniature colorate (<code>img/thumb/NOME.svg</code>) per <code>ui-li-thumb</code>.
+> Besides the 50 jQuery Mobile icons there are the ones for warehouse and office work. They are masks like the others: they take the text colour and are used with the same classes (<code>ui-icon-NAME</code>) in buttons, lists and footers. The same icons also exist as coloured thumbnails (<code>img/thumb/NAME.svg</code>) for <code>ui-li-thumb</code>.
+< >Nei bottoni</h3>
+> >In buttons</h3>
+< >Bancali</button>
+> >Pallets</button>
+< >Scansiona</button>
+> >Scan</button>
+< >Stampa</button>
+> >Print</button>
+< >Spedizioni</button>
+> >Shipments</button>
+< >Nelle liste (<code>ui-li-icon</code>)</h3>
+> >In lists (<code>ui-li-icon</code>)</h3>
+< </span>Magazzino</a>
+> </span>Warehouse</a>
+< </span>Spedizioni</a>
+> </span>Shipments</a>
+< </span>Inventario</a>
+> </span>Inventory</a>
+< </span>Ufficio</a>
+> </span>Office</a>
+< >Miniature (<code>ui-li-thumb</code>)</h3>
+> >Thumbnails (<code>ui-li-thumb</code>)</h3>
+< <h2>Magazzino</h2><p>Giacenze, ubicazioni, inventario</p>
+> <h2>Warehouse</h2><p>Stock, locations, inventory</p>
+< <h2>Bancali</h2><p>Composizione e spedizione</p>
+> <h2>Pallets</h2><p>Building and shipping</p>
+< <h2>Barcode</h2><p>Etichette e lettura</p>
+> <h2>Barcode</h2><p>Labels and reading</p>
+< <h2>Ufficio</h2><p>Postazioni e dotazioni</p>
+> <h2>Office</h2><p>Workstations and equipment</p>
+< >Tutte le icone</h3>
+> >All the icons</h3>
+< Tocca un'icona per vederne il nome e la miniatura. Elenco in <code>tools/icone-lavoro.json</code>; per aggiungerne una si scrive una riga e si lancia <code>node tools/icone-lavoro.js</code>.
+> Tap an icon to see its name and thumbnail. The list is in <code>tools/icone-lavoro.json</code>; to add one you write a line and run <code>node tools/icone-lavoro.js</code>.

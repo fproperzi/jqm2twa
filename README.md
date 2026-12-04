@@ -157,6 +157,8 @@ on a real iOS device or on industrial handheld terminals.
 
 [MIT](LICENSE). Colours and icons come from
 [jQuery Mobile](https://github.com/jquery-archive/jquery-mobile) 1.4.5 (MIT,
-© jQuery Foundation). Built with [Tailwind CSS](https://tailwindcss.com/) and
+© jQuery Foundation). The extra work icons (warehouse, shipping, codes, office) are from
+[Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache-2.0), modified:
+see [THIRD-PARTY.md](THIRD-PARTY.md). Built with [Tailwind CSS](https://tailwindcss.com/) and
 [Alpine.js](https://alpinejs.dev/). Not affiliated with or endorsed by the
 jQuery project. All names and data in the demo are made up.

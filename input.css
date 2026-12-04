@@ -19,6 +19,7 @@
 
 @import "tailwindcss" source(none);
 @import "./src/icone.css" layer(components);
+@import "./src/icone-lavoro.css" layer(components);
 
 /* source(none): niente scansione automatica (finirebbe in node_modules). Le
  * sorgenti delle classi sono queste: una pagina nuova va aggiunta qui, se no
@@ -452,6 +453,16 @@
     @media (width < 48rem) {
         :is(.ui-grid-a, .ui-grid-b, .ui-grid-c, .ui-grid-d).ui-responsive { grid-template-columns: minmax(0, 1fr); }
     }
+    /* Griglia di CONTENUTO (callout, box, collapsible, form nelle colonne), da aggiungere a ui-grid-*: i
+     * componenti hanno margini esterni diversi (.75em, .5em, 0) e le colonne partirebbero da righe diverse;
+     * impilate sul telefono le righe si toccherebbero. Qui il primo e l'ultimo elemento di ogni colonna non
+     * hanno margine (lo spazio lo dà la griglia) e il row-gap uguale al column-gap vale in tutte e due le
+     * vesti. NON si applica alle griglie di soli bottoni, che tengono i margini di jQM: per questo è un
+     * modificatore e non il comportamento di ogni ui-grid-*. Il :first-child non salta un elemento nascosto
+     * (x-show, hidden): tieni visibile il primo, o mettilo dopo. */
+    .ui-grid-content { row-gap: .625em; }
+    .ui-grid-content > :is(.ui-block-a, .ui-block-b, .ui-block-c, .ui-block-d, .ui-block-e) > :first-child { margin-top: 0; }
+    .ui-grid-content > :is(.ui-block-a, .ui-block-b, .ui-block-c, .ui-block-d, .ui-block-e) > :last-child { margin-bottom: 0; }
 
     /* --------------------------------------------------------------------
      * Listview
@@ -554,8 +565,16 @@
      * Collapsible: <details>/<summary> nativi al posto di quelli di jQM.
      * Accordion = <details name="..."> (si apre uno solo, senza JS).
      * -------------------------------------------------------------------- */
-    .ui-collapsible { margin: 0 -1em; display: block; }
+    /* Come la listview: a filo della pagina (margine -1em) SOLO se è figlio diretto di .ui-content o del
+     * pannello; ovunque altro (colonna di una griglia, contenitore con max-width) sta a filo del suo
+     * contenitore. Non rimettere margin: 0 -1em su .ui-collapsible: dentro una griglia sporge di 1em per
+     * lato e si sovrappone alla colonna accanto. */
+    .ui-collapsible { margin: 0; display: block; }
+    .ui-content > .ui-collapsible:not(.ui-collapsible-inset),
+    .ui-panel-inner > .ui-collapsible:not(.ui-collapsible-inset) { margin-left: -1em; margin-right: -1em; }
     .ui-collapsible-inset, .ui-collapsible-set { margin: .5em 0; }
+    .ui-content > .ui-collapsible-set:not(.ui-corner-all),
+    .ui-panel-inner > .ui-collapsible-set:not(.ui-corner-all) { margin-left: -1em; margin-right: -1em; }
     .ui-collapsible > summary { list-style: none; }
     .ui-collapsible > summary::-webkit-details-marker { display: none; }
     .ui-collapsible-heading {
@@ -586,8 +605,7 @@
     .ui-collapsible-content > .ui-listview:not(.ui-listview-inset) > li:last-child > .ui-btn,
     .ui-collapsible-content > .ui-listview:not(.ui-listview-inset) > li.ui-li-static:last-child { border-bottom-width: 0; }
     /* Set: i figli si attaccano, gli angoli li passa il set. */
-    .ui-collapsible-set > .ui-collapsible { margin: 0 -1em; border-radius: 0; }
-    .ui-collapsible-set.ui-corner-all > .ui-collapsible { margin-left: 0; margin-right: 0; }
+    .ui-collapsible-set > .ui-collapsible { margin: 0; border-radius: 0; }
     .ui-collapsible-set > .ui-collapsible + .ui-collapsible { margin-top: -1px; }
     .ui-collapsible-set > .ui-collapsible:first-child { border-top-left-radius: inherit; border-top-right-radius: inherit; }
     .ui-collapsible-set > .ui-collapsible:last-child { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
