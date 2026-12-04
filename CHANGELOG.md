@@ -12,7 +12,9 @@ Si modificano `input.css` e `js/jqm.js`, mai `css/app.css` (si ricompila con `np
 
 ## Non rilasciato
 
-(niente per ora)
+- `ui-callout` (+ `-info`, `-success`, `-warning`, `-error`, `ui-callout-title`): riquadro che resta nella pagina,
+  con colore e icona del tipo e contenuto libero. Mancava: nei progetti veniva rifatto a mano come `msg-box msg-*`.
+- Demo: traduzioni inglesi arretrate in `tools/en.txt` (campo stacked, footer a tasti grandi, tabelle a schede).
 
 ## 0.2.0 — 2026-12-03
 

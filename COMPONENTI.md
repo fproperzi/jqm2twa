@@ -132,6 +132,7 @@ Breakpoint: telefono sotto `48rem` (768 px), desktop da lì.
 |---|---|---|
 | Messaggio / conferma / chiede un valore (con `await`, bottoni inerti 350 ms: protegge dal tocco involontario) | `jqm.alert`, `jqm.confirm`, `jqm.prompt`, `jqm.dialog`; classi interne `ui-dialog`, `ui-dialog-msg`, `ui-dialog-error`, `ui-dialog-actions` | `#p-popup` |
 | Messaggio che sparisce da solo | `jqm.toast`, `jqm.toast.success` `.error`; classi `ui-toasts`, `ui-toast`, `ui-toast-success`, `ui-toast-info`, `ui-toast-warning`, `ui-toast-error`, `ui-toast-msg`, `ui-toast-close` | `#p-popup` |
+| Messaggio che resta nella pagina (istruzioni, esito, avviso, errore da rileggere; contenuto libero) | classi `ui-callout` + `ui-callout-info`, `ui-callout-success`, `ui-callout-warning`, `ui-callout-error`; `ui-callout-title` per il titolo. Con `role="alert"` (errori) o `role="status"` | `#p-popup` |
 | Rotella di attesa | `jqm.loading` (automatica in `jqm.get/post`); classi `ui-loader`, `ui-loader-spinner` | `#p-ajax` |
 | Piccola finestra accanto al bottone | `<div popover class="ui-popup">` + `data-popup="id"`; `ui-popup-center`; `jqm.popup` | `#p-popup` |
 | Suggerimento al passaggio | `ui-tooltip`, `jqm.tooltip` | `#p-popup` (`#btn-tip`: `jqm.tooltip($el, 'testo')`, si chiude da solo o al tocco) |

@@ -1265,6 +1265,43 @@
     .ui-badge-success { background: var(--ui-success); border-color: var(--ui-success); color: #fff; }
     .ui-badge-warning { background: var(--ui-warning); border-color: var(--ui-warning); color: #000; }
     .ui-badge-error { background: var(--ui-error); border-color: var(--ui-error); color: #fff; }
+
+    /* --------------------------------------------------------------------
+     * Callout: riquadro che resta nel flusso della pagina, dice una cosa e ne mostra il
+     * tipo col colore e l'icona (info / success / warning / error). Non è un toast (sparisce
+     * da solo) né un dialog (blocca la pagina): è per istruzioni, esiti e avvisi da rileggere.
+     * Contenuto libero (testo, <p>, <ol>, tabelle): non serve un wrapper, l'icona sta in un
+     * ::before fuori dal flusso e il riquadro le lascia lo spazio con padding-left.
+     * Solo bordo, icona e una sfumatura di fondo hanno il colore del tipo: il testo resta
+     * del colore normale, che su fondo chiaro e scuro si legge sempre (il giallo, come testo, no).
+     * Non "correggere" le quattro regole di colore/icona in un ::before dentro :is():
+     * CSS non valido, la regola verrebbe scartata (vedi le trappole in CLAUDE.md).
+     * -------------------------------------------------------------------- */
+    .ui-callout {
+        --ui-callout-c: var(--ui-active);
+        --ui-callout-icon: var(--ui-icon-info);
+        position: relative;
+        margin: .75em 0; padding: .75em 1em .75em 2.9em;
+        border: 1px solid color-mix(in srgb, var(--ui-callout-c) 40%, var(--ui-body-border));
+        border-left: 4px solid var(--ui-callout-c);
+        border-radius: .3125em;
+        background-color: color-mix(in srgb, var(--ui-callout-c) 10%, var(--ui-body));
+        color: var(--ui-text);
+        overflow-wrap: anywhere;
+    }
+    .ui-callout::before {
+        content: ""; position: absolute; left: .85em; top: .8em;
+        width: 1.25em; height: 1.25em;
+        background-color: var(--ui-callout-c);
+        mask: var(--ui-callout-icon) center / contain no-repeat;
+    }
+    .ui-callout > :first-child { margin-top: 0; }
+    .ui-callout > :last-child { margin-bottom: 0; }
+    .ui-callout-title { display: block; font-weight: 700; }
+    .ui-callout-info { --ui-callout-c: var(--ui-active); --ui-callout-icon: var(--ui-icon-info); }
+    .ui-callout-success { --ui-callout-c: var(--ui-success); --ui-callout-icon: var(--ui-icon-check); }
+    .ui-callout-warning { --ui-callout-c: var(--ui-warning); --ui-callout-icon: var(--ui-icon-alert); }
+    .ui-callout-error { --ui-callout-c: var(--ui-error); --ui-callout-icon: var(--ui-icon-delete); }
 }
 
 @keyframes ui-fade-in { from { opacity: 0; } }

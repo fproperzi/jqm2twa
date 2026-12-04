@@ -976,3 +976,49 @@
 > // same value in localStorage.
 < // finto salvataggio
 > // fake save
+
+# --- callout (0.3.0)
+< Un messaggio che resta nella pagina: istruzioni, esiti, avvisi da rileggere. Il toast sparisce da solo e il dialog blocca la pagina; questo no. Il colore e l'icona dicono il tipo, il testo resta quello normale. Contenuto libero, nessun wrapper.
+> A message that stays on the page: instructions, outcomes, notices to reread. A toast disappears by itself and a dialog blocks the page; this does neither. The colour and the icon tell the type, the text stays normal. Free content, no wrapper.
+< Come si stampa
+> How to print
+< Carica il file.
+> Upload the file.
+< Scegli lo stato e il tipo di stampa.
+> Choose the status and the print type.
+< Premi Stampa.
+> Press Print.
+< Bancale 18 chiuso: 12 colli, 148 kg.
+> Pallet 18 closed: 12 parcels, 148 kg.
+< Giacenza bassa
+> Low stock
+< Restano 3 pezzi, sotto la scorta minima di 10.
+> 3 pieces left, below the minimum stock of 10.
+< Impossibile salvare
+> Cannot save
+< Il codice articolo 4471 non è in anagrafica.
+> Article code 4471 is not in the master data.
+< , e <code>ui-callout-title</code> per il titolo. Per un messaggio che compare dopo un'azione usa <code>role="alert"</code> (errori) o <code>role="status"</code>: il lettore di schermo lo legge senza che l'utente lo cerchi.
+> , and <code>ui-callout-title</code> for the title. For a message that appears after an action use <code>role="alert"</code> (errors) or <code>role="status"</code>: the screen reader announces it without the user having to look for it.
+
+# --- voci arretrate della 0.2.0 (demo senza traduzione)
+< Note per il magazziniere (etichetta sopra anche su desktop)
+> Notes for the warehouse worker (label above even on desktop)
+< Con <code>ui-field-stacked</code> il campo occupa tutta la larghezza.
+> With <code>ui-field-stacked</code> the field takes the full width.
+< </code>: tasti della stessa larghezza, icona sopra e parola sotto, su una riga
+> </code>: keys of equal width, icon above and word below, on a single row
+< sola di circa 60 px (da usare con i guanti). Da 768 px restano compatti a destra. Un tasto solo occupa tutta la larghezza;
+> of about 60 px (for use with gloves). From 768 px they stay compact on the right. A single key takes the full width;
+< </code> lo tinge di rosso. Qui il footer non è fisso: nelle pagine vere si scrive
+> </code> turns it red. Here the footer is not fixed: in real pages you write
+< >Nuovo</button>
+> >New</button>
+< >Non conf.</button>
+> >Non-conf.</button>
+< </code> (insieme a <code>ui-table-reflow</code>): sul telefono ogni riga è una scheda con bordo,
+> </code> (together with <code>ui-table-reflow</code>): on the phone each row is a card with a border,
+< la cella <code>&lt;th&gt;</code> è il titolo. <code>ui-hide-phone</code> nasconde una colonna solo sul telefono
+> the <code>&lt;th&gt;</code> cell is the title. <code>ui-hide-phone</code> hides a column on the phone only
+< (<code>ui-hide-desktop</code> il contrario); <code>data-hide</code> invece la nasconde a tutte le larghezze.
+> (<code>ui-hide-desktop</code> the opposite); <code>data-hide</code> instead hides it at all widths.

@@ -15,7 +15,7 @@
         if (t === 'b') document.documentElement.classList.add('theme-b');
     })();
 </script>
-<link rel="stylesheet" href="css/app.css?v=13">
+<link rel="stylesheet" href="css/app.css?v=14">
 <script defer src="js/demo-api.js?v=1"></script>
 <script defer src="js/demo-codice.js?v=1"></script>
 <script defer src="js/jqm.js?v=8"></script>
@@ -623,11 +623,9 @@
                 <option>Pieces</option><option>Parcels</option><option>Pallets</option>
             </select>
 
-            <!-- ui-field normally puts the label on the left on desktop; ui-field-stacked keeps it on top
-                 there too (wide fields, or long labels that don't fit in the 20%). -->
             <div class="ui-field ui-field-stacked mt-3">
-                <label for="note-stacked">Note for the warehouse worker (label on top, even on desktop)</label>
-                <input id="note-stacked" type="text" class="ui-input" placeholder="E.g. fragile goods">
+                <label for="note-stacked">Notes for the warehouse worker (label above even on desktop)</label>
+                <input id="note-stacked" type="text" class="ui-input" placeholder="Es. merce fragile">
                 <p class="ui-field-help">With <code>ui-field-stacked</code> the field takes the full width.</p>
             </div>
 
@@ -741,17 +739,17 @@
                 <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-mini ui-btn-icon-left ui-icon-delete" style="margin:0">Remove</button>
             </div>
 
-            <h3>Big buttons for handhelds (footer)</h3>
+            <h3>Tasti grandi per palmare (footer)</h3>
             <p class="text-sm text-ui-muted" style="margin-top:0">
-                <code>ui-toolbar-actions ui-toolbar-actions-big</code>: equal-width buttons, icon on top and word below, on a single row of
-                about 60 px (made for gloves). From 768 px they stay compact on the right. A single button takes the full width;
-                <code>ui-btn-danger</code> turns it red. The footer here is not fixed: in real pages write
+                <code>ui-toolbar-actions ui-toolbar-actions-big</code>: keys of equal width, icon above and word below, on a single row
+                of about 60 px (for use with gloves). From 768 px they stay compact on the right. A single key takes the full width;
+                <code>ui-btn-danger</code> turns it red. Here the footer is not fixed: in real pages you write
                 <code>&lt;footer class="ui-footer ui-footer-fixed ui-toolbar-actions ui-toolbar-actions-big"&gt;</code>.
             </p>
             <footer class="ui-footer ui-toolbar-actions ui-toolbar-actions-big ui-corner-all">
                 <button type="button" class="ui-btn ui-btn-icon-top ui-icon-plus ui-corner-all">New</button>
-                <button type="button" class="ui-btn ui-btn-icon-top ui-icon-refresh ui-corner-all">Re-read</button>
-                <button type="button" class="ui-btn ui-btn-icon-top ui-icon-alert ui-corner-all ui-btn-danger">Non-compl.</button>
+                <button type="button" class="ui-btn ui-btn-icon-top ui-icon-refresh ui-corner-all">Rileggi</button>
+                <button type="button" class="ui-btn ui-btn-icon-top ui-icon-alert ui-corner-all ui-btn-danger">Non-conf.</button>
             </footer>
         </div>
     </main>
@@ -802,6 +800,27 @@
                 <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="vfToast('The old vfToast(): same colour, centred')">vfToast (legacy)</button>
             </div>
             <p class="text-sm text-ui-muted">Hovering pauses the toast; the X closes it. <code>await jqm.toast(…)</code> waits until it is gone.</p>
+
+            <h3>Callout</h3>
+            <p class="text-sm text-ui-muted">A message that stays on the page: instructions, outcomes, notices to reread. A toast disappears by itself and a dialog blocks the page; this does neither. The colour and the icon tell the type, the text stays normal. Free content, no wrapper.</p>
+            <div class="ui-callout ui-callout-info">
+                <strong class="ui-callout-title">How to print</strong>
+                <ol style="margin:.4em 0 0; padding-left:1.5em; list-style:decimal">
+                    <li>Upload the file.</li>
+                    <li>Choose the status and the print type.</li>
+                    <li>Press Print.</li>
+                </ol>
+            </div>
+            <div class="ui-callout ui-callout-success" role="status">Pallet 18 closed: 12 parcels, 148 kg.</div>
+            <div class="ui-callout ui-callout-warning" role="status">
+                <strong class="ui-callout-title">Low stock</strong>
+                3 pieces left, below the minimum stock of 10.
+            </div>
+            <div class="ui-callout ui-callout-error" role="alert">
+                <strong class="ui-callout-title">Cannot save</strong>
+                Article code 4471 is not in the master data.
+            </div>
+            <p class="text-sm text-ui-muted"><code>ui-callout</code> + <code>ui-callout-info|success|warning|error</code>, and <code>ui-callout-title</code> for the title. For a message that appears after an action use <code>role="alert"</code> (errors) or <code>role="status"</code>: the screen reader announces it without the user having to look for it.</p>
 
             <h3>Popup</h3>
             <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-right ui-icon-carat-d" data-popup="menu-stampa">Print menu</button>
@@ -899,20 +918,20 @@
             </table>
             <p class="ui-listview-empty" x-show="art.loaded && !art.loading && !righe().length" x-cloak>No items for "<span x-text="q"></span>"</p>
 
-            <h3>Cards and desktop-only columns</h3>
+            <h3>Schede e colonne solo desktop</h3>
             <p class="text-sm text-ui-muted" style="margin-top:0">
-                <code>ui-table-cards</code> (together with <code>ui-table-reflow</code>): on a phone every row is a bordered card,
-                the <code>&lt;th&gt;</code> cell is the title. <code>ui-hide-phone</code> hides a column on phones only
-                (<code>ui-hide-desktop</code> the opposite); <code>data-hide</code> hides it at every width.
+                <code>ui-table-cards</code> (together with <code>ui-table-reflow</code>): on the phone each row is a card with a border,
+                the <code>&lt;th&gt;</code> cell is the title. <code>ui-hide-phone</code> hides a column on the phone only
+                (<code>ui-hide-desktop</code> the opposite); <code>data-hide</code> instead hides it at all widths.
             </p>
             <table class="ui-table ui-table-stroke ui-table-reflow ui-table-cards">
                 <thead>
-                    <tr><th>Shipment</th><th>Customer</th><th class="ui-hide-phone">Carrier</th><th class="ui-num">Parcels</th></tr>
+                    <tr><th>Spedizione</th><th>Cliente</th><th class="ui-hide-phone">Corriere</th><th class="ui-num">Colli</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th>SP-2041</th><td>Rossi Apparel</td><td class="ui-hide-phone">BRT</td><td class="ui-num">12</td></tr>
-                    <tr><th>SP-2042</th><td>Bianchi Fashion</td><td class="ui-hide-phone">GLS</td><td class="ui-num">3</td></tr>
-                    <tr><th>SP-2043</th><td>Verdi Outlet</td><td class="ui-hide-phone">DHL</td><td class="ui-num">28</td></tr>
+                    <tr><th>SP-2041</th><td>Rossi Abbigliamento</td><td class="ui-hide-phone">BRT</td><td class="ui-num">12</td></tr>
+                    <tr><th>SP-2042</th><td>Moda Bianchi</td><td class="ui-hide-phone">GLS</td><td class="ui-num">3</td></tr>
+                    <tr><th>SP-2043</th><td>Outlet Verdi</td><td class="ui-hide-phone">DHL</td><td class="ui-num">28</td></tr>
                 </tbody>
             </table>
         </div>

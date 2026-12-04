@@ -14,7 +14,7 @@
         if (t === 'b') document.documentElement.classList.add('theme-b');
     })();
 </script>
-<link rel="stylesheet" href="css/app.css?v=13">
+<link rel="stylesheet" href="css/app.css?v=14">
 <!-- Solo per la demo senza PHP (GitHub Pages): altrove non fa niente. -->
 <script defer src="js/demo-api.js?v=1"></script>
 <!-- Solo per la demo: aggiunge "Codice" (il sorgente della pagina) in fondo a ogni pagina. -->
@@ -845,6 +845,27 @@
                 <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="vfToast('vfToast() di prima: stesso colore, al centro')">vfToast (vecchio)</button>
             </div>
             <p class="text-sm text-ui-muted">Col mouse sopra il toast si ferma; la X lo chiude. <code>await jqm.toast(…)</code> aspetta che sparisca.</p>
+
+            <h3>Callout</h3>
+            <p class="text-sm text-ui-muted">Un messaggio che resta nella pagina: istruzioni, esiti, avvisi da rileggere. Il toast sparisce da solo e il dialog blocca la pagina; questo no. Il colore e l'icona dicono il tipo, il testo resta quello normale. Contenuto libero, nessun wrapper.</p>
+            <div class="ui-callout ui-callout-info">
+                <strong class="ui-callout-title">Come si stampa</strong>
+                <ol style="margin:.4em 0 0; padding-left:1.5em; list-style:decimal">
+                    <li>Carica il file.</li>
+                    <li>Scegli lo stato e il tipo di stampa.</li>
+                    <li>Premi Stampa.</li>
+                </ol>
+            </div>
+            <div class="ui-callout ui-callout-success" role="status">Bancale 18 chiuso: 12 colli, 148 kg.</div>
+            <div class="ui-callout ui-callout-warning" role="status">
+                <strong class="ui-callout-title">Giacenza bassa</strong>
+                Restano 3 pezzi, sotto la scorta minima di 10.
+            </div>
+            <div class="ui-callout ui-callout-error" role="alert">
+                <strong class="ui-callout-title">Impossibile salvare</strong>
+                Il codice articolo 4471 non è in anagrafica.
+            </div>
+            <p class="text-sm text-ui-muted"><code>ui-callout</code> + <code>ui-callout-info|success|warning|error</code>, e <code>ui-callout-title</code> per il titolo. Per un messaggio che compare dopo un'azione usa <code>role="alert"</code> (errori) o <code>role="status"</code>: il lettore di schermo lo legge senza che l'utente lo cerchi.</p>
 
             <h3>Popup</h3>
             <button type="button" class="ui-btn ui-btn-inline ui-corner-all ui-shadow ui-btn-icon-right ui-icon-carat-d" data-popup="menu-stampa">Menu di stampa</button>
