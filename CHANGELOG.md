@@ -14,6 +14,17 @@ Si modificano `input.css` e `js/jqm.js`, mai `css/app.css` (si ricompila con `np
 
 (niente per ora)
 
+## 0.4.1 — 2026-12-04
+
+Nessun cambio di aspetto né di comportamento: solo avvisi di licenza e strumenti.
+
+- **Avvisi di licenza che viaggiano con le copie**: `css/app.css` ha in testa una riga di attribuzione (jqm2twa MIT,
+  icone jQM MIT, glifi Material Design Icons Apache-2.0 modificati, rimando a `THIRD-PARTY.md`). `THIRD-PARTY.md` ora
+  ha la tabella dei materiali di terzi (jQuery Mobile, Tailwind, Alpine, Material Design Icons) e in fondo i quattro
+  testi di licenza: **un solo file**. `tools/copia.js` lo copia come `jqm2twa-THIRD-PARTY.md`, lo registra con
+  l'impronta in `jqm2twa.versione` e lo tratta come gli altri file (si ferma se qualcuno l'ha toccato; un tag vecchio
+  che non lo ha si copia comunque). La cartella `licenses/` non c'è più.
+
 ## 0.4.0 — 2026-12-04
 
 Aggiunte, più una correzione di comportamento sul collapsible (la prima voce): leggerla prima di aggiornare.
@@ -30,8 +41,8 @@ Aggiunte, più una correzione di comportamento sul collapsible (la prima voce): 
 - `COMPONENTI.md`: tabella dei margini esterni dei componenti; `ui-block-a..e` nel catalogo.
 - **79 icone del mestiere** (magazzino, spedizioni, codici, ufficio, documenti, cancelleria, persone) come `ui-icon-<nome>`,
   oltre alle 50 di jQM: usabili in bottoni, liste (`ui-li-icon`) e footer. Le stesse come **miniature colorate**
-  `img/thumb/<nome>.svg` per `ui-li-thumb`. Generate da Material Design Icons (Apache-2.0, `THIRD-PARTY.md`,
-  `licenses/`) con `node tools/icone-lavoro.js` dall'elenco `tools/icone-lavoro.json` (nuova devDependency `@mdi/svg`).
+  `img/thumb/<nome>.svg` per `ui-li-thumb`. Generate da Material Design Icons (Apache-2.0, `THIRD-PARTY.md`)
+  con `node tools/icone-lavoro.js` dall'elenco `tools/icone-lavoro.json` (nuova devDependency `@mdi/svg`).
   `css/app.css` cresce di ~41 KB (maschere in data-URI). Demo: pagina "Icone e miniature".
 
 ## 0.3.0 — 2026-12-04

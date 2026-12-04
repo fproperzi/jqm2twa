@@ -13,6 +13,8 @@
 // jqm2twa.versione (qualcuno le ha modificate a mano: la modifica si perderebbe, e va portata qui,
 // in input.css / js/jqm.js, non nel progetto). --forza salta questo controllo.
 // Non copia demo-api.js e demo-codice.js: sono solo della demo.
+// Copia anche gli avvisi di licenza, in un solo file (THIRD-PARTY.md -> jqm2twa-THIRD-PARTY.md): MIT e Apache-2.0
+// chiedono che l'avviso accompagni le copie, e il CSS compilato da solo non basta. Un tag che non lo ha si salta.
 // Dopo la copia: alzare il ?v= degli asset in TUTTE le pagine del progetto (la cache del browser).
 const fs = require('fs');
 const path = require('path');
@@ -20,11 +22,13 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const radice = path.join(__dirname, '..');
-const FILE = [
+const BASE = [
     { sorgente: 'css/app.css', nome: 'jqm2twa.css' },
     { sorgente: 'js/jqm.js', nome: 'jqm.js' },
     { sorgente: 'js/alpine.min.js', nome: 'alpine.min.js' },
 ];
+const LICENZE = { sorgente: 'THIRD-PARTY.md', nome: 'jqm2twa-THIRD-PARTY.md' }; // vedi l'intestazione
+let FILE = BASE; // base + licenze, se la sorgente scelta le ha (si completa sotto)
 const VERSIONE = 'jqm2twa.versione';
 
 const git = (...a) => execFileSync('git', ['-C', radice, ...a], { maxBuffer: 64 * 1024 * 1024 });
@@ -43,6 +47,7 @@ if (!fs.existsSync(cartella)) esci('La cartella non esiste: ' + cartella + ' (no
 // Sorgente: tag oppure cartella di lavoro
 let origine, contenuti = {};
 if (flag('--lavoro')) {
+    FILE = fs.existsSync(path.join(radice, LICENZE.sorgente)) ? BASE.concat(LICENZE) : BASE;
     const sporco = git('status', '--porcelain', '--', ...FILE.map((f) => f.sorgente)).toString().trim() !== '';
     origine = { tipo: 'lavoro', versione: 'lavoro' + (sporco ? ' (modifiche non committate)' : ''), commit: git('rev-parse', '--short', 'HEAD').toString().trim() };
     for (const f of FILE) contenuti[f.nome] = fs.readFileSync(path.join(radice, f.sorgente));
@@ -50,6 +55,8 @@ if (flag('--lavoro')) {
     const tag = valore('--da') || git('describe', '--tags', '--abbrev=0').toString().trim();
     try { git('rev-parse', '--verify', '--quiet', 'refs/tags/' + tag); } catch { esci('Il tag non esiste: ' + tag); }
     origine = { tipo: 'tag', versione: tag, commit: git('rev-list', '-n1', '--abbrev-commit', tag).toString().trim() };
+    // Un tag vecchio può non avere il file delle licenze: ls-tree non stampa niente e si copiano solo i tre file.
+    FILE = git('ls-tree', '--name-only', tag, '--', LICENZE.sorgente).toString().trim() ? BASE.concat(LICENZE) : BASE;
     for (const f of FILE) contenuti[f.nome] = git('show', tag + ':' + f.sorgente);
 }
 const impronte = Object.fromEntries(FILE.map((f) => [f.nome, sha(contenuti[f.nome])]));
@@ -75,7 +82,7 @@ console.log('Registrato: ' + (registrato ? `${registrato.versione} (${registrato
 console.log('Sorgente : ' + origine.versione + ' (' + origine.commit + ')');
 for (const f of FILE) {
     const s = attuali[f.nome] === null ? 'manca' : attuali[f.nome] === impronte[f.nome] ? 'identico' : 'diverso dalla sorgente';
-    console.log('  ' + f.nome.padEnd(16) + s);
+    console.log('  ' + f.nome.padEnd(24) + s);
 }
 if (toccate.length) {
     console.log('\n' + (registrato ? 'Modificati a mano rispetto a ' + registrato.versione : 'Senza registro e diversi dalla sorgente') + ': ' + toccate.join(', '));

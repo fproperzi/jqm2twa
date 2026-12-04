@@ -4,7 +4,7 @@
 //   node tools/icone-lavoro.js     (poi npm run build)
 //
 // Legge tools/icone-lavoro.json: per ogni icona [nome qui, nome in Material Design Icons, gruppo].
-// Da @mdi/svg (Pictogrammers, Apache-2.0: vedi THIRD-PARTY.md e licenses/) scrive:
+// Da @mdi/svg (Pictogrammers, Apache-2.0: vedi THIRD-PARTY.md) scrive:
 //   - src/icone-lavoro.css : una MASCHERA per icona, come src/icone.css (--ui-icon-NOME e .ui-icon-NOME),
 //                            per i bottoni, le liste (ui-li-icon) e ovunque serva un'icona del colore del testo;
 //   - img/thumb/NOME.svg   : la stessa icona su una tessera colorata 80x80, per <img class="ui-li-thumb">.
