@@ -12,6 +12,12 @@ Si modificano `input.css` e `js/jqm.js`, mai `css/app.css` (si ricompila con `np
 
 ## Non rilasciato
 
+(niente per ora)
+
+## 0.4.2 — 2026-12-12
+
+Due correzioni, nessun cambio di aspetto: le pagine esistenti si aggiornano copiando `css/app.css` e `js/jqm.js`.
+
 - `jqm.prompt` e la select con ricerca ignorano Invio e frecce mentre si compone con una tastiera IME
   (cinese, giapponese, coreano): prima l'Invio che conferma il carattere chiudeva il prompt o sceglieva
   l'opzione. Con le tastiere italiane non cambia niente.
