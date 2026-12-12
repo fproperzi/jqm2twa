@@ -354,6 +354,9 @@
             dlg.addEventListener('cancel', (e) => { e.preventDefault(); finish(cancelValue); });
             if (field && input.type !== 'textarea') {
                 field.addEventListener('keydown', (e) => {
+                    // Tastiere a composizione (cinese, giapponese, coreano): quell'Invio
+                    // conferma il carattere, non il prompt. keyCode 229 per Safari.
+                    if (e.isComposing || e.keyCode === 229) return;
                     if (e.key === 'Enter' && !bar.querySelector('button:disabled')) { e.preventDefault(); def && def.click(); }
                 });
             }
@@ -951,6 +954,9 @@
         });
         search.addEventListener('input', render);
         menu.addEventListener('keydown', (e) => {
+            // Mentre si compone con una tastiera IME, frecce e Invio scelgono il
+            // carattere nella casella di ricerca: non devono muovere né scegliere l'opzione.
+            if (e.isComposing || e.keyCode === 229) return;
             if (e.key === 'ArrowDown') { e.preventDefault(); setFocus(focusIdx + 1); }
             else if (e.key === 'ArrowUp') { e.preventDefault(); setFocus(focusIdx - 1); }
             else if (e.key === 'Enter' && items[focusIdx]) { e.preventDefault(); choose(items[focusIdx].o); }

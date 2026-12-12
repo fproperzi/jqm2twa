@@ -12,7 +12,12 @@ Si modificano `input.css` e `js/jqm.js`, mai `css/app.css` (si ricompila con `np
 
 ## Non rilasciato
 
-(niente per ora)
+- `jqm.prompt` e la select con ricerca ignorano Invio e frecce mentre si compone con una tastiera IME
+  (cinese, giapponese, coreano): prima l'Invio che conferma il carattere chiudeva il prompt o sceglieva
+  l'opzione. Con le tastiere italiane non cambia niente.
+- Con un dialog (`jqm.alert/confirm/prompt`) o un foglio aperto la pagina sotto non scorre più, né col
+  dito né con la rotella, sul velo o dentro il riquadro (`overscroll-behavior` su `.ui-dialog`,
+  `.ui-sheet` e i loro `::backdrop`). Su Safari resta come prima.
 
 ## 0.4.1 — 2026-12-04
 

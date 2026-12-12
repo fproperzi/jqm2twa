@@ -805,6 +805,13 @@
     @media (prefers-reduced-motion: reduce) {
         .ui-sheet[open], .ui-sheet.is-closing, .ui-sheet::backdrop { animation-duration: .01s !important; }
     }
+    /* Dialog e fogli modali: la pagina sotto è inerte ma SCORREVA ancora, col
+     * dito o la rotella sul velo o dentro un dialog corto (misurato: 300 → 565
+     * px). Il ::backdrop deve avere overflow: hidden, se no ignora
+     * overscroll-behavior. NON bloccare con overflow: hidden su <html>: sposta
+     * il layout (sparisce la barra) e rompe gli sticky. Safari lo ignora. */
+    .ui-dialog, .ui-sheet { overscroll-behavior: contain; }
+    .ui-dialog::backdrop, .ui-sheet::backdrop { overflow: hidden; overscroll-behavior: contain; }
 
     /* --------------------------------------------------------------------
      * FAB. Fisso in basso a destra; sale da solo sopra un footer fisso della
