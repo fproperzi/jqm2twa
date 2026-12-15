@@ -68,7 +68,7 @@ for ($i = 1; $i <= $n; $i++) {
         $extra .= "<g stroke='#222' stroke-width='2.4' fill='none'><circle cx='67' cy='74' r='10'/><circle cx='93' cy='74' r='10'/><path d='M77 74 H83'/></g>";
     }
 
-    $svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' width='160' height='160'>"
+    $svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' width='80' height='80'>"
         . "<rect width='160' height='160' fill='$bg'/>"
         . $dietro
         . "<path d='M22 160 Q24 122 80 118 Q136 122 138 160Z' fill='$maglia'/>"

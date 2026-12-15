@@ -542,9 +542,9 @@
     .ui-listview > .ui-li-has-count > .ui-btn-icon-right { padding-right: 4.6875em; }
     .ui-listview > .ui-li-has-thumb > .ui-btn, .ui-listview > .ui-li-static.ui-li-has-thumb { min-height: 5em; padding-left: 6.25em; }
     .ui-listview .ui-li-has-thumb .ui-li-thumb {
-        /* Tutta l'altezza della riga (jQM la fermava a 80px e sotto restava
-         * una striscia vuota), ritagliata dall'alto: si perde il mento, non la testa. */
-        position: absolute; left: 0; top: 0; width: 5em; height: 100%; object-fit: cover; object-position: top;
+        /* Sempre 80x80 come in jQM (scelta di Franco): in una riga più alta sotto resta
+         * lo sfondo. Non rimettere height: 100%, che la allungava e la ritagliava. */
+        position: absolute; left: 0; top: 0; width: 5em; height: 5em; object-fit: cover; object-position: top;
         border-top-left-radius: inherit; border-bottom-left-radius: inherit;
     }
     .ui-listview > .ui-li-has-icon > .ui-btn, .ui-listview > .ui-li-static.ui-li-has-icon { padding-left: 2.5em; }
