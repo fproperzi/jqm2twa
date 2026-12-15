@@ -12,8 +12,13 @@ Si modificano `input.css` e `js/jqm.js`, mai `css/app.css` (si ricompila con `np
 
 ## Non rilasciato
 
+(niente per ora)
+
+## 0.5.1 — 2026-12-15
+
 `ui-li-thumb` è sempre 80×80 come in jQM (prima si allungava all'altezza della riga e veniva ritagliata): in una
-riga più alta sotto la foto resta lo sfondo. Le facce di `img/utenti/` sono ora 80×80 (stesso disegno).
+riga più alta sotto la foto resta lo sfondo. Le facce di `img/utenti/` sono ora 80×80 (stesso disegno). Cambia solo
+l'aspetto delle miniature nelle righe più alte di 80 px: si aggiorna copiando `css/app.css`.
 
 ## 0.5.0 — 2026-12-15
 
