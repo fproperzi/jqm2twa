@@ -14,6 +14,12 @@ Si modificano `input.css` e `js/jqm.js`, mai `css/app.css` (si ricompila con `np
 
 (niente per ora)
 
+## 0.5.0 — 2026-12-15
+
+Toast che non coprono header e footer: `position: 'top'` (il default) sta sotto l'header, `'bottom'` sopra il
+footer fisso della pagina attiva; le posizioni d'angolo seguono la stessa regola. Cambia solo dove compaiono i
+toast già esistenti (più in basso di un header): si aggiorna copiando `css/app.css` e `js/jqm.js`.
+
 ## 0.4.2 — 2026-12-12
 
 Due correzioni, nessun cambio di aspetto: le pagine esistenti si aggiornano copiando `css/app.css` e `js/jqm.js`.
