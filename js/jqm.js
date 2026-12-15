@@ -417,6 +417,8 @@
      * chiusura (await jqm.toast(...) aspetta che sparisca).
      *   jqm.toast.success('Salvato')   jqm.toast.error('Codice non valido')
      *   jqm.toast('Testo', {type: 'warning', position: 'bottom', duration: 5000})
+     * position: 'top' (default, sotto l'header) | 'bottom' (sopra il footer) | 'center'
+     * | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'.
      * ===================================================================== */
     const TOAST_ICONS = { success: 'check', info: 'info', warning: 'alert', error: 'alert' };
 
@@ -431,11 +433,25 @@
         return box;
     }
 
+    // 'top' sta sotto l'header e 'bottom' sopra il footer della pagina attiva: si misurano
+    // al momento (sono sticky, e l'altezza cambia con navbar, safe-area e zoom) invece di
+    // fissare un'altezza nel CSS. Un header/footer non visibile in viewport vale 0.
+    function toastInsets(box) {
+        const page = $('.ui-page-active');
+        const h = page && $(':scope > .ui-header', page);
+        const f = page && $(':scope > .ui-footer', page);
+        const top = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+        const bot = f ? Math.max(0, window.innerHeight - f.getBoundingClientRect().top) : 0;
+        box.style.setProperty('--ui-toast-top', top + 'px');
+        box.style.setProperty('--ui-toast-bottom', bot + 'px');
+    }
+
     function toast(message, opt = {}) {
         if (empty(message)) return Promise.resolve();
         const type = opt.type || 'info';
         const o = { position: 'top', duration: type === 'error' ? 5000 : 3000, ...opt };
         const box = toastBox(o.position);
+        toastInsets(box);
         // Più di 4 insieme non si leggono: via il più vecchio.
         const old = $$('.ui-toast:not(.is-out)', box);
         if (old.length >= 4) old[0]._close && old[0]._close();

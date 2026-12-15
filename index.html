@@ -14,12 +14,12 @@
         if (t === 'b') document.documentElement.classList.add('theme-b');
     })();
 </script>
-<link rel="stylesheet" href="css/app.css?v=17">
+<link rel="stylesheet" href="css/app.css?v=18">
 <!-- Solo per la demo senza PHP (GitHub Pages): altrove non fa niente. -->
 <script defer src="js/demo-api.js?v=1"></script>
 <!-- Solo per la demo: aggiunge "Codice" (il sorgente della pagina) in fondo a ogni pagina. -->
 <script defer src="js/demo-codice.js?v=1"></script>
-<script defer src="js/jqm.js?v=9"></script>
+<script defer src="js/jqm.js?v=10"></script>
 <script defer src="js/alpine.min.js?v=3"></script>
 </head>
 <body>
@@ -865,6 +865,7 @@
                 <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast.info('Sincronizzazione in corso')">info</button>
                 <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast.warning('Giacenza sotto la scorta minima')">warning</button>
                 <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast.error('Barcode non riconosciuto')">error</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast('In basso, sopra il footer', { position: 'bottom' })">in basso</button>
                 <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast('In basso a destra, 6 secondi', { position: 'bottom-right', duration: 6000 })">in basso a destra</button>
                 <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="vfToast('vfToast() di prima: stesso colore, al centro')">vfToast (vecchio)</button>
             </div>

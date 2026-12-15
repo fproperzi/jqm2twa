@@ -15,10 +15,10 @@
         if (t === 'b') document.documentElement.classList.add('theme-b');
     })();
 </script>
-<link rel="stylesheet" href="css/app.css?v=17">
+<link rel="stylesheet" href="css/app.css?v=18">
 <script defer src="js/demo-api.js?v=1"></script>
 <script defer src="js/demo-codice.js?v=1"></script>
-<script defer src="js/jqm.js?v=9"></script>
+<script defer src="js/jqm.js?v=10"></script>
 <script defer src="js/alpine.min.js?v=3"></script>
 </head>
 <body>
@@ -820,6 +820,7 @@
                 <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast.info('Syncing')">info</button>
                 <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast.warning('Stock below minimum')">warning</button>
                 <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast.error('Barcode not recognised')">error</button>
+                <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast('At the bottom, above the footer', { position: 'bottom' })">bottom</button>
                 <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="jqm.toast('Bottom right, 6 seconds', { position: 'bottom-right', duration: 6000 })">bottom right</button>
                 <button type="button" class="ui-btn ui-corner-all ui-shadow" @click="vfToast('The old vfToast(): same colour, centred')">vfToast (legacy)</button>
             </div>

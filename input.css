@@ -1243,13 +1243,14 @@
         position: fixed; z-index: 1500; display: flex; flex-direction: column; gap: .5em;
         padding: .75em; pointer-events: none; width: min(100%, 26em);
     }
-    .ui-toasts[data-pos="top"] { top: env(safe-area-inset-top); left: 50%; transform: translateX(-50%); }
-    .ui-toasts[data-pos="bottom"] { bottom: env(safe-area-inset-bottom); left: 50%; transform: translateX(-50%); flex-direction: column-reverse; }
+    /* --ui-toast-top/bottom li scrive jqm.js (toastInsets) con l'ingombro di header e footer
+     * fissi: i toast stanno sotto l'uno e sopra l'altro. Senza JS valgono la safe-area. */
+    .ui-toasts[data-pos^="top"] { top: var(--ui-toast-top, env(safe-area-inset-top)); }
+    .ui-toasts[data-pos^="bottom"] { bottom: var(--ui-toast-bottom, env(safe-area-inset-bottom)); flex-direction: column-reverse; }
+    .ui-toasts[data-pos="top"], .ui-toasts[data-pos="bottom"] { left: 50%; transform: translateX(-50%); }
     .ui-toasts[data-pos="center"] { top: 50%; left: 50%; transform: translate(-50%, -50%); }
-    .ui-toasts[data-pos="top-right"] { top: env(safe-area-inset-top); right: 0; }
-    .ui-toasts[data-pos="bottom-right"] { bottom: env(safe-area-inset-bottom); right: 0; flex-direction: column-reverse; }
-    .ui-toasts[data-pos="top-left"] { top: env(safe-area-inset-top); left: 0; }
-    .ui-toasts[data-pos="bottom-left"] { bottom: env(safe-area-inset-bottom); left: 0; flex-direction: column-reverse; }
+    .ui-toasts[data-pos$="-right"] { right: 0; }
+    .ui-toasts[data-pos$="-left"] { left: 0; }
     .ui-toast {
         pointer-events: auto;
         display: flex; align-items: center; gap: .65em;

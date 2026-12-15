@@ -570,6 +570,8 @@
 > jqm.toast.warning('Stock below minimum')
 < jqm.toast.error('Barcode non riconosciuto')
 > jqm.toast.error('Barcode not recognised')
+< jqm.toast('In basso, sopra il footer', { position: 'bottom' })">in basso</button>
+> jqm.toast('At the bottom, above the footer', { position: 'bottom' })">bottom</button>
 < jqm.toast('In basso a destra, 6 secondi', { position: 'bottom-right', duration: 6000 })">in basso a destra</button>
 > jqm.toast('Bottom right, 6 seconds', { position: 'bottom-right', duration: 6000 })">bottom right</button>
 < vfToast('vfToast() di prima: stesso colore, al centro')">vfToast (vecchio)</button>
